@@ -7,7 +7,7 @@ person** initializeMatrix(int row, int col) {
     person** matrix;
     matrix = ( person**)malloc(row * sizeof( person*));
     for (int i = 0; i < row; i++)
-        matrix[i] = ( person*)malloc(col * sizeof( person));
+        matrix[i] = (person*)malloc(col * sizeof( person));
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < col; j++) {
              person person;
@@ -20,7 +20,7 @@ person** initializeMatrix(int row, int col) {
 void printMatrix( person** matrix, int row, int col) {
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < col; j++) {
-            printf("%c", matrix[i][j].stage);
+            printf("%c  ", matrix[i][j].stage);
         }
         printf("\n");
     }
