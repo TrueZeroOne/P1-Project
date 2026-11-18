@@ -8,17 +8,17 @@
 
 
 
-void runSimulation();
+void runSimulationGrid();
 
-person** infected(person** matrix, int row, int col);
+person** infectedGrid(person** matrix, int row, int col);
 
 int main(void) {
 
-    runSimulation();
+    runSimulationGrid();
     getchar();
     return 0;
 }
-void runSimulation() {
+void runSimulationGrid() {
     srand(1);
     int row = 25;
     int col = 25;
@@ -29,7 +29,7 @@ void runSimulation() {
     matrix[row/2-1][col/2-1].stage = 'X';
 
     for (int i = 0; i < steps; i++) {
-        matrix = infected(matrix, row, col);
+        matrix = infectedGrid(matrix, row, col);
         printf("\n");
         printf("%d\n",i+1);
         printMatrix(matrix, row, col);

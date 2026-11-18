@@ -17,7 +17,7 @@ person** initializeMatrix(int row, int col) {
     }
     return matrix;
 }
-person** infected(person** matrix, int row, int col) {
+person** infectedGrid(person** matrix, int row, int col) {
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < col; j++) {
             if (matrix[i][j].stage == 'X') {
