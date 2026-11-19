@@ -1,5 +1,9 @@
+typedef enum {
+    susceptible, infected
+} infection_state;
+
 typedef struct person {
-    char stage;
-    int* contacts;
+    infection_state status;
+    int* contacts; // List of contact
 
 } person;
