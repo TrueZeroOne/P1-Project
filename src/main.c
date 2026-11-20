@@ -1,21 +1,23 @@
+#include "defines.h"
+#include "matrixOps.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 
-#include "defines.h"
-#include "matrixOps.h"
+
 
 
 
 void runSimulationGrid();
 
-person** infectedGrid(person** matrix, int row, int col);
+
 
 int main(void) {
 
-    runSimulationGrid();
-    getchar();
+    
+    //runSimulationGrid();
     return 0;
 }
 void runSimulationGrid() {
@@ -26,10 +28,10 @@ void runSimulationGrid() {
 
     person** matrix = initializeMatrix(row, col);
     printMatrix(matrix, row, col);
-    matrix[row/2-1][col/2-1].stage = 'X';
+    matrix[row/2-1][col/2-1].status = 1;
 
     for (int i = 0; i < steps; i++) {
-        matrix = infectedGrid(matrix, row, col);
+        infectedGrid(matrix, row, col);
         printf("\n");
         printf("%d\n",i+1);
         printMatrix(matrix, row, col);

@@ -11,21 +11,21 @@ person** initializeMatrix(int row, int col) {
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < col; j++) {
              person person;
-            person.stage = 'O';
+            person.status = susceptible;
             matrix[i][j] = person;
         }
     }
     return matrix;
 }
-person** infectedGrid(person** matrix, int row, int col) {
+void infectedGrid(person** matrix, int row, int col) {
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < col; j++) {
-            if (matrix[i][j].stage == 'X') {
+            if (matrix[i][j].status == infected) {
                 for (int k = 0; k < 3; k++) {
                     for (int l = 0; l < 3; l++) {
-                        if (i+k-1 >= 0 && i+k-1 < col && j+l-1 >= 0 && j+l-1 < row && matrix[i+k-1][j+l-1].stage == 'O') {
+                        if (i+k-1 >= 0 && i+k-1 < col && j+l-1 >= 0 && j+l-1 < row && matrix[i+k-1][j+l-1].status == susceptible) {
                             if (rand() % 10 == 0) {
-                                matrix[i+k-1][j+l-1].stage = 'T';
+                                matrix[i+k-1][j+l-1].status = 2;
                             }
                         }
                     }
@@ -35,27 +35,26 @@ person** infectedGrid(person** matrix, int row, int col) {
     }
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < col; j++) {
-            if (matrix[i][j].stage == 'T') {
-                matrix[i][j].stage = 'X';
+            if (matrix[i][j].status == 2) {
+                matrix[i][j].status = infected;
             }
         }
     }
-    return matrix;
 }
 void printMatrix( person** matrix, int row, int col) {
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < col; j++) {
-            switch (matrix[i][j].stage) {
-                case 'O': {
-                    printf("\033[1;32m%c\033[0m  ", matrix[i][j].stage);
+            switch (matrix[i][j].status) {
+                case susceptible: {
+                    printf("\033[1;32m%d\033[0m  ", matrix[i][j].status);
                     break;
                 }
-                case 'X': {
-                    printf("\033[1;31m%c\033[0m  ", matrix[i][j].stage);
+                case infected: {
+                    printf("\033[1;31m%d\033[0m  ", matrix[i][j].status);
                     break;
                 }
                 default: {
-                    printf("%c  ", matrix[i][j].stage);
+                    printf("%d  ", matrix[i][j].status);
                     break;
                 }
             }
