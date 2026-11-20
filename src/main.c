@@ -35,17 +35,19 @@ int main(void) {
         array[i] = grid[i];
     }*/
 
-    int people = 1000, contacts = 6;
+    int people = 100000, contacts = ;
+
     int** array = makeContacts(people, contacts);
+
     FILE *file = fopen("contactsTest.txt", "w");
     writeToFile(file, people, contacts, array);
     fclose(file);
 
-    FILE *readingFile = fopen("contactsTest.txt", "r");
-
-    createPopulation(readingFile,people,contacts);
-
-    fclose(readingFile);
+    // FILE *readingFile = fopen("contactsTest.txt", "r");
+    //
+    // createPopulation(readingFile,people,contacts);
+    //
+    // fclose(readingFile);
 
     //runSimulationGrid();
     return 0;

@@ -35,8 +35,114 @@ person* createPopulation(FILE* file, int amountPeople, int contactsPerPerson) {
 
 }
 
+int** makeContacts(int amountPeople,int contactsPerPerson) {
+    // lav et kæmpe liste / array med længde på amount people * contactPerperson
 
-int** makeContacts(int amountPeople, int contactsPerPerson) {
+    int* stubs = malloc(sizeof(int)*amountPeople*contactsPerPerson);
+    int stubTotal = amountPeople*contactsPerPerson;
+
+    for (int personID = 0; personID < amountPeople; ++personID) {
+        for (int stubCount = 0; stubCount < contactsPerPerson; ++stubCount) {
+
+            stubs[personID*contactsPerPerson+stubCount] = personID;
+
+        }
+
+    }
+
+    //Shuffle mega listen (Fisher yates)
+
+    for (int i = stubTotal-1; i > 0 ; --i) {
+
+        int j = rand()% (i+1);
+
+        int temp = stubs[i];
+        stubs[i] = stubs[j];
+        stubs[j] = temp;
+    }
+
+
+    // Pair up (1 med 2, 3 med 4 osv...) = skaber liste1 og liste2
+    int* list1 = malloc(sizeof(int)*stubTotal/2);
+    int* list2 = malloc(sizeof(int)*stubTotal/2);
+
+    for (int i = 0; i < stubTotal; i += 2) {
+        list1[i/2] = stubs[i];
+        list2[i/2] = stubs[i+1];
+    }
+
+    // check for bad pairs (self loop, eller duplicates)
+    int noBadPairs;
+
+    do {
+        noBadPairs = 1;
+
+        for (int pos = 0; pos < (stubTotal/2); ++pos) {
+            for (int cmp = 0; cmp < (stubTotal/2); ++cmp) {
+
+                if (pos != cmp && list1[pos] != list2[pos]) {
+                    if (list1[pos]==list1[cmp] && list2[pos]==list2[cmp] ||
+                        list1[pos]==list2[cmp] && list2[pos]==list1[cmp]) {
+
+                        noBadPairs = 0;
+                        int random = rand() % ((stubTotal/2)+1);
+
+                        int temp = list1[random];
+                        list1[random] = list1[pos];
+                        list1[pos] = temp;
+
+                    }
+                }
+            }
+        }
+
+    }while (noBadPairs);
+
+    // Laves array [personID] [contactNumber]
+
+    int** contactBook = malloc(sizeof(int*)*amountPeople);
+
+    for (int i = 0; i < amountPeople; ++i) {
+        contactBook[i] = malloc(sizeof(int)*contactsPerPerson);
+
+        for (int j = 0; j < contactsPerPerson; j++) {
+            contactBook[i][j] = -1;
+
+        }
+    }
+
+    // MIg: kigger på liste1[i], finder personen i array, sætter contact til list2[i]
+
+    for (int i = 0; i < (stubTotal/2); ++i) {
+
+        int idMe = list1[i];
+        int idFriend = list2[i];
+
+        for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
+            if (contactBook[idMe][contactPos] == -1) {
+
+                contactBook[idMe][contactPos] = idFriend;
+                break;
+            }
+
+        }
+        // Makker: kigger på liste2[i], finder personen i array, sætter contact til liste1[i]
+
+        for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
+            if (contactBook[idFriend][contactPos] == -1) {
+
+                contactBook[idFriend][contactPos] = idMe;
+                break;
+            }
+        }
+    }
+
+    // så har vi en lang 2d liste med personer og deres kontakter
+
+    return contactBook;
+}
+
+/*int** makeContacts(int amountPeople, int contactsPerPerson) {
     printf("forsøg\n");
 
     int** contacts = malloc(sizeof(int*) * amountPeople);
@@ -137,7 +243,7 @@ int** makeContacts(int amountPeople, int contactsPerPerson) {
                 }
             }
         }
-    }*/
-}
+
+} */
 
 
