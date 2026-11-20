@@ -40,7 +40,7 @@ void runSimulationGrid() {
 
     person** matrix = initializeMatrix(row, col);
     printMatrix(matrix, row, col);
-    matrix[row/2-1][col/2-1].status = 1;
+    matrix[row/2-1][col/2-1].status = infected;
 
     for (int i = 0; i < steps; i++) {
         infectedGrid(matrix, row, col);
