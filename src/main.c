@@ -10,12 +10,9 @@
 
 void runSimulationGrid();
 
-person** infectedGrid(person** matrix, int row, int col);
-
 int main(void) {
 
-    runSimulationGrid();
-    getchar();
+    //runSimulationGrid();
     return 0;
 }
 void runSimulationGrid() {
@@ -26,7 +23,7 @@ void runSimulationGrid() {
 
     person** matrix = initializeMatrix(row, col);
     printMatrix(matrix, row, col);
-    matrix[row/2-1][col/2-1].stage = 'X';
+    matrix[row/2-1][col/2-1].status = infected;
 
     for (int i = 0; i < steps; i++) {
         matrix = infectedGrid(matrix, row, col);

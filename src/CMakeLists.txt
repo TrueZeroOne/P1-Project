@@ -6,3 +6,4 @@ target_link_libraries(matrixOps m)
 target_include_directories(matrixOps PUBLIC .)
 
 add_executable(P1_Project main.c)
+target_link_libraries(P1_Project matrixOps)
