@@ -41,6 +41,12 @@ int main(void) {
     writeToFile(file, people, contacts, array);
     fclose(file);
 
+    FILE *readingFile = fopen("contactsTest.txt", "r");
+
+    createPopulation(readingFile,people,contacts);
+
+    fclose(readingFile);
+
     //runSimulationGrid();
     return 0;
 }

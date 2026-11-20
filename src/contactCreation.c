@@ -1,4 +1,5 @@
 #include "contactCreation.h"
+#include "defines.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,6 +13,29 @@ void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int** cont
         fprintf(file, "\n");
     }
 }
+
+
+person* createPopulation(FILE* file, int amountPeople, int contactsPerPerson) {
+    person* array = malloc(sizeof(person)*amountPeople);
+
+    for (int personNumber = 0; personNumber < amountPeople; ++personNumber) {
+        array[personNumber].status = 0;
+
+        array[personNumber].contacts = malloc(sizeof(int)*contactsPerPerson);
+
+        for (int contactNumber = 0; contactNumber < contactsPerPerson; ++contactNumber) {
+
+            fscanf(file,"%d", &array[personNumber].contacts[contactNumber]);
+
+        }
+
+    }
+
+    return array;
+
+}
+
+
 int** makeContacts(int amountPeople, int contactsPerPerson) {
     printf("forsøg\n");
 
@@ -115,3 +139,5 @@ int** makeContacts(int amountPeople, int contactsPerPerson) {
         }
     }*/
 }
+
+
