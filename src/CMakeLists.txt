@@ -10,3 +10,4 @@ target_include_directories(contactCreation PUBLIC .)
 
 add_executable(P1_Project main.c)
 target_link_libraries(P1_Project matrixOps)
+target_link_libraries(P1_Project contactCreation)
