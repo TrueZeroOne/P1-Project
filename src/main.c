@@ -6,7 +6,7 @@
 #include "defines.h"
 #include "matrixOps.h"
 
-
+int test();
 
 void runSimulationGrid();
 
