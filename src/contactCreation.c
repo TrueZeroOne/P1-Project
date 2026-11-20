@@ -1,9 +1,9 @@
-#include "contactCreation.h"
-#include "defines.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include "defines.h"
+#include "contactCreation.h"
+
 
 void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int** contacts) {
     for (int row = 0; row < amountPeople; row++) {
@@ -26,11 +26,11 @@ person* createPopulation(FILE* file, int amountPeople, int contactsPerPerson) {
         for (int contactNumber = 0; contactNumber < contactsPerPerson; ++contactNumber) {
 
             fscanf(file,"%d", &array[personNumber].contacts[contactNumber]);
-
+            printf("%d ", array[personNumber].contacts[contactNumber]);
         }
+        printf("\n");
 
     }
-
     return array;
 
 }

@@ -1,11 +1,11 @@
-#include "defines.h"
-#include "matrixOps.h"
-#include "contactCreation.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
+#include "defines.h"
+#include "matrixOps.h"
+#include "contactCreation.h"
 
 
 
@@ -35,7 +35,7 @@ int main(void) {
         array[i] = grid[i];
     }*/
 
-    int people = 1000, contacts = 5;
+    int people = 1000, contacts = 6;
     int** array = makeContacts(people, contacts);
     FILE *file = fopen("contactsTest.txt", "w");
     writeToFile(file, people, contacts, array);
