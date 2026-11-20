@@ -17,8 +17,8 @@ void runSimulationGrid();
 
 int main(void) {
 
-    srand(1);
-    //srand(time(NULL));
+    //srand(1);
+    srand(time(NULL));
     /*int grid[10][3] = {{1, 4, 5},
                         {0, 2, 6},
                         {1, 3, 7,},
@@ -35,7 +35,7 @@ int main(void) {
         array[i] = grid[i];
     }*/
 
-    int people = 100, contacts = 6;
+    int people = 1000, contacts = 5;
     int** array = makeContacts(people, contacts);
     FILE *file = fopen("contactsTest.txt", "w");
     writeToFile(file, people, contacts, array);
