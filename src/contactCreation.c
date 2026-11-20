@@ -4,7 +4,9 @@
 #include "defines.h"
 #include "contactCreation.h"
 
-
+/************************************************************
+ * This function writes the array of contacts in a txt-file *
+ ************************************************************/
 void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int** contacts) {
     for (int row = 0; row < amountPeople; row++) {
         for (int col = 0; col < contactsPerPerson; col++) {
@@ -15,28 +17,34 @@ void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int** cont
 }
 
 
+/*********************************************************************************************************
+ * Makes an array of person (contacts + status), by reading txt-file and declare people as susceptible   *
+ *********************************************************************************************************/
 person* createPopulation(FILE* file, int amountPeople, int contactsPerPerson) {
     person* array = malloc(sizeof(person)*amountPeople);
 
     for (int personNumber = 0; personNumber < amountPeople; ++personNumber) {
-        array[personNumber].status = 0;
+        array[personNumber].status = susceptible;
 
         array[personNumber].contacts = malloc(sizeof(int)*contactsPerPerson);
 
         for (int contactNumber = 0; contactNumber < contactsPerPerson; ++contactNumber) {
 
             fscanf(file,"%d", &array[personNumber].contacts[contactNumber]);
-            printf("%d ", array[personNumber].contacts[contactNumber]);
+
         }
-        printf("\n");
 
     }
     return array;
 
 }
 
+/***************************************
+ * Generate contacts for every person  *
+ ***************************************/
 int** makeContacts(int amountPeople,int contactsPerPerson) {
-    // lav et kæmpe liste / array med længde på amount people * contactPerperson
+
+    // Create a massive list consisting of every person (their ID) written out x (contactsPerPerson) amount of times.
 
     int* stubs = malloc(sizeof(int)*amountPeople*contactsPerPerson);
     int stubTotal = amountPeople*contactsPerPerson;
@@ -47,10 +55,9 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
             stubs[personID*contactsPerPerson+stubCount] = personID;
 
         }
-
     }
 
-    //Shuffle mega listen (Fisher yates)
+    //Shuffle the massive list using Fisher-Yates
 
     for (int i = stubTotal-1; i > 0 ; --i) {
 
@@ -62,7 +69,7 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
     }
 
 
-    // Pair up (1 med 2, 3 med 4 osv...) = skaber liste1 og liste2
+    //Pairs up (1 with 2, 3 with 4 etc...) = creates list1 and list2 (meaning list1[0] is paired with list2[0])
     int* list1 = malloc(sizeof(int)*stubTotal/2);
     int* list2 = malloc(sizeof(int)*stubTotal/2);
 
@@ -71,9 +78,9 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
         list2[i/2] = stubs[i+1];
     }
 
-    // check for bad pairs (self loop, eller duplicates)
+    //Checks for bad pairs (self loop (ex. 5 and 5), eller duplicates (ex. 2 and 5, and 5 and 2)
+    //In case one is found, it swaps the pair-number from list1 with another random number in list1
     int noBadPairs;
-
     do {
         noBadPairs = 1;
 
@@ -98,7 +105,7 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
 
     }while (noBadPairs);
 
-    // Laves array [personID] [contactNumber]
+    //Creates an 2D array[personID] [contactNumber]
 
     int** contactBook = malloc(sizeof(int*)*amountPeople);
 
@@ -111,139 +118,33 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
         }
     }
 
-    // MIg: kigger på liste1[i], finder personen i array, sætter contact til list2[i]
+    // Reads through the list and adds the found contacts to each personID's list of contacts
 
     for (int i = 0; i < (stubTotal/2); ++i) {
 
-        int idMe = list1[i];
-        int idFriend = list2[i];
+        int id1 = list1[i];
+        int id2 = list2[i];
 
+        //id1 is updated
         for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
-            if (contactBook[idMe][contactPos] == -1) {
+            if (contactBook[id1][contactPos] == -1) {
 
-                contactBook[idMe][contactPos] = idFriend;
+                contactBook[id1][contactPos] = id2;
                 break;
             }
 
         }
-        // Makker: kigger på liste2[i], finder personen i array, sætter contact til liste1[i]
-
+        //id2 is updated
         for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
-            if (contactBook[idFriend][contactPos] == -1) {
+            if (contactBook[id2][contactPos] == -1) {
 
-                contactBook[idFriend][contactPos] = idMe;
+                contactBook[id2][contactPos] = id1;
                 break;
             }
         }
     }
 
-    // så har vi en lang 2d liste med personer og deres kontakter
+    // We now have a 2D array with each persons (ID) contacts
 
     return contactBook;
 }
-
-/*int** makeContacts(int amountPeople, int contactsPerPerson) {
-    printf("forsøg\n");
-
-    int** contacts = malloc(sizeof(int*) * amountPeople);
-    for (int i = 0; i < amountPeople; i++) {
-        contacts[i] = malloc(sizeof(int) * contactsPerPerson);
-        for (int j = 0; j < contactsPerPerson; j++) {
-            contacts[i][j] = -1;
-
-        }
-
-        int nabo1, nabo2;
-
-        if (i == 0) nabo1 = amountPeople-1;
-        else nabo1 = i-1;
-        if (i == amountPeople-1) nabo2 = 0;
-        else nabo2 = i+1;
-
-        contacts[i][0] = nabo1;
-        contacts[i][1] = nabo2;
-
-    }
-
-    // for (int row = 0; row < amountPeople; row++) {
-    //     for (int col = 0; contacts[row][contactsPerPerson-1] == -1; col++) {
-    //         if (contacts[row][col] == -1) {
-    //             int try = 1;
-    //             int count = 0;
-    //             while (try) {
-    //                 if (count > 50) exit(EXIT_FAILURE);
-    //                 count++;
-    //                 int random = rand() % amountPeople;
-    //                 for (int other = 0; other < contactsPerPerson; other++) {
-    //                     if (contacts[random][other] == row || random == row) {
-    //                         break;
-    //                     }
-    //                     if (contacts[random][other] == -1) {
-    //                         contacts[random][other] = row;
-    //                         contacts[row][col] = random;
-    //                         try = 0;
-    //                         break;
-    //                     }
-    //                 }
-    //             }
-    //         }
-    //     }
-    //     printf("%d: ",row);
-    //     for (int test = 0; test < contactsPerPerson; test++) {
-    //         printf("%d ",contacts[row][test]);
-    //     }
-    //     printf("\n");
-    // }
-
-    for (int col = 2; col < contactsPerPerson; col++) {
-        for (int row = 0; row < amountPeople; row++) {
-            if (contacts[row][col] == -1) {
-                int try = 1;
-                int count = 0;
-                while (try) {
-                    if (count > 100) {
-                        free(contacts);
-                        return makeContacts(amountPeople,contactsPerPerson);
-                    }
-                    count++;
-                    int random = rand() % amountPeople;
-                    for (int other = 2; other < contactsPerPerson; other++) {
-                        if (contacts[random][other] == row || random == row) {
-                            break;
-                        }
-                        if (contacts[random][other] == -1) {
-                            contacts[random][other] = row;
-                            contacts[row][col] = random;
-                            try = 0;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    //     printf("%d: ",col);
-    //     for (int test = 0; test < amountPeople; test++) {
-    //         printf("%2d ",contacts[test][col]);
-    //     }
-    //     printf("\n");
-    }
-
-
-
-
-
-
-    return contacts;
-
-    /*for (int col = 0; col < contactsPerPerson; col++) {
-        for (int row = 0; row < amountPeople; row++) {
-            if (contacts[row][contactsPerPerson - 1] == -1) {
-                while (contacts[rand()%amountPeople][contactsPerPerson] != -1) {
-
-                }
-            }
-        }
-
-} */
-
-

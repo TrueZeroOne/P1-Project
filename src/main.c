@@ -13,41 +13,22 @@
 
 void runSimulationGrid();
 
+void generateTxtFile(int people,int contacts);
+
+person* structArrayFromTxt(int people,int contacts);
+
 
 
 int main(void) {
 
     //srand(1);
     srand(time(NULL));
-    /*int grid[10][3] = {{1, 4, 5},
-                        {0, 2, 6},
-                        {1, 3, 7,},
-                        {2, 4, 8},
-                        {3, 0, 9},
-                        {0 ,7 ,8},
-                        {1,8, 9,},
-                        {2, 5, 9},
-                        {3, 5, 6},
-                        {4, 6, 7}};
-    int** array =malloc(sizeof(int*)*10);
-    for (int i = 0; i < 10; i++) {
-        array[i] = malloc(sizeof(int) * 3);
-        array[i] = grid[i];
-    }*/
 
-    int people = 100000, contacts = ;
+    int people = 100000, contacts = 10;
 
-    int** array = makeContacts(people, contacts);
+    structArrayFromTxt(people,contacts);
 
-    FILE *file = fopen("contactsTest.txt", "w");
-    writeToFile(file, people, contacts, array);
-    fclose(file);
 
-    // FILE *readingFile = fopen("contactsTest.txt", "r");
-    //
-    // createPopulation(readingFile,people,contacts);
-    //
-    // fclose(readingFile);
 
     //runSimulationGrid();
     return 0;
@@ -68,4 +49,25 @@ void runSimulationGrid() {
         printMatrix(matrix, row, col);
     }
 
+}
+
+void generateTxtFile(int people,int contacts) {
+
+    int** array = makeContacts(people, contacts);
+
+    FILE *file = fopen("contactsTest.txt", "w");
+    writeToFile(file, people, contacts, array);
+    fclose(file);
+
+}
+
+person* structArrayFromTxt(int people,int contacts) {
+
+    FILE *readingFile = fopen("contactsTest.txt", "r");
+
+    person* population= createPopulation(readingFile,people,contacts);
+
+    fclose(readingFile);
+
+    return population;
 }
