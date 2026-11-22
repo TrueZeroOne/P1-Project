@@ -1,0 +1,150 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include "defines.h"
+#include "contactCreation.h"
+
+/************************************************************
+ * This function writes the array of contacts in a txt-file *
+ ************************************************************/
+void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int** contacts) {
+    for (int row = 0; row < amountPeople; row++) {
+        for (int col = 0; col < contactsPerPerson; col++) {
+            fprintf(file, "%d ", contacts[row][col]);
+        }
+        fprintf(file, "\n");
+    }
+}
+
+
+/*********************************************************************************************************
+ * Makes an array of person (contacts + status), by reading txt-file and declare people as susceptible   *
+ *********************************************************************************************************/
+person* createPopulation(FILE* file, int amountPeople, int contactsPerPerson) {
+    person* array = malloc(sizeof(person)*amountPeople);
+
+    for (int personNumber = 0; personNumber < amountPeople; ++personNumber) {
+        array[personNumber].status = susceptible;
+
+        array[personNumber].contacts = malloc(sizeof(int)*contactsPerPerson);
+
+        for (int contactNumber = 0; contactNumber < contactsPerPerson; ++contactNumber) {
+
+            fscanf(file,"%d", &array[personNumber].contacts[contactNumber]);
+
+        }
+
+    }
+    return array;
+
+}
+
+/***************************************
+ * Generate contacts for every person  *
+ ***************************************/
+int** makeContacts(int amountPeople,int contactsPerPerson) {
+
+    // Create a massive list consisting of every person (their ID) written out x (contactsPerPerson) amount of times.
+
+    int* stubs = malloc(sizeof(int)*amountPeople*contactsPerPerson);
+    int stubTotal = amountPeople*contactsPerPerson;
+
+    for (int personID = 0; personID < amountPeople; ++personID) {
+        for (int stubCount = 0; stubCount < contactsPerPerson; ++stubCount) {
+
+            stubs[personID*contactsPerPerson+stubCount] = personID;
+
+        }
+    }
+
+    //Shuffle the massive list using Fisher-Yates
+
+    for (int i = stubTotal-1; i > 0 ; --i) {
+
+        int j = rand()% (i+1);
+
+        int temp = stubs[i];
+        stubs[i] = stubs[j];
+        stubs[j] = temp;
+    }
+
+
+    //Pairs up (1 with 2, 3 with 4 etc...) = creates list1 and list2 (meaning list1[0] is paired with list2[0])
+    int* list1 = malloc(sizeof(int)*stubTotal/2);
+    int* list2 = malloc(sizeof(int)*stubTotal/2);
+
+    for (int i = 0; i < stubTotal; i += 2) {
+        list1[i/2] = stubs[i];
+        list2[i/2] = stubs[i+1];
+    }
+
+    //Checks for bad pairs (self loop (ex. 5 and 5), eller duplicates (ex. 2 and 5, and 5 and 2)
+    //In case one is found, it swaps the pair-number from list1 with another random number in list1
+    int noBadPairs;
+    do {
+        noBadPairs = 1;
+
+        for (int pos = 0; pos < (stubTotal/2); ++pos) {
+            for (int cmp = 0; cmp < (stubTotal/2); ++cmp) {
+
+                if (pos != cmp && list1[pos] != list2[pos]) {
+                    if (list1[pos]==list1[cmp] && list2[pos]==list2[cmp] ||
+                        list1[pos]==list2[cmp] && list2[pos]==list1[cmp]) {
+
+                        noBadPairs = 0;
+                        int random = rand() % ((stubTotal/2)+1);
+
+                        int temp = list1[random];
+                        list1[random] = list1[pos];
+                        list1[pos] = temp;
+
+                    }
+                }
+            }
+        }
+
+    }while (noBadPairs);
+
+    //Creates an 2D array[personID] [contactNumber]
+
+    int** contactBook = malloc(sizeof(int*)*amountPeople);
+
+    for (int i = 0; i < amountPeople; ++i) {
+        contactBook[i] = malloc(sizeof(int)*contactsPerPerson);
+
+        for (int j = 0; j < contactsPerPerson; j++) {
+            contactBook[i][j] = -1;
+
+        }
+    }
+
+    // Reads through the list and adds the found contacts to each personID's list of contacts
+
+    for (int i = 0; i < (stubTotal/2); ++i) {
+
+        int id1 = list1[i];
+        int id2 = list2[i];
+
+        //id1 is updated
+        for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
+            if (contactBook[id1][contactPos] == -1) {
+
+                contactBook[id1][contactPos] = id2;
+                break;
+            }
+
+        }
+        //id2 is updated
+        for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
+            if (contactBook[id2][contactPos] == -1) {
+
+                contactBook[id2][contactPos] = id1;
+                break;
+            }
+        }
+    }
+
+    // We now have a 2D array with each persons (ID) contacts
+
+    return contactBook;
+}
