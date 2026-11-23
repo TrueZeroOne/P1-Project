@@ -26,6 +26,7 @@ int main(void) {
 
     //srand(1);
     srand(time(NULL));
+    printf("%d",rand());
 
     int people = 1000000, contacts = 14;
 
