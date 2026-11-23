@@ -5,18 +5,35 @@
 
 #include "defines.h"
 #include "matrixOps.h"
+#include "contactCreation.h"
+
+
 
 int test();
 
 void runSimulationGrid();
 
+void generateTxtFile(int people,int contacts);
+
+person* structArrayFromTxt(int people,int contacts);
+
+
+
 int main(void) {
+
+    //srand(1);
+    srand(time(NULL));
+
+    int people = 100000, contacts = 10;
+
+    structArrayFromTxt(people,contacts);
+
+
 
     //runSimulationGrid();
     return 0;
 }
 void runSimulationGrid() {
-    srand(1);
     int row = 25;
     int col = 25;
     int steps = 56;
@@ -26,10 +43,31 @@ void runSimulationGrid() {
     matrix[row/2-1][col/2-1].status = infected;
 
     for (int i = 0; i < steps; i++) {
-        matrix = infectedGrid(matrix, row, col);
+        infectedGrid(matrix, row, col);
         printf("\n");
         printf("%d\n",i+1);
         printMatrix(matrix, row, col);
     }
 
+}
+
+void generateTxtFile(int people,int contacts) {
+
+    int** array = makeContacts(people, contacts);
+
+    FILE *file = fopen("contactsTest.txt", "w");
+    writeToFile(file, people, contacts, array);
+    fclose(file);
+
+}
+
+person* structArrayFromTxt(int people,int contacts) {
+
+    FILE *readingFile = fopen("contactsTest.txt", "r");
+
+    person* population= createPopulation(readingFile,people,contacts);
+
+    fclose(readingFile);
+
+    return population;
 }

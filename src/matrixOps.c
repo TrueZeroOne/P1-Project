@@ -17,7 +17,7 @@ person** initializeMatrix(int row, int col) {
     }
     return matrix;
 }
-person** infectedGrid(person** matrix, int row, int col) {
+void infectedGrid(person** matrix, int row, int col) {
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < col; j++) {
             if (matrix[i][j].status == infected) {
@@ -40,22 +40,21 @@ person** infectedGrid(person** matrix, int row, int col) {
             }
         }
     }
-    return matrix;
 }
 void printMatrix( person** matrix, int row, int col) {
     for (int i = 0; i < row; i++) {
         for (int j = 0; j < col; j++) {
             switch (matrix[i][j].status) {
                 case susceptible: {
-                    printf("\033[1;32m%c\033[0m  ", matrix[i][j].status);
+                    printf("\033[1;32m%d\033[0m  ", matrix[i][j].status);
                     break;
                 }
                 case infected: {
-                    printf("\033[1;31m%c\033[0m  ", matrix[i][j].status);
+                    printf("\033[1;31m%d\033[0m  ", matrix[i][j].status);
                     break;
                 }
                 default: {
-                    printf("%c  ", matrix[i][j].status);
+                    printf("%d  ", matrix[i][j].status);
                     break;
                 }
             }
