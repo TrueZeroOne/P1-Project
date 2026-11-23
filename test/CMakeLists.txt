@@ -1,6 +1,6 @@
 
 add_executable(testSimulation testSimulation.c
-        ../src/infectionSpread.cpp
+        ../src/infectionSpread.c
         ../src/infectionSpread.h)
 target_link_libraries(testSimulation matrixOps mtest)
 
