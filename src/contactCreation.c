@@ -4,6 +4,18 @@
 #include "defines.h"
 #include "contactCreation.h"
 
+#include <stdint.h>
+
+uint32_t rand32() {
+    uint32_t r = 0;
+    for (int i = 0; i < 3; i++) {
+        // Shift left by 15 bits (since RAND_MAX is at least 2^15 - 1)
+        r = (r << 15) | (rand() & 0x7FFF);
+    }
+    return r;
+}
+
+
 void validSwitch(int** adj, int x, int y, int amountPeople);
 int index(int x, int y, int amountPeople);
 /************************************************************
@@ -63,7 +75,7 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
 
     for (int i = stubTotal-1; i > 0 ; --i) {
 
-        int j = rand()% (i+1);
+        int j = rand32()% (i+1);
 
         int temp = stubs[i];
         stubs[i] = stubs[j];
@@ -81,89 +93,101 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
     free(stubs);
     printf("Paired up stubs\n");
 
-    // for (int y = 0; y < amountPeople; ++y) {
-    //     for (int x = y; x < amountPeople; ++x) {
-    //         if (x == y && adj[x][y] > 0 ) {
-    //             validSwitch(adj, x, y, amountPeople);
-    //         }
-    //         else if (adj[x][y] > 1) {
-    //             validSwitch(adj, x, y, amountPeople);
-    //         }
-    //     }
-    // }
+
+    int* contactBook = malloc(sizeof(int)*stubTotal);
+    int* currentContacts = calloc(amountPeople,sizeof(int));  //Keeps track of the current amount of contacts each person has
+
+
     // Checks for bad pairs (self loop (ex. 5 and 5), eller duplicates (ex. 2 and 5, and 5 and 2)
-    // In case one is found, it swaps the pair-number from list1 with another random number in list1
-     int noBadPairs;
-     do {
-         noBadPairs = 1;
 
-         for (int pos = 0; pos < (stubTotal/2); ++pos) {
-             for (int cmp = 0; cmp < (stubTotal/2); ++cmp) {
-
-                 if (pos != cmp && list1[pos] != list2[pos]) {
-                     if (list1[pos]==list1[cmp] && list2[pos]==list2[cmp] ||
-                         list1[pos]==list2[cmp] && list2[pos]==list1[cmp]) {
-
-                         noBadPairs = 0;
-                         int random = rand() % ((stubTotal/2)+1);
-                         
-                         int temp = list1[random];
-                         list1[random] = list1[pos];
-                         list1[pos] = temp;
-
-                     }
-                 }
-             }
-         }
-
-     }while (noBadPairs);
-
-
-
-
-    printf("checked for bad pairs\n");
-    //Creates an 2D array[personID] [contactNumber]
-
-    int** contactBook = malloc(sizeof(int*)*amountPeople);
-
-    for (int i = 0; i < amountPeople; ++i) {
-        contactBook[i] = malloc(sizeof(int)*contactsPerPerson);
-
-        for (int j = 0; j < contactsPerPerson; j++) {
-            contactBook[i][j] = -1;
-
-        }
-    }
-
-    // Reads through the list and adds the found contacts to each personID's list of contacts
+    int isBad;
+    int badPairs = 0;
 
     for (int i = 0; i < (stubTotal/2); ++i) {
+        isBad = 0;
 
         int id1 = list1[i];
         int id2 = list2[i];
 
-        //id1 is updated
-        for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
-            if (contactBook[id1][contactPos] == -1) {
-
-                contactBook[id1][contactPos] = id2;
-                break;
-            }
-
+        if (id1 == id2) { //check for self-loops
+            isBad = 1;
         }
-        //id2 is updated
-        for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
-            if (contactBook[id2][contactPos] == -1) {
 
-                contactBook[id2][contactPos] = id1;
-                break;
+
+        if (!isBad) {
+            for (int j = 0; j < currentContacts[id1]; ++j) {
+
+                if (contactBook[id1*contactsPerPerson+j] == id2) {
+                    isBad = 1;
+                    break;
+                }
+
             }
+        }
+
+        if (!isBad) {
+            contactBook[id1 * contactsPerPerson + currentContacts[id1]++] = id2;
+            contactBook[id2 * contactsPerPerson + currentContacts[id2]++] = id1;
+
+        } else {
+            list1[badPairs] = id1;
+            list2[badPairs] = id2;
+            badPairs++;
         }
     }
 
-    // We now have a 2D array with each persons (ID) contacts
+    printf("Found %d bad pairs",badPairs);
 
-    return contactBook;
+
+
+
+
+
+
+
+
+    //Creates an 2D array[personID] [contactNumber]
+
+    // int** contactBook = malloc(sizeof(int*)*amountPeople);
+    //
+    // for (int i = 0; i < amountPeople; ++i) {
+    //     contactBook[i] = malloc(sizeof(int)*contactsPerPerson);
+    //
+    //     for (int j = 0; j < contactsPerPerson; j++) {
+    //         contactBook[i][j] = -1;
+    //
+    //     }
+    // }
+
+    // Reads through the list and adds the found contacts to each personID's list of contacts
+
+    // for (int i = 0; i < (stubTotal/2); ++i) {
+    //
+    //     int id1 = list1[i];
+    //     int id2 = list2[i];
+    //
+    //     //id1 is updated
+    //     for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
+    //         if (contactBook[id1][contactPos] == -1) {
+    //
+    //             contactBook[id1][contactPos] = id2;
+    //             break;
+    //         }
+    //
+    //     }
+    //     //id2 is updated
+    //     for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
+    //         if (contactBook[id2][contactPos] == -1) {
+    //
+    //             contactBook[id2][contactPos] = id1;
+    //             break;
+    //         }
+    //     }
+    // }
+    //
+    // // We now have a 2D array with each persons (ID) contacts
+
+    //return contactBook;
 }
 
 // void validSwitch(int** adj, int x, int y, int amountPeople) {

@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -19,12 +20,14 @@ person* structArrayFromTxt(int people,int contacts);
 
 
 
+
+
 int main(void) {
 
     //srand(1);
     srand(time(NULL));
 
-    int people = 100000, contacts = 10;
+    int people = 1000000, contacts = 14;
 
     //structArrayFromTxt(people,contacts);
 
