@@ -1,5 +1,4 @@
-//
-// Created by carp on 23.11.2026.
-//
-
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include "infectionSpread.h"
