@@ -1,8 +1,6 @@
-//
-// Created by carp on 23.11.2026.
-//
+int infectedPopulation(int amountPeople, int infectedPerson,  int timeSimulation);
 
-#ifndef P1_PROJECT_INFECTIONSPREAD_H
-#define P1_PROJECT_INFECTIONSPREAD_H
+void transmissionRate(int amountPeople, int infectedPerson, int contactsPerPerson, int contacts);
 
-#endif //P1_PROJECT_INFECTIONSPREAD_H
+
+

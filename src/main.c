@@ -10,7 +10,6 @@
 
 
 
-int test();
 
 void runSimulationGrid();
 
