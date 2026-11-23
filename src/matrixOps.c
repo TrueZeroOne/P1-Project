@@ -1,7 +1,9 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdint.h>
 #include "defines.h"
 #include "matrixOps.h"
+
 
 person** initializeMatrix(int row, int col) {
     person** matrix;

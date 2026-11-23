@@ -1,11 +1,9 @@
 #include <stdio.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <time.h>
 #include "defines.h"
 #include "contactCreation.h"
-
-#include <stdint.h>
-
 
 void validSwitch(int** adj, int x, int y, int amountPeople);
 int index(int x, int y, int amountPeople);
