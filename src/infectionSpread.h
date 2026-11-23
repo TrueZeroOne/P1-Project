@@ -1,0 +1,8 @@
+//
+// Created by carp on 23.11.2026.
+//
+
+#ifndef P1_PROJECT_INFECTIONSPREAD_H
+#define P1_PROJECT_INFECTIONSPREAD_H
+
+#endif //P1_PROJECT_INFECTIONSPREAD_H
