@@ -135,5 +135,6 @@ void runSimulation(person* population, int amountPeople,
         int infectedNow = stepInfection(population, amountPeople,
                                         contactsPerPerson, beta);
         printf("%d,%d\n", t, infectedNow);
+        if (infectedNow == amountPeople) break; // nothing left to infect
     }
 }
