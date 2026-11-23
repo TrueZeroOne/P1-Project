@@ -6,6 +6,7 @@
 #include "defines.h"
 #include "matrixOps.h"
 #include "contactCreation.h"
+#include "infectionSpread.h"
 
 
 
