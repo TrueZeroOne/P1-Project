@@ -4,6 +4,8 @@
 #include "defines.h"
 #include "contactCreation.h"
 
+void validSwitch(int** adj, int x, int y, int amountPeople);
+int index(int x, int y, int amountPeople);
 /************************************************************
  * This function writes the array of contacts in a txt-file *
  ************************************************************/
@@ -56,7 +58,7 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
 
         }
     }
-
+    printf("List made\n");
     //Shuffle the massive list using Fisher-Yates
 
     for (int i = stubTotal-1; i > 0 ; --i) {
@@ -67,44 +69,59 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
         stubs[i] = stubs[j];
         stubs[j] = temp;
     }
-
+    printf("Shuffled\n");
 
     //Pairs up (1 with 2, 3 with 4 etc...) = creates list1 and list2 (meaning list1[0] is paired with list2[0])
     int* list1 = malloc(sizeof(int)*stubTotal/2);
     int* list2 = malloc(sizeof(int)*stubTotal/2);
-
     for (int i = 0; i < stubTotal; i += 2) {
         list1[i/2] = stubs[i];
         list2[i/2] = stubs[i+1];
     }
+    free(stubs);
+    printf("Paired up stubs\n");
 
-    //Checks for bad pairs (self loop (ex. 5 and 5), eller duplicates (ex. 2 and 5, and 5 and 2)
-    //In case one is found, it swaps the pair-number from list1 with another random number in list1
-    int noBadPairs;
-    do {
-        noBadPairs = 1;
+    // for (int y = 0; y < amountPeople; ++y) {
+    //     for (int x = y; x < amountPeople; ++x) {
+    //         if (x == y && adj[x][y] > 0 ) {
+    //             validSwitch(adj, x, y, amountPeople);
+    //         }
+    //         else if (adj[x][y] > 1) {
+    //             validSwitch(adj, x, y, amountPeople);
+    //         }
+    //     }
+    // }
+    // Checks for bad pairs (self loop (ex. 5 and 5), eller duplicates (ex. 2 and 5, and 5 and 2)
+    // In case one is found, it swaps the pair-number from list1 with another random number in list1
+     int noBadPairs;
+     do {
+         noBadPairs = 1;
 
-        for (int pos = 0; pos < (stubTotal/2); ++pos) {
-            for (int cmp = 0; cmp < (stubTotal/2); ++cmp) {
+         for (int pos = 0; pos < (stubTotal/2); ++pos) {
+             for (int cmp = 0; cmp < (stubTotal/2); ++cmp) {
 
-                if (pos != cmp && list1[pos] != list2[pos]) {
-                    if (list1[pos]==list1[cmp] && list2[pos]==list2[cmp] ||
-                        list1[pos]==list2[cmp] && list2[pos]==list1[cmp]) {
+                 if (pos != cmp && list1[pos] != list2[pos]) {
+                     if (list1[pos]==list1[cmp] && list2[pos]==list2[cmp] ||
+                         list1[pos]==list2[cmp] && list2[pos]==list1[cmp]) {
 
-                        noBadPairs = 0;
-                        int random = rand() % ((stubTotal/2)+1);
+                         noBadPairs = 0;
+                         int random = rand() % ((stubTotal/2)+1);
+                         
+                         int temp = list1[random];
+                         list1[random] = list1[pos];
+                         list1[pos] = temp;
 
-                        int temp = list1[random];
-                        list1[random] = list1[pos];
-                        list1[pos] = temp;
+                     }
+                 }
+             }
+         }
 
-                    }
-                }
-            }
-        }
+     }while (noBadPairs);
 
-    }while (noBadPairs);
 
+
+
+    printf("checked for bad pairs\n");
     //Creates an 2D array[personID] [contactNumber]
 
     int** contactBook = malloc(sizeof(int*)*amountPeople);
@@ -148,3 +165,23 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
 
     return contactBook;
 }
+
+// void validSwitch(int** adj, int x, int y, int amountPeople) {
+//     int randomX = rand() % amountPeople;
+//     for (int i = 0; i < amountPeople; ++i) {
+//         if (adj[randomX][i] > 0) {
+//             if (adj[x][i] == 0 && adj[randomX][y] == 0) {
+//                 adj[x][y] -= 1;
+//                 adj[randomX][i] -= 1;
+//                 adj[randomX][y] += 1;
+//                 adj[x][i] += 1;
+//                 break;
+//             }
+//         }
+//     }
+//     if (adj[x][y] > 1) validSwitch(adj, x, y, amountPeople);
+// }
+//
+// int index(int x, int y, int amountPeople) {
+//     return x + y * amountPeople;
+// }

@@ -26,9 +26,9 @@ int main(void) {
 
     int people = 100000, contacts = 10;
 
-    structArrayFromTxt(people,contacts);
+    //structArrayFromTxt(people,contacts);
 
-
+    generateTxtFile(people,contacts);
 
     //runSimulationGrid();
     return 0;
