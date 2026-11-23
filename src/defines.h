@@ -7,3 +7,5 @@ typedef struct person {
     int* contacts; // List of contact
 
 } person;
+
+uint32_t rand32();
