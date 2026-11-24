@@ -4,7 +4,6 @@
 #include <time.h>
 
 #include "defines.h"
-#include "matrixOps.h"
 #include "contactCreation.h"
 
 
@@ -32,23 +31,6 @@ int main(void) {
 
     //runSimulationGrid();
     return 0;
-}
-void runSimulationGrid() {
-    int row = 25;
-    int col = 25;
-    int steps = 56;
-
-    person** matrix = initializeMatrix(row, col);
-    printMatrix(matrix, row, col);
-    matrix[row/2-1][col/2-1].status = infected;
-
-    for (int i = 0; i < steps; i++) {
-        infectedGrid(matrix, row, col);
-        printf("\n");
-        printf("%d\n",i+1);
-        printMatrix(matrix, row, col);
-    }
-
 }
 
 void generateTxtFile(int people,int contacts) {
