@@ -24,15 +24,20 @@ int main(void) {
     //srand(1);
     srand(time(NULL));
 
-    int people = 100000, contacts = 10;
+    int people = 10000, contacts = 10;
+    double beta = 0.304;
+    int steps = 30;
 
-    structArrayFromTxt(people,contacts);
+    generateTxtFile(people, contacts);
+    person* population = structArrayFromTxt(people,contacts);
 
-
+    seedInfection(population, people, 1);
+    runSimulation(population, people, contacts, beta, steps);
 
     //runSimulationGrid();
     return 0;
 }
+
 void runSimulationGrid() {
     int row = 25;
     int col = 25;
@@ -50,6 +55,7 @@ void runSimulationGrid() {
     }
 
 }
+
 
 void generateTxtFile(int people,int contacts) {
 

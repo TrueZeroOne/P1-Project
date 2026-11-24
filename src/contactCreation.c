@@ -92,7 +92,7 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
                         list1[pos]==list2[cmp] && list2[pos]==list1[cmp]) {
 
                         noBadPairs = 0;
-                        int random = rand() % ((stubTotal/2)+1);
+                        int random = rand() % ((stubTotal/2));
 
                         int temp = list1[random];
                         list1[random] = list1[pos];
@@ -103,7 +103,7 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
             }
         }
 
-    }while (noBadPairs);
+    }while (!noBadPairs);
 
     //Creates an 2D array[personID] [contactNumber]
 
