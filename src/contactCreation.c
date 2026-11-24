@@ -5,8 +5,6 @@
 #include "defines.h"
 #include "contactCreation.h"
 
-void validSwitch(int** adj, int x, int y, int amountPeople);
-int index(int x, int y, int amountPeople);
 /************************************************************
  * This function writes the array of contacts in a txt-file *
  ************************************************************/

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.3)
+cmake_minimum_required(VERSION 4.1.2)
 project(P1_Project C)
 set(CMAKE_C_STANDARD 11)
 
