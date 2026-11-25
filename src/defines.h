@@ -1,5 +1,8 @@
+#include <stdint.h>
 #ifndef DEFINES_H
 #define DEFINES_H
+
+uint32_t rand32(void);
 
 typedef enum {
     susceptible, infected

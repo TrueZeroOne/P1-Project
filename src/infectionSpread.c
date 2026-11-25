@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "infectionSpread.h"
+#include "defines.h"
+#include <stdint.h>
 
 /*****************************************************************************
  * SI model on a contact network.
@@ -24,10 +26,10 @@
  * The cast to double matters: rand() / RAND_MAX would be integer division.
  * Adding 1.0 to RAND_MAX makes sure 1.0 itself can never be returned.
  *****************************************************************************/
-static double randomUniform(void) {
-    return rand() / ((double)RAND_MAX + 1.0);
-}
 
+static double randomUniform(void) {
+    return rand32() / ((double)UINT32_MAX + 1.0);
+}
 
 /*****************************************************************************
  * Infects initialInfected randomly chosen people.
@@ -41,10 +43,27 @@ static double randomUniform(void) {
  * initialInfected people end up infected. initialInfected must therefore not
  * exceed the number of susceptible people, or the loop never ends.
  *****************************************************************************/
+int read_people_from_file(people_t people[], int number_of_people, FILE *fp){
+    people_t *input_people = malloc(1000000 * sizeof(people_t));
+    FILE* input_file = fopen("1Mp-14c.txt", "r");
+
+    if (input_file == NULL) {
+        printf("Error: could not open file");
+        exit(EXIT_FAILURE);
+    }
+
+    int number_of_people_read = read_people_from_file(input_people, 1000000, input_file);
+
+    fclose(input_file);
+    return 0;
+}
+
+
+
 void seedInfection(person* population, int amountPeople, int initialInfected) {
     int placed = 0;
     while (placed < initialInfected) {
-        int id = rand() % amountPeople;
+        int id = rand32() % amountPeople;
         if (population[id].status == susceptible) {  // skip already infected
             population[id].status = infected;
             placed++;

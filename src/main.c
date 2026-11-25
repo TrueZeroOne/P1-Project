@@ -23,7 +23,7 @@ int main(void) {
     //srand(1);
     srand(time(NULL));
 
-    int people = 10000, contacts = 10;
+    int people = 50000, contacts = 10;
     double beta = 0.304;
     int steps = 30;
 

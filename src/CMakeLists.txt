@@ -1,5 +1,5 @@
 add_library(infectionSpread infectionSpread.c)
-add_library(contactCreation contactCreation.c)
+add_library(contactCreation contactCreation.c defines.c)
 
 target_include_directories(contactCreation PUBLIC .)
 target_include_directories(infectionSpread PUBLIC .)
@@ -11,3 +11,5 @@ target_include_directories(infectionSpread PUBLIC .)
 
 add_executable(P1_Project main.c)
 target_link_libraries(P1_Project infectionSpread contactCreation)
+add_executable(yf main.c infectionSpread.c)
+target_link_libraries(yf PRIVATE contactCreation)
