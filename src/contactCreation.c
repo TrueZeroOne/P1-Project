@@ -6,8 +6,14 @@
 #include "contactCreation.h"
 
 /************************************************************
- * This function writes the array of contacts in a txt-file *
+ * This function writes the array of contacts in a txt-file
+ * @param file The file containing the generated list of contacts, in write mode.
+ * @param amountPeople The amount of people int the simulation.
+ * @param contactsPerPerson The amount of contacts per person.
+ * @param contacts the previously generated list of each person and their contacts.
  ************************************************************/
+
+
 void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int** contacts) {
     for (int row = 0; row < amountPeople; row++) {
         for (int col = 0; col < contactsPerPerson; col++) {
@@ -19,7 +25,10 @@ void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int** cont
 
 
 /*********************************************************************************************************
- * Makes an array of person (contacts + status), by reading txt-file and declare people as susceptible   *
+ * Makes an array of person (contacts + status), by reading txt-file and declare people as susceptible
+ * @param file The file containing the generated list of contacts, in read mode.
+ * @param amountPeople The amount of people int the simulation.
+ * @param contactsPerPerson The amount of contacts per person.
  *********************************************************************************************************/
 person* createPopulation(FILE* file, int amountPeople, int contactsPerPerson) {
     person* array = malloc(sizeof(person)*amountPeople);
@@ -41,10 +50,11 @@ person* createPopulation(FILE* file, int amountPeople, int contactsPerPerson) {
 }
 
 /***************************************
- * Generate contacts for every person  *
+ * Generate contacts for every person
+ * @param amountPeople The amount of people int the simulation.
+ * @param contactsPerPerson The amount of contacts per person.
  ***************************************/
 int** makeContacts(int amountPeople,int contactsPerPerson) {
-
     // Create a massive list consisting of every person (their ID) written out x (contactsPerPerson) amount of times.
 
     int* stubs = malloc(sizeof(int)*amountPeople*contactsPerPerson);
@@ -125,74 +135,5 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
 
     printf("Found %d bad pairs",badPairs);
 
-
-
-
-
-
-
-
-
-    //Creates an 2D array[personID] [contactNumber]
-
-    // int** contactBook = malloc(sizeof(int*)*amountPeople);
-    //
-    // for (int i = 0; i < amountPeople; ++i) {
-    //     contactBook[i] = malloc(sizeof(int)*contactsPerPerson);
-    //
-    //     for (int j = 0; j < contactsPerPerson; j++) {
-    //         contactBook[i][j] = -1;
-    //
-    //     }
-    // }
-
-    // Reads through the list and adds the found contacts to each personID's list of contacts
-
-    // for (int i = 0; i < (stubTotal/2); ++i) {
-    //
-    //     int id1 = list1[i];
-    //     int id2 = list2[i];
-    //
-    //     //id1 is updated
-    //     for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
-    //         if (contactBook[id1][contactPos] == -1) {
-    //
-    //             contactBook[id1][contactPos] = id2;
-    //             break;
-    //         }
-    //
-    //     }
-    //     //id2 is updated
-    //     for (int contactPos = 0; contactPos < contactsPerPerson; ++contactPos) {
-    //         if (contactBook[id2][contactPos] == -1) {
-    //
-    //             contactBook[id2][contactPos] = id1;
-    //             break;
-    //         }
-    //     }
-    // }
-    //
-    // // We now have a 2D array with each persons (ID) contacts
-
-    //return contactBook;
+    return  NULL;
 }
-
-// void validSwitch(int** adj, int x, int y, int amountPeople) {
-//     int randomX = rand() % amountPeople;
-//     for (int i = 0; i < amountPeople; ++i) {
-//         if (adj[randomX][i] > 0) {
-//             if (adj[x][i] == 0 && adj[randomX][y] == 0) {
-//                 adj[x][y] -= 1;
-//                 adj[randomX][i] -= 1;
-//                 adj[randomX][y] += 1;
-//                 adj[x][i] += 1;
-//                 break;
-//             }
-//         }
-//     }
-//     if (adj[x][y] > 1) validSwitch(adj, x, y, amountPeople);
-// }
-//
-// int index(int x, int y, int amountPeople) {
-//     return x + y * amountPeople;
-// }
