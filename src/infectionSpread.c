@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include "infectionSpread.h"
+#include "defines.h"
 
 /*****************************************************************************
  * SI model on a contact network.

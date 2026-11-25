@@ -14,10 +14,10 @@
  ************************************************************/
 
 
-void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int** contacts) {
+void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int* contacts) {
     for (int row = 0; row < amountPeople; row++) {
         for (int col = 0; col < contactsPerPerson; col++) {
-            fprintf(file, "%d ", contacts[row][col]);
+            fprintf(file, "%d ", contacts[col+row*contactsPerPerson]);
         }
         fprintf(file, "\n");
     }
@@ -54,7 +54,7 @@ person* createPopulation(FILE* file, int amountPeople, int contactsPerPerson) {
  * @param amountPeople The amount of people int the simulation.
  * @param contactsPerPerson The amount of contacts per person.
  ***************************************/
-int** makeContacts(int amountPeople,int contactsPerPerson) {
+int* makeContacts(int amountPeople,int contactsPerPerson) {
     // Create a massive list consisting of every person (their ID) written out x (contactsPerPerson) amount of times.
 
     int* stubs = malloc(sizeof(int)*amountPeople*contactsPerPerson);
@@ -129,11 +129,74 @@ int** makeContacts(int amountPeople,int contactsPerPerson) {
         } else {
             list1[badPairs] = id1;
             list2[badPairs] = id2;
+            printf("%d %d\n",id1,id2);
             badPairs++;
         }
     }
 
-    printf("Found %d bad pairs",badPairs);
+    printf("\nFound %d bad pairs\n\n",badPairs);
 
-    return  NULL;
+    int secondaryBadPairs = 0;
+    int currentBadpairs = badPairs;
+
+    do {
+        currentBadpairs -= secondaryBadPairs;
+        secondaryBadPairs = 0;
+
+        for (int i = 0; i < currentBadpairs; ++i) {
+
+            isBad = 0;
+
+            int id1 = list1[i+1];
+            if (i+1 == currentBadpairs) {
+                id1 = list1[0];
+            }
+
+            int id2 = list2[i];
+
+            if (id1 == id2) { //check for self-loops
+                isBad = 1;
+            }
+
+
+            if (!isBad) {
+                for (int j = 0; j < currentContacts[id1]; ++j) {
+
+                    if (contactBook[id1*contactsPerPerson+j] == id2) {
+                        isBad = 1;
+                        break;
+                    }
+
+                }
+            }
+
+            if (!isBad) {
+                contactBook[id1 * contactsPerPerson + currentContacts[id1]++] = id2;
+                contactBook[id2 * contactsPerPerson + currentContacts[id2]++] = id1;
+
+
+            } else {
+                // list1[badPairs] = id1;
+                // list2[badPairs] = id2;
+                secondaryBadPairs++;
+                printf("B");
+            }
+
+            printf("%d %d\n",id1,id2);
+
+        }
+
+        printf("\nFound %d bad pairs\n",secondaryBadPairs);
+    }
+
+    while (secondaryBadPairs>0);
+
+    free(list1);
+    free(list2);
+
+
+
+
+    return  contactBook;
 }
+
