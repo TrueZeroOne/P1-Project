@@ -22,6 +22,7 @@ person* structArrayFromTxt(int people,int contacts);
 int main(void) {
 
     int seed = 100;
+    seed_rand32(seed);
     //int seed = time(NULL);
     srand(seed);
     printf("Seed: %d\n",seed);
