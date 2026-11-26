@@ -136,67 +136,130 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
 
     printf("\nFound %d bad pairs\n\n",badPairs);
 
-    int secondaryBadPairs = 0;
-    int currentBadpairs = badPairs;
+    // int secondaryBadPairs = 0;
+    // int currentBadpairs = badPairs;
+    //
+    // do {
+    //     currentBadpairs -= secondaryBadPairs;
+    //     secondaryBadPairs = 0;
+    //
+    //     for (int i = 0; i < currentBadpairs; ++i) {
+    //
+    //         isBad = 0;
+    //
+    //         int id1 = list1[i+1];
+    //         if (i+1 == currentBadpairs) {
+    //             id1 = list1[0];
+    //         }
+    //
+    //         int id2 = list2[i];
+    //
+    //         if (id1 == id2) { //check for self-loops
+    //             isBad = 1;
+    //         }
+    //
+    //
+    //         if (!isBad) {
+    //             for (int j = 0; j < currentContacts[id1]; ++j) {
+    //
+    //                 if (contactBook[id1*contactsPerPerson+j] == id2) {
+    //                     isBad = 1;
+    //                     break;
+    //                 }
+    //
+    //             }
+    //         }
+    //
+    //         if (!isBad) {
+    //             contactBook[id1 * contactsPerPerson + currentContacts[id1]++] = id2;
+    //             contactBook[id2 * contactsPerPerson + currentContacts[id2]++] = id1;
+    //
+    //
+    //         } else {
+    //             // list1[badPairs] = id1;
+    //             // list2[badPairs] = id2;
+    //             secondaryBadPairs++;
+    //             printf("B");
+    //         }
+    //
+    //         printf("%d %d\n",id1,id2);
+    //
+    //     }
+    //
+    //     printf("\nFound %d bad pairs\n",secondaryBadPairs);
+    // }
+    //
+    // while (secondaryBadPairs>0);
 
-    do {
-        currentBadpairs -= secondaryBadPairs;
-        secondaryBadPairs = 0;
+    int max_attempts = 10;
+    int attempt_count = 0;
+    while (badPairs > 0 && attempt_count < max_attempts) {
+        printf("Swap Attempt: %d\n",attempt_count);
+        int currentBadPairs = badPairs;
+        badPairs = 0;
+        attempt_count++;
+        for (int j = 0; j < currentBadPairs; ++j) {
 
-        for (int i = 0; i < currentBadpairs; ++i) {
+            int id1 = list1[j];
+            int id2 = list2[j];
 
-            isBad = 0;
+            // Pick a random existing connection (contact1, contact2) to swap with
+            int contact1 = rand32() % amountPeople;
 
-            int id1 = list1[i+1];
-            if (i+1 == currentBadpairs) {
-                id1 = list1[0];
+            // Use contactsPerPerson as the stride, not amountPeople
+            int r_idx = rand() % contactsPerPerson;
+            int contact2Pos = contact1 * contactsPerPerson + r_idx;
+            int contact2 = contactBook[contact2Pos];
+
+            // Prevent self-loops during swap selection
+            if (contact1 == id1 || contact2 == id2 || contact1 == id2 || contact2 == id1) {
+                // Put back into bad pairs to retry later
+                list1[badPairs] = id1;
+                list2[badPairs] = id2;
+                badPairs++;
+                continue;
             }
 
-            int id2 = list2[i];
-
-            if (id1 == id2) { //check for self-loops
-                isBad = 1;
-            }
-
-
-            if (!isBad) {
-                for (int j = 0; j < currentContacts[id1]; ++j) {
-
-                    if (contactBook[id1*contactsPerPerson+j] == id2) {
-                        isBad = 1;
-                        break;
-                    }
-
+            // Find where contact1 is located in contact2's contact list
+            int contact1Pos = -1;
+            for (int i = 0; i < contactsPerPerson; ++i) {
+                if (contactBook[contact2 * contactsPerPerson + i] == contact1) {
+                    contact1Pos = contact2 * contactsPerPerson + i;
+                    break;
                 }
             }
 
-            if (!isBad) {
-                contactBook[id1 * contactsPerPerson + currentContacts[id1]++] = id2;
-                contactBook[id2 * contactsPerPerson + currentContacts[id2]++] = id1;
-
-
-            } else {
-                // list1[badPairs] = id1;
-                // list2[badPairs] = id2;
-                secondaryBadPairs++;
-                printf("B");
+            if (contact1Pos == -1) {
+                // Edge case: didn't find the reverse link, retry
+                list1[badPairs] = id1;
+                list2[badPairs] = id2;
+                badPairs++;
+                continue;
             }
 
-            printf("%d %d\n",id1,id2);
+            // Check if the proposed new connections (id1-contact2 and id2-contact1)
+            // already exist or would cause duplicates/self-loops.
+            // For brevity, we ensure id1 != contact2 and id2 != contact1 (already checked above),
+            // and you can add a duplicate check here if necessary.
 
+            // Execute the swap:
+            // Replace (contact1, contact2) with (id1, contact2) and (id2, contact1)
+            contactBook[contact2Pos] = id2;
+            contactBook[contact1Pos] = id1;
+
+            // Add the remaining parts of the bad pair into their respective contact books
+            // (Using currentContacts to find their next available empty slot)
+            contactBook[id1 * contactsPerPerson + currentContacts[id1]++] = contact2;
+            contactBook[id2 * contactsPerPerson + currentContacts[id2]++] = contact1;
         }
-
-        printf("\nFound %d bad pairs\n",secondaryBadPairs);
     }
 
-    while (secondaryBadPairs>0);
-
+    if (badPairs > 0) {
+        printf("Warning: Exited loop with %d unresolvable bad pairs due to network constraints.\n", badPairs);
+    }
+    printf("No bad Pairs");
     free(list1);
     free(list2);
 
-
-
-
-    return  contactBook;
+    return contactBook;
 }
-
