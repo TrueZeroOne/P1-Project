@@ -17,13 +17,8 @@
 //     return r;
 // }
 
-// Use _Thread_local (C11+) so each thread gets its own independent state
-// without mutex overhead. Fall back to standard static if using C99.
-#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
-static _Thread_local uint32_t rng_state = 2463534242U;
-#else
+
 static uint32_t rng_state = 2463534242U;
-#endif
 
 // Optional: Call this once to seed it with something non-zero
 void seed_rand32(uint32_t seed) {

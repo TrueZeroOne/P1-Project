@@ -70,6 +70,38 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
     printf("List made\n");
     //Shuffle the massive list using Fisher-Yates
 
+
+    // for (int i = stubTotal-1; i > 0 ; --i) {
+    //
+    //     int saveRandom;
+    //
+    //     for (int j = 0; j < 4; ++j) {
+    //         if (j < 3) {
+    //             int random = rand32()% (i+1);
+    //             saveRandom;
+    //
+    //             int temp = stubs[i];
+    //             stubs[i] = stubs[random];
+    //             stubs[random] = temp;
+    //
+    //         }
+    //
+    //         if (j == 3) {
+    //             saveRandom;
+    //
+    //             int temp = stubs[i];
+    //             stubs[i] = stubs[saveRandom];
+    //             stubs[saveRandom] = temp;
+    //
+    //             j = 0;
+    //         }
+    //
+    //     }
+    // }
+    // printf("Shuffled\n");
+
+
+
     for (int i = stubTotal-1; i > 0 ; --i) {
 
         int j = rand32()% (i+1);
