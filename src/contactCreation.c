@@ -5,58 +5,15 @@
 #include "defines.h"
 #include "contactCreation.h"
 
-/************************************************************
- * This function writes the array of contacts in a txt-file
- * @param file The file containing the generated list of contacts, in write mode.
- * @param amountPeople The amount of people int the simulation.
- * @param contactsPerPerson The amount of contacts per person.
- * @param contacts the previously generated list of each person and their contacts.
- ************************************************************/
 
-
-void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int* contacts) {
-    for (int row = 0; row < amountPeople; row++) {
-        for (int col = 0; col < contactsPerPerson; col++) {
-            fprintf(file, "%d ", contacts[col+row*contactsPerPerson]);
-        }
-        fprintf(file, "\n");
-    }
-}
-
-
-/*********************************************************************************************************
- * Makes an array of person (contacts + status), by reading txt-file and declare people as susceptible
- * @param file The file containing the generated list of contacts, in read mode.
- * @param amountPeople The amount of people int the simulation.
- * @param contactsPerPerson The amount of contacts per person.
- *********************************************************************************************************/
-person* createPopulation(FILE* file, int amountPeople, int contactsPerPerson) {
-    person* array = malloc(sizeof(person)*amountPeople);
-
-    for (int personNumber = 0; personNumber < amountPeople; ++personNumber) {
-        array[personNumber].status = susceptible;
-
-        array[personNumber].contacts = malloc(sizeof(int)*contactsPerPerson);
-
-        for (int contactNumber = 0; contactNumber < contactsPerPerson; ++contactNumber) {
-
-            fscanf(file,"%d", &array[personNumber].contacts[contactNumber]);
-
-        }
-
-    }
-    return array;
-
-}
-
-/***************************************
+/**
  * Generate contacts for every person.
  * The contacts are randomly* generated and each contact goes both ways, and no double pairings or self-pairings exist.
  * The function currently doesn't account for families or friends etc..
  * The function can possible create disconnected groups (though the chance is minimal, but something to keep in mind).
  * @param amountPeople The amount of people in the simulation.
  * @param contactsPerPerson The amount of contacts per person.
- ***************************************/
+ */
 int* makeContacts(int amountPeople,int contactsPerPerson) {
 
     // Create a massive list (1D) consisting of every person (their ID) written out x (contactsPerPerson) amount of times.
@@ -151,7 +108,6 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
         } else {
             list1[badPairs] = id1;
             list2[badPairs] = id2;
-            printf("%d %d\n",id1,id2);
             badPairs++;
         }
     }
@@ -236,4 +192,24 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
     free(currentContacts);
 
     return contactBook;
+}
+
+/**
+ * Loops throug all people setting their infection status and copying their contacts over from the contact array.
+ * @param amountPeople The amount of people in the simulation
+ * @param contactsPerPerson The amount of contacts per person
+ * @param contacts The list of all contacts
+ * @return An array or the struct Person with their information filled out.
+ */
+person* makePeople(int amountPeople, int contactsPerPerson, int* contacts) {
+
+    person* peopleArray = malloc (sizeof(person) * amountPeople);
+    for (int contactNumber = 0; contactNumber < amountPeople; ++contactNumber) {
+        peopleArray[contactNumber].status = susceptible;
+        peopleArray[contactNumber].contacts = malloc(sizeof(int) * contactsPerPerson);
+        for (int i = 0; i < contactsPerPerson; ++i) {
+            peopleArray[contactNumber].contacts[i] = contacts[contactNumber * contactsPerPerson+i];
+        }
+    }
+    return peopleArray;
 }
