@@ -5,7 +5,6 @@
 #include "defines.h"
 
 typedef struct {
-    int person_nr;
     int contact1;
     int contact2;
     int contact3;
@@ -22,7 +21,7 @@ typedef struct {
     int contact14;
 } people_t;
 
-int read_people_from_file(people_t people[], int number_of_people, FILE *fp);
+int read_people_from_file(people_t people[], int number_of_people);
 
 void seedInfection(person* population, int amountPeople, int initialInfected);
 int countInfected(const person* population, int amountPeople);

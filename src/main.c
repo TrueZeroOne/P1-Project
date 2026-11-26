@@ -23,16 +23,25 @@ int main(void) {
     //srand(1);
     srand(time(NULL));
 
-    int people = 50000, contacts = 10;
+    int people = 1000000, contacts = 14;
     double beta = 0.304;
     int steps = 30;
 
-    generateTxtFile(people, contacts);
+
     person* population = structArrayFromTxt(people,contacts);
+
+    if (population==NULL) {
+        return EXIT_FAILURE;
+    }
 
     seedInfection(population, people, 1);
     runSimulation(population, people, contacts, beta, steps);
 
+    // freeing the memmory we reserved with malloc in createPopulation()
+    for (int i = 0; i < people; i++) {
+        free(population[i].contacts);
+    }
+    free(population);
     //runSimulationGrid();
     return 0;
 }
@@ -50,8 +59,12 @@ void generateTxtFile(int people,int contacts) {
 
 person* structArrayFromTxt(int people,int contacts) {
 
-    FILE *readingFile = fopen("contactsTest.txt", "r");
+    FILE *readingFile = fopen("1Mp-14c.txt", "r");
 
+    if (readingFile == NULL) {
+        printf("Error: could not open file");
+        exit(EXIT_FAILURE);
+    }
     person* population= createPopulation(readingFile,people,contacts);
 
     fclose(readingFile);
