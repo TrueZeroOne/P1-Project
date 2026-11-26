@@ -10,7 +10,6 @@ typedef struct person {
     int* contacts; // List of contact
 } person;
 
-// uint32_t rand32();
 
 void seed_rand32(uint32_t seed);
 uint32_t rand32(void);
