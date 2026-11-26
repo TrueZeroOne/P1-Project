@@ -1,5 +1,7 @@
+#ifndef CONTACT_CREATION_H
+#define CONTACT_CREATION_H
 
-void writeToFile(FILE* file, int amountPeople, int contactsPerPerson, int** contacts);
+int* makeContacts(int amountPeople, int contactsPerPerson);
+person* makePeople(int amountPeople, int contactsPerPerson, int* contacts);
 
-person* createPopulation(FILE* file, int amountPeople, int contactsPerPerson);
-int** makeContacts(int amountPeople, int contactsPerPerson);
+#endif

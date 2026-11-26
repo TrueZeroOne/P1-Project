@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include "infectionSpread.h"
+#include "defines.h"
 
 /*****************************************************************************
  * SI model on a contact network.
@@ -44,7 +46,7 @@ static double randomUniform(void) {
 void seedInfection(person* population, int amountPeople, int initialInfected) {
     int placed = 0;
     while (placed < initialInfected) {
-        int id = rand() % amountPeople;
+        int id = rand32() % amountPeople;
         if (population[id].status == susceptible) {  // skip already infected
             population[id].status = infected;
             placed++;
@@ -69,7 +71,7 @@ int countInfected(const person* population, int amountPeople) {
  * afterwards.
  *
  * Parameters:
- *   contactsPerperrson - length of each person's contacts array
+ *   contactsPerPerson - length of each person's contacts array
  *   beta              - probability that an infected person infects one
  *                       susceptible contact during this step (0.0 to 1.0)
  *

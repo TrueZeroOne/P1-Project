@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,53 +9,34 @@
 #include "infectionSpread.h"
 
 
-
-
-void runSimulationGrid();
-
-void generateTxtFile(int people,int contacts);
-
-person* structArrayFromTxt(int people,int contacts);
-
+person* generatePeople(int people,int contacts);
 
 
 int main(void) {
 
-    //srand(1);
-    srand(time(NULL));
+    // Seeding 2 random generators
+    int seed = time(NULL);
+    seed_rand32(seed);
+    srand(seed);
 
-    int people = 10000, contacts = 10;
+    // Defining settings for the simulation
+    int people = 6000000, contacts = 14;
     double beta = 0.304;
     int steps = 30;
 
-    generateTxtFile(people, contacts);
-    person* population = structArrayFromTxt(people,contacts);
+    generatePeople(people, contacts);
 
-    seedInfection(population, people, 1);
-    runSimulation(population, people, contacts, beta, steps);
-
-    //runSimulationGrid();
     return 0;
 }
 
+/**
+ * Function to generate the array of people
+ * @param people The amount of people
+ * @param contacts The amount of contacts per person
+ * @return Returns the Array of people with their information
+ */
+person* generatePeople(int people,int contacts) {
+    int* contactList = makeContacts(people, contacts);
+    return makePeople(people, contacts, contactList);
 
-void generateTxtFile(int people,int contacts) {
-
-    int** array = makeContacts(people, contacts);
-
-    FILE *file = fopen("contactsTest.txt", "w");
-    writeToFile(file, people, contacts, array);
-    fclose(file);
-
-}
-
-person* structArrayFromTxt(int people,int contacts) {
-
-    FILE *readingFile = fopen("contactsTest.txt", "r");
-
-    person* population= createPopulation(readingFile,people,contacts);
-
-    fclose(readingFile);
-
-    return population;
 }
