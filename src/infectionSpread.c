@@ -66,14 +66,13 @@ int countInfected(const person* population, int amountPeople) {
     return count;
 }
 
-/*****************************************************************************
+/**
  * Simulates one time step and returns the total number of infected people
  * afterwards.
  *
- * Parameters:
- *   contactsPerPerson - length of each person's contacts array
- *   beta              - probability that an infected person infects one
- *                       susceptible contact during this step (0.0 to 1.0)
+ *
+ *   @param contactsPerPerson length of each person's contacts array
+ *   @param beta probability that an infected person infects one susceptible contact during this step (0.0 to 1.0)
  *
  * Works in two phases:
  *   1. Scan:  every infected person tries to infect each susceptible contact.
@@ -83,7 +82,7 @@ int countInfected(const person* population, int amountPeople) {
  * Statuses are not changed during the scan. If they were, a person infected
  * early in the loop could infect others later in the same loop, and how far
  * the infection travels in one step would depend on the array order.
- *****************************************************************************/
+ */
 int stepInfection(person* population, int amountPeople,
                   int contactsPerPerson, double beta) {
 
