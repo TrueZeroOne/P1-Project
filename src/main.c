@@ -11,7 +11,7 @@
 
 
 person* generatePeople(int people,int contacts);
-void getInput(int* people, int* contacts, double* beta, int* steps);
+void getInput(int* people, int* contacts, double* beta, int* steps, int* infecded);
 
 
 int main(void) {
@@ -26,10 +26,10 @@ int main(void) {
     // Defining settings for the simulation
     int people = 6000000, contacts = 14;
     double beta = 0.304;
-    int steps = 30;
+    int steps = 30, initialInfected = 10;
 
     //Get input from User
-    getInput(&people,&contacts,&beta,&steps);
+    getInput(&people,&contacts,&beta,&steps, &initialInfected);
 
 
     printf("Generating simulation population\n");
@@ -50,12 +50,13 @@ person* generatePeople(int people,int contacts) {
     return makePeople(people, contacts, contactList);
 }
 
-void getInput(int* people, int* contacts, double* beta, int* steps) {
+void getInput(int* people, int* contacts, double* beta, int* steps, int* infecded) {
     printf("Standard Settings:\n"
            "People: %d\n"
            "Contacts per Person: %d\n"
            "Steps: %d\n"
-           "Beta: %lf\n",*people,*contacts,*steps,*beta);
+           "Beta: %lf\n"
+           "Initial infected %d\n",*people,*contacts,*steps,*beta, *infecded);
     printf("Get User input? (Y/n)");
     char userInput;
     scanf(" %c",&userInput);
@@ -68,6 +69,8 @@ void getInput(int* people, int* contacts, double* beta, int* steps) {
         scanf("%d",steps);
         printf("Input beta (transmission rate) of disease:\n");
         scanf("%lf",beta);
+        printf("Input Initial infectings:\n");
+        scanf("%d",infecded);
         return;
     }
     printf("\e[1;1H\e[2J");
