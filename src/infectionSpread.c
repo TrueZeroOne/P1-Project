@@ -31,7 +31,7 @@ static double randomUniform(void) {
     return rand() / ((double)RAND_MAX + 1.0);
 }
 
-/*****************************************************************************
+/**
  * Infects initialInfected randomly chosen people.
  *
  * Parameters:
@@ -42,38 +42,7 @@ static double randomUniform(void) {
  * Picks are repeated until the chosen person is susceptible, so exactly
  * initialInfected people end up infected. initialInfected must therefore not
  * exceed the number of susceptible people, or the loop never ends.
- *****************************************************************************/
-
-// //Reading people from list
-// int read_people_from_file(people_t people[], int number_of_people){
-//
-//     people_t *input_people = malloc(1000000 * sizeof(people_t));
-//     FILE* input_file = fopen("1Mp-14c.txt", "r");
-//
-//     if (input_file == NULL) {
-//         printf("Error: could not open file");
-//         exit (EXIT_FAILURE);
-//     }
-//
-//     int count = 0;
-// //while loop which scans the list. Uses 14 and then the next 14 contacts. Count++
-//     while (count < number_of_people){
-//         int result = fscanf(input_file, "%d %d %d %d %d %d %d %d %d %d %d %d %d %d",
-//             &people[count].contact1, &people[count].contact2, &people[count].contact3, &people[count].contact4,
-//             &people[count].contact5, &people[count].contact6, &people[count].contact7, &people[count].contact8,
-//             &people[count].contact9, &people[count].contact10, &people[count].contact11,
-//             &people[count].contact12, &people[count].contact13, &people[count].contact14);
-//
-//         if (result != 14){
-//             break;
-//         }
-//         count++;
-//     }
-//     fclose(input_file);
-//     return count;
-//
-//     return 0;
-// }
+ */
 
 
 
@@ -89,9 +58,9 @@ void seedInfection(person* population, int amountPeople, int initialInfected) {
 }
 
 
-/*****************************************************************************
+/**
  * Returns the number of infected people in the population.
- *****************************************************************************/
+ */
 int countInfected(const person* population, int amountPeople) {
     int count = 0;
     for (int i = 0; i < amountPeople; i++) {
@@ -154,13 +123,13 @@ int stepInfection(person* population, int amountPeople,
 }
 
 
-/*****************************************************************************
+/**
  * Runs the simulation for a number of steps and prints the result as CSV
  * (step,infected), which can be redirected to a file and plotted.
  *
  * Step 0 is the state before any spreading, i.e. just the seeded people.
  * Call seedInfection() before this function, otherwise nothing will spread.
- *****************************************************************************/
+ */
 void runSimulation(person* population, int amountPeople,
                    int contactsPerPerson, double beta, int steps) {
     printf("step,infected\n");
