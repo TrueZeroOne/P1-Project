@@ -157,7 +157,7 @@ void runSimulation(person* population, int amountPeople,
     printf("║                                      ║\n");
     printf("╚══════════════════════════════════════╝\n");
     printf("\n");
-    Sleep(1000); //optional delay
+    // Sleep(1000); //optional delay
 
     // print the progression of the epidemic
     printf(" ╔═══════════════════════════════════╗\n");
@@ -173,7 +173,7 @@ void runSimulation(person* population, int amountPeople,
     for (t; t <= steps; t++) {
         int infectedNow = stepInfection(population, amountPeople,
                                         contactsPerPerson, beta);
-        Sleep(200); //optional delay
+        // Sleep(200); //optional delay
         printf(" ║ %-8d ║ %-8d ║ %-11d ║\n",t, infectedNow, countSusceptible(population, amountPeople));
         if (infectedNow == amountPeople) break; // nothing left to infect
     }
