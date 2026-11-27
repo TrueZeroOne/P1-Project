@@ -18,7 +18,8 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
 
     // Create a massive list (1D) consisting of every person (their ID) written out x (contactsPerPerson) amount of times.
 
-    int stubTotal = amountPeople * contactsPerPerson; // stubs being each person ballots for drawing pairs
+    int stubTotal = amountPeople * contactsPerPerson;// stubs being each person ballots for drawing pairs
+    if (stubTotal%2 == 1) stubTotal--; // In case of odd amount of stubs the last is removed
     int* stubs = malloc(sizeof(int) * stubTotal);
     if (stubs == NULL) {
         printf("Could not allocate memory for stubs");
@@ -29,7 +30,9 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
     //keeping track of how many have already been added for each person
     for (int personID = 0; personID < amountPeople; ++personID) {
         for (int stubCount = 0; stubCount < contactsPerPerson; ++stubCount) {
-
+            if (personID*contactsPerPerson + stubCount > stubTotal-1) { // For if it is the last stub in the list when the stub total is odd. We omit the last stub to keep it even
+                continue;
+            }
             stubs[personID * contactsPerPerson + stubCount] = personID;
 
         }
@@ -235,5 +238,6 @@ person* makePeople(int amountPeople, int contactsPerPerson, int* contacts) {
             peopleArray[contactNumber].contacts[i] = contacts[contactNumber * contactsPerPerson+i];
         }
     }
+    free(contacts);
     return peopleArray;
 }

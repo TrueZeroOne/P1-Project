@@ -37,7 +37,7 @@ int main(void) {
     printf("Population of %d with %d contacts generated\n",people,contacts);
 
     printf("Seeding initial infection\n");
-    seedInfection(peopleArray,contacts,initialInfected);
+    seedInfection(peopleArray,people,initialInfected);
     printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
     runSimulation(peopleArray, people, contacts, beta, steps);
     return 0;
@@ -62,21 +62,64 @@ void getInput(int* people, int* contacts, double* beta, int* steps, int* infecde
            "Beta: %lf\n"
            "Initial infected %d\n",*people,*contacts,*steps,*beta, *infecded);
     printf("Get User input? (Y/n):");
-    char userInput;
-    scanf(" %c",&userInput);
-    if (tolower(userInput) == 'y') {
-        printf("Input amount of People:\n");
-        scanf("%d",people);
-        printf("Input amount of contacts per person:\n");
-        scanf("%d",contacts);
-        printf("Input amount of steps in simulation:\n");
-        scanf("%d",steps);
-        printf("Input beta (transmission rate) of disease:\n");
-        scanf("%lf",beta);
-        printf("Input Initial infectings:\n");
-        scanf("%d",infecded);
-        return;
-    }
-    printf("\e[1;1H\e[2J");
-    printf("Running standard Settings\n");
+
+    // ALL INPUT NEEDS TO BE IDIOT PROOF
+    do{
+        char userInput;
+        scanf(" %c",&userInput);
+        if (tolower(userInput) == 'y') {
+            int valid = 0;
+            do {
+                *people = 0;
+                printf("Input amount of People:\n");
+                scanf("%d",people);
+                if (*people >= 100) {
+                    valid = 1;
+                    break;
+                }
+                while ((getchar()) != '\n') { }
+            }while (!valid);
+
+            valid = 0;
+            do {
+                *contacts = 0;
+                printf("Input amount of contacts per person:\n");
+                scanf("%d",contacts);
+                // Check that contacts per person is less than half of the amount of people and that the amount of stubs is less than 500M
+                if (*contacts < (*people/2)-1 && (*contacts * *people) < 500000000){
+                    valid = 1;
+                    break;
+                }
+                while ((getchar()) != '\n') { }
+            }while (!valid);
+
+            valid = 0;
+            do {
+                *steps = 0;
+                printf("Input amount of steps (days) in simulation:\n");
+                scanf("%d",steps);
+                if (*steps >= 365){
+                    valid = 1;
+                    break;
+                }
+                while ((getchar()) != '\n') { }
+            }while (!valid);
+
+
+            printf("Input beta (transmission rate) of disease:\n");
+            scanf("%lf",beta);
+            printf("Input Initial infectings:\n");
+            scanf("%d",infecded);
+            return;
+        }
+        else if (tolower(userInput) == 'n') {
+            printf("\e[1;1H\e[2J"); //Used to Clear the console
+            printf("Running standard Settings\n");
+            return;
+        }
+        printf("Bad Input, try Again\n");
+
+        // clears input buffer by checking leftovers are not \n (new line).
+        while ((getchar()) != '\n') { }
+    }while (1);
 }
