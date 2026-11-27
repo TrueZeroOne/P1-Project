@@ -1,8 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include <windows.h>
 #include "defines.h"
 #include "infectionSpread.h"
+#define BOLD "\033[1m"
+#define BLUE "\033[38;2;0;0;120m"
+#define RED "\033[31m"
+#define GREEN "\033[32m"
+#define YELLOW "\033[33m"
+#define RESET "\033[0m"
 
 
 /**
@@ -56,7 +63,16 @@ void seedInfection(person* population, int amountPeople, int initialInfected) {
         }
     }
 }
-
+/*****************************************************************************
+ * Returns the number of susceptible people in the population.
+ *****************************************************************************/
+int countSusceptible(const person* population, int amountPeople) {
+    int count = 0;
+    for (int i = 0; i < amountPeople; i++) {
+        if (population[i].status == susceptible) count++;
+    }
+    return count;
+}
 
 /**
  * Returns the number of infected people in the population.
@@ -132,13 +148,56 @@ int stepInfection(person* population, int amountPeople,
  */
 void runSimulation(person* population, int amountPeople,
                    int contactsPerPerson, double beta, int steps) {
-    printf("step,infected\n");
-    printf("0,%d\n", countInfected(population, amountPeople));
 
-    for (int t = 1; t <= steps; t++) {
+    // print the starting stats of the epidemic
+    printf("╔══════════════════════════════════════╗\n");
+    printf("║  "BLUE  "EPIDEMIC START" RESET "                      ║\n");
+    printf("╠══════════════════════════════════════╣\n");
+    printf("║                                      ║\n");
+    printf("║  Population:                "BLUE"%-9d"RESET"║\n", amountPeople);
+    printf("║  Upper timeframe in days:   "BLUE"%-9d"RESET"║\n", steps);
+    printf("║  Transmission rate:         "YELLOW"%-9.1f"RESET"║\n", beta * 100);
+    printf("║  Initial infected:          "RED"%-9d"RESET"║\n", countInfected(population, amountPeople));
+    printf("║                                      ║\n");
+    printf("╚══════════════════════════════════════╝\n");
+    printf("\n");
+    // Sleep(1000); //optional delay
+
+    // print the progression of the epidemic
+    printf(" ╔═══════════════════════════════════╗\n");
+    printf(" ║  "BLUE  "EPIDEMIC PROGRESSION" RESET "             ║\n");
+    printf(" ╠══════════╦══════════╦═════════════╣\n");
+    printf(" ║  "BLUE" Step "RESET "  ║ "RED "Infected "RESET "║ "GREEN "Susceptible "RESET "║\n");
+    printf(" ╠══════════╬══════════╬═════════════╣\n");
+    printf(" ║ %-8d ║ %-8d ║ %-11d ║\n",0,countInfected(population, amountPeople),countSusceptible(population, amountPeople));
+
+    int initialInfected = countInfected(population, amountPeople);
+
+    int t = 1;
+    for (t; t <= steps; t++) {
         int infectedNow = stepInfection(population, amountPeople,
                                         contactsPerPerson, beta);
-        printf("%d,%d\n", t, infectedNow);
+        // Sleep(200); //optional delay
+        printf(" ║ %-8d ║ %-8d ║ %-11d ║\n",t, infectedNow, countSusceptible(population, amountPeople));
         if (infectedNow == amountPeople) break; // nothing left to infect
     }
+    printf(" ╚══════════╩══════════╩═════════════╝\n");
+
+    //calculate average infected per day
+    double averageNewInfections = (double)(countInfected(population, amountPeople) - initialInfected) / (t);
+
+
+    // print final overview
+    printf("\n");
+    printf("╔══════════════════════════════════════╗\n");
+    printf("║  "BLUE  "EPIDEMIC OVERVIEW" RESET "                   ║\n");
+    printf("╠══════════════════════════════════════╣\n");
+    printf("║                                      ║\n");
+    printf("║  Days taken:                 "BLUE"%-8d"RESET"║\n", t);
+    printf("║  Average infections per day: "BLUE"%-8.2f"RESET"║\n", averageNewInfections);
+    printf("║  Infected:                   "RED"%-8d"RESET"║\n", countInfected(population, amountPeople));
+    printf("║  Susceptible:                "GREEN"%-8d"RESET"║\n", countSusceptible(population, amountPeople));
+    printf("║                                      ║\n");
+    printf("╚══════════════════════════════════════╝\n");
+
 }
