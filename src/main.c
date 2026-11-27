@@ -61,7 +61,7 @@ void getInput(int* people, int* contacts, double* beta, int* steps, int* infecde
            "Steps: %d\n"
            "Beta: %lf\n"
            "Initial infected %d\n",*people,*contacts,*steps,*beta, *infecded);
-    printf("Get User input? (Y/n)");
+    printf("Get User input? (Y/n):");
     char userInput;
     scanf(" %c",&userInput);
     if (tolower(userInput) == 'y') {

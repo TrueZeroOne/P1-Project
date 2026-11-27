@@ -1,10 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
-#include "infectionSpread.h"
 #include "defines.h"
+#include "infectionSpread.h"
 
-/*****************************************************************************
+
+/**
  * SI model on a contact network.
  *
  * Every person is either susceptible or infected. There is no recovery, so
@@ -17,15 +18,15 @@
  *
  * Assumes the population array comes from createPopulation(), i.e. every
  * person has exactly contactsPerPerson entries in their contacts array.
- *****************************************************************************/
+ */
 
 
-/*****************************************************************************
+/**
  * Returns a random double in [0, 1).
  *
  * The cast to double matters: rand() / RAND_MAX would be integer division.
  * Adding 1.0 to RAND_MAX makes sure 1.0 itself can never be returned.
- *****************************************************************************/
+ */
 static double randomUniform(void) {
     return rand() / ((double)RAND_MAX + 1.0);
 }
