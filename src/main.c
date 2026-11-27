@@ -19,6 +19,7 @@ person* structArrayFromTxt(int people,int contacts);
 
 
 int main(void) {
+    system("chcp 65001 > nul");
 
     //srand(1);
     srand(time(NULL));
