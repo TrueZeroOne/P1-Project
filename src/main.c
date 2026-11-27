@@ -1,3 +1,5 @@
+#include <ctype.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,67 +10,117 @@
 #include "infectionSpread.h"
 
 
-
-
-void runSimulationGrid();
-
-void generateTxtFile(int people,int contacts);
-
-person* structArrayFromTxt(int people,int contacts);
-
+person* generatePeople(int people,int contacts);
+void getInput(int* people, int* contacts, double* beta, int* steps, int* infecded);
 
 
 int main(void) {
     system("chcp 65001 > nul");
 
-    //srand(1);
-    srand(time(NULL));
+    // Seeding 2 random generators
+    int seed = time(NULL);
+    printf("Seed:%d\n",seed);
+    seed_rand32(seed);
+    srand(seed);
 
-    int people = 1000000, contacts = 14;
+
+    // Defining settings for the simulation
+    int people = 6000000, contacts = 14;
     double beta = 0.304;
-    int steps = 30;
+    int steps = 30, initialInfected = 10;
+
+    //Get input from User
+    getInput(&people,&contacts,&beta,&steps, &initialInfected);
 
 
-    person* population = structArrayFromTxt(people,contacts);
+    printf("Generating simulation population\n");
+    person* peopleArray = generatePeople(people, contacts);
+    printf("Population of %d with %d contacts generated\n",people,contacts);
 
-    if (population==NULL) {
-        return EXIT_FAILURE;
-    }
-
-    seedInfection(population, people, 1);
-    runSimulation(population, people, contacts, beta, steps);
-
-    // freeing the memmory we reserved with malloc in createPopulation()
-    for (int i = 0; i < people; i++) {
-        free(population[i].contacts);
-    }
-    free(population);
-    //runSimulationGrid();
+    printf("Seeding initial infection\n");
+    seedInfection(peopleArray,people,initialInfected);
+    printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
+    runSimulation(peopleArray, people, contacts, beta, steps);
     return 0;
 }
 
-
-void generateTxtFile(int people,int contacts) {
-
-    int** array = makeContacts(people, contacts);
-
-    FILE *file = fopen("contactsTest.txt", "w");
-    writeToFile(file, people, contacts, array);
-    fclose(file);
-
+/**
+ * Function to generate the array of people
+ * @param people The amount of people
+ * @param contacts The amount of contacts per person
+ * @return Returns the Array of people with their information
+ */
+person* generatePeople(int people,int contacts) {
+    int* contactList = makeContacts(people, contacts);
+    return makePeople(people, contacts, contactList);
 }
 
-person* structArrayFromTxt(int people,int contacts) {
+void getInput(int* people, int* contacts, double* beta, int* steps, int* infecded) {
+    printf("Standard Settings:\n"
+           "People: %d\n"
+           "Contacts per Person: %d\n"
+           "Steps: %d\n"
+           "Beta: %lf\n"
+           "Initial infected %d\n",*people,*contacts,*steps,*beta, *infecded);
+    printf("Get User input? (Y/n):");
 
-    FILE *readingFile = fopen("1Mp-14c.txt", "r");
+    // ALL INPUT NEEDS TO BE IDIOT PROOF
+    do{
+        char userInput;
+        scanf(" %c",&userInput);
+        if (tolower(userInput) == 'y') {
+            int valid = 0;
+            do {
+                *people = 0;
+                printf("Input amount of People:\n");
+                scanf("%d",people);
+                if (*people >= 100) {
+                    valid = 1;
+                    break;
+                }
+                while ((getchar()) != '\n') { }
+            }while (!valid);
 
-    if (readingFile == NULL) {
-        printf("Error: could not open file");
-        exit(EXIT_FAILURE);
-    }
-    person* population= createPopulation(readingFile,people,contacts);
+            valid = 0;
+            do {
+                *contacts = 0;
+                printf("Input amount of contacts per person:\n");
+                scanf("%d",contacts);
+                // Check that contacts per person is less than half of the amount of people and that the amount of stubs is less than 500M
+                if (*contacts < (*people/2)-1 && (*contacts * *people) < 500000000){
+                    valid = 1;
+                    break;
+                }
+                while ((getchar()) != '\n') { }
+            }while (!valid);
 
-    fclose(readingFile);
+            valid = 0;
+            do {
+                *steps = 0;
+                printf("Input amount of steps (days) in simulation:\n");
+                scanf("%d",steps);
+                if (*steps >= 365){
+                    valid = 1;
+                    break;
+                }
+                while ((getchar()) != '\n') { }
+            }while (!valid);
 
-    return population;
+
+            printf("Input beta (transmission rate) of disease:\n");
+            scanf("%lf",beta);
+            printf("Input Initial infectings:\n");
+            scanf("%d",infecded);
+            return;
+        }
+        else if (tolower(userInput) == 'n') {
+            printf("\e[1;1H\e[2J"); //Used to Clear the console
+            printf("Running standard Settings\n");
+            return;
+        }
+        printf("Bad Input, try Again\n");
+
+        // clears input buffer by checking leftovers are not \n (new line).
+        while ((getchar()) != '\n') { }
+    }while (1);
 }

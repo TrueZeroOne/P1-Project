@@ -1,10 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "infectionSpread.h"
-#include "defines.h"
 #include <stdint.h>
+#include "defines.h"
+#include "infectionSpread.h"
 
-/*****************************************************************************
+
+/**
  * SI model on a contact network.
  *
  * Every person is either susceptible or infected. There is no recovery, so
@@ -17,18 +18,17 @@
  *
  * Assumes the population array comes from createPopulation(), i.e. every
  * person has exactly contactsPerPerson entries in their contacts array.
- *****************************************************************************/
+ */
 
 
-/*****************************************************************************
+/**
  * Returns a random double in [0, 1).
  *
  * The cast to double matters: rand() / RAND_MAX would be integer division.
  * Adding 1.0 to RAND_MAX makes sure 1.0 itself can never be returned.
- *****************************************************************************/
-
+ */
 static double randomUniform(void) {
-    return rand32() / ((double)UINT32_MAX + 1.0);
+    return rand() / ((double)RAND_MAX + 1.0);
 }
 
 /*****************************************************************************
@@ -44,36 +44,36 @@ static double randomUniform(void) {
  * exceed the number of susceptible people, or the loop never ends.
  *****************************************************************************/
 
-//Reading people from list
-int read_people_from_file(people_t people[], int number_of_people){
-
-    people_t *input_people = malloc(1000000 * sizeof(people_t));
-    FILE* input_file = fopen("1Mp-14c.txt", "r");
-
-    if (input_file == NULL) {
-        printf("Error: could not open file");
-        exit (EXIT_FAILURE);
-    }
-
-    int count = 0;
-//while loop which scans the list. Uses 14 and then the next 14 contacts. Count++
-    while (count < number_of_people){
-        int result = fscanf(input_file, "%d %d %d %d %d %d %d %d %d %d %d %d %d %d",
-            &people[count].contact1, &people[count].contact2, &people[count].contact3, &people[count].contact4,
-            &people[count].contact5, &people[count].contact6, &people[count].contact7, &people[count].contact8,
-            &people[count].contact9, &people[count].contact10, &people[count].contact11,
-            &people[count].contact12, &people[count].contact13, &people[count].contact14);
-
-        if (result != 14){
-            break;
-        }
-        count++;
-    }
-    fclose(input_file);
-    return count;
-
-    return 0;
-}
+// //Reading people from list
+// int read_people_from_file(people_t people[], int number_of_people){
+//
+//     people_t *input_people = malloc(1000000 * sizeof(people_t));
+//     FILE* input_file = fopen("1Mp-14c.txt", "r");
+//
+//     if (input_file == NULL) {
+//         printf("Error: could not open file");
+//         exit (EXIT_FAILURE);
+//     }
+//
+//     int count = 0;
+// //while loop which scans the list. Uses 14 and then the next 14 contacts. Count++
+//     while (count < number_of_people){
+//         int result = fscanf(input_file, "%d %d %d %d %d %d %d %d %d %d %d %d %d %d",
+//             &people[count].contact1, &people[count].contact2, &people[count].contact3, &people[count].contact4,
+//             &people[count].contact5, &people[count].contact6, &people[count].contact7, &people[count].contact8,
+//             &people[count].contact9, &people[count].contact10, &people[count].contact11,
+//             &people[count].contact12, &people[count].contact13, &people[count].contact14);
+//
+//         if (result != 14){
+//             break;
+//         }
+//         count++;
+//     }
+//     fclose(input_file);
+//     return count;
+//
+//     return 0;
+// }
 
 
 
@@ -100,14 +100,13 @@ int countInfected(const person* population, int amountPeople) {
     return count;
 }
 
-/*****************************************************************************
+/**
  * Simulates one time step and returns the total number of infected people
  * afterwards.
  *
- * Parameters:
- *   contactsPerperrson - length of each person's contacts array
- *   beta              - probability that an infected person infects one
- *                       susceptible contact during this step (0.0 to 1.0)
+ *
+ *   @param contactsPerPerson length of each person's contacts array
+ *   @param beta probability that an infected person infects one susceptible contact during this step (0.0 to 1.0)
  *
  * Works in two phases:
  *   1. Scan:  every infected person tries to infect each susceptible contact.
@@ -117,7 +116,7 @@ int countInfected(const person* population, int amountPeople) {
  * Statuses are not changed during the scan. If they were, a person infected
  * early in the loop could infect others later in the same loop, and how far
  * the infection travels in one step would depend on the array order.
- *****************************************************************************/
+ */
 int stepInfection(person* population, int amountPeople,
                   int contactsPerPerson, double beta) {
 

@@ -1,9 +1,6 @@
 #ifndef INFECTION_SPREAD_H
 #define INFECTION_SPREAD_H
 
-#include <stdio.h>
-#include "defines.h"
-
 typedef struct {
     int contact1;
     int contact2;
@@ -25,10 +22,8 @@ int read_people_from_file(people_t people[], int number_of_people);
 
 void seedInfection(person* population, int amountPeople, int initialInfected);
 int countInfected(const person* population, int amountPeople);
-int stepInfection(person* population, int amountPeople,
-                int contactsPerPerson, double beta);
-void runSimulation(person* population, int amountPeople,
-                int contactsPerPerson, double beta, int steps);
+int stepInfection(person* population, int amountPeople, int contactsPerPerson, double beta);
+void runSimulation(person* population, int amountPeople, int contactsPerPerson, double beta, int steps);
 
 
 #endif
