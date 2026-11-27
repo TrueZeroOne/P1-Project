@@ -20,6 +20,10 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
 
     int stubTotal = amountPeople * contactsPerPerson; // stubs being each person ballots for drawing pairs
     int* stubs = malloc(sizeof(int) * stubTotal);
+    if (stubs == NULL) {
+        printf("Could not allocate memory for stubs");
+        exit(EXIT_FAILURE);
+    }
 
     //Goes through each person and adds their stubs based on contacts per person,
     //keeping track of how many have already been added for each person
@@ -47,6 +51,10 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
     //Creates two lists: list1 and list2 (meaning list1[0] is paired with list2[0])
     int* list1 = malloc(sizeof(int)*stubTotal/2);
     int* list2 = malloc(sizeof(int)*stubTotal/2);
+    if (list1 == NULL || list2 == NULL) {
+        printf("Could not allocate memory for list1 or list2");
+        exit(EXIT_FAILURE);
+    }
 
     for (int i = 0; i < stubTotal; i += 2) {
         list1[i/2] = stubs[i];
@@ -58,10 +66,18 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
     //Array with each persons contacts. The contacts of a given person is found:
     //PersonID * contactsPerPerson + the number of the contact (0 - contactsPerPerson)
     int* contactBook = malloc(sizeof(int)*stubTotal);
+    if (contactBook == NULL) {
+        printf("Could not allocate memory for contactBook");
+        exit(EXIT_FAILURE);
+    }
 
     //Keeps track of the current amount of contacts each person has.
     //Calloc is used to ensure everyone starts at 0.
     int* currentContacts = calloc(amountPeople,sizeof(int));
+    if (currentContacts == NULL) {
+        printf("Could not allocate memory for currentContacts");
+        exit(EXIT_FAILURE);
+    }
 
     //Initial pairing round:
     //We check whether each pair is valid (not self-loop or duplicate)
@@ -204,9 +220,17 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
 person* makePeople(int amountPeople, int contactsPerPerson, int* contacts) {
 
     person* peopleArray = malloc (sizeof(person) * amountPeople);
+    if (peopleArray == NULL) {
+        printf("Could not allocate memory for peopleArray");
+        exit(EXIT_FAILURE);
+    }
     for (int contactNumber = 0; contactNumber < amountPeople; ++contactNumber) {
         peopleArray[contactNumber].status = susceptible;
         peopleArray[contactNumber].contacts = malloc(sizeof(int) * contactsPerPerson);
+        if (peopleArray[contactNumber].contacts == NULL) {
+            printf("Could not allocate memory for person %ds contacts", contactNumber);
+            exit(EXIT_FAILURE);
+        }
         for (int i = 0; i < contactsPerPerson; ++i) {
             peopleArray[contactNumber].contacts[i] = contacts[contactNumber * contactsPerPerson+i];
         }
