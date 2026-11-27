@@ -33,9 +33,13 @@ int main(void) {
 
 
     printf("Generating simulation population\n");
-    generatePeople(people, contacts);
-    printf("Population of %d with %d contacts generated",people,contacts);
+    person* peopleArray = generatePeople(people, contacts);
+    printf("Population of %d with %d contacts generated\n",people,contacts);
 
+    printf("Seeding initial infection\n");
+    seedInfection(peopleArray,contacts,initialInfected);
+    printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
+    runSimulation(peopleArray, people, contacts, beta, steps);
     return 0;
 }
 
