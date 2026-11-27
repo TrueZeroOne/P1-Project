@@ -15,6 +15,7 @@ void getInput(int* people, int* contacts, double* beta, int* steps, int* infecde
 
 
 int main(void) {
+    system("chcp 65001 > nul");
 
     // Seeding 2 random generators
     int seed = time(NULL);
