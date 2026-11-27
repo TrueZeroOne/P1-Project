@@ -1,5 +1,8 @@
+#include <stdint.h>
 #ifndef DEFINES_H
 #define DEFINES_H
+
+uint32_t rand32(void);
 
 typedef enum {
     susceptible, infected
@@ -9,5 +12,8 @@ typedef struct person {
     infection_state status;
     int* contacts; // List of contact
 } person;
+
+void seed_rand32(uint32_t seed);
+uint32_t rand32(void);
 
 #endif

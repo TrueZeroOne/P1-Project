@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include <windows.h>
+#include "defines.h"
 #include "infectionSpread.h"
 #define BOLD "\033[1m"
 #define BLUE "\033[38;2;0;0;120m"
@@ -9,7 +11,8 @@
 #define YELLOW "\033[33m"
 #define RESET "\033[0m"
 
-/*****************************************************************************
+
+/**
  * SI model on a contact network.
  *
  * Every person is either susceptible or infected. There is no recovery, so
@@ -22,21 +25,20 @@
  *
  * Assumes the population array comes from createPopulation(), i.e. every
  * person has exactly contactsPerPerson entries in their contacts array.
- *****************************************************************************/
+ */
 
 
-/*****************************************************************************
+/**
  * Returns a random double in [0, 1).
  *
  * The cast to double matters: rand() / RAND_MAX would be integer division.
  * Adding 1.0 to RAND_MAX makes sure 1.0 itself can never be returned.
- *****************************************************************************/
+ */
 static double randomUniform(void) {
     return rand() / ((double)RAND_MAX + 1.0);
 }
 
-
-/*****************************************************************************
+/**
  * Infects initialInfected randomly chosen people.
  *
  * Parameters:
@@ -47,11 +49,14 @@ static double randomUniform(void) {
  * Picks are repeated until the chosen person is susceptible, so exactly
  * initialInfected people end up infected. initialInfected must therefore not
  * exceed the number of susceptible people, or the loop never ends.
- *****************************************************************************/
+ */
+
+
+
 void seedInfection(person* population, int amountPeople, int initialInfected) {
     int placed = 0;
     while (placed < initialInfected) {
-        int id = rand() % amountPeople;
+        int id = rand32() % amountPeople;
         if (population[id].status == susceptible) {  // skip already infected
             population[id].status = infected;
             placed++;
@@ -69,9 +74,9 @@ int countSusceptible(const person* population, int amountPeople) {
     return count;
 }
 
-/*****************************************************************************
+/**
  * Returns the number of infected people in the population.
- *****************************************************************************/
+ */
 int countInfected(const person* population, int amountPeople) {
     int count = 0;
     for (int i = 0; i < amountPeople; i++) {
@@ -80,14 +85,13 @@ int countInfected(const person* population, int amountPeople) {
     return count;
 }
 
-/*****************************************************************************
+/**
  * Simulates one time step and returns the total number of infected people
  * afterwards.
  *
- * Parameters:
- *   contactsPerperrson - length of each person's contacts array
- *   beta              - probability that an infected person infects one
- *                       susceptible contact during this step (0.0 to 1.0)
+ *
+ *   @param contactsPerPerson length of each person's contacts array
+ *   @param beta probability that an infected person infects one susceptible contact during this step (0.0 to 1.0)
  *
  * Works in two phases:
  *   1. Scan:  every infected person tries to infect each susceptible contact.
@@ -97,7 +101,7 @@ int countInfected(const person* population, int amountPeople) {
  * Statuses are not changed during the scan. If they were, a person infected
  * early in the loop could infect others later in the same loop, and how far
  * the infection travels in one step would depend on the array order.
- *****************************************************************************/
+ */
 int stepInfection(person* population, int amountPeople,
                   int contactsPerPerson, double beta) {
 
@@ -135,13 +139,13 @@ int stepInfection(person* population, int amountPeople,
 }
 
 
-/*****************************************************************************
+/**
  * Runs the simulation for a number of steps and prints the result as CSV
  * (step,infected), which can be redirected to a file and plotted.
  *
  * Step 0 is the state before any spreading, i.e. just the seeded people.
  * Call seedInfection() before this function, otherwise nothing will spread.
- *****************************************************************************/
+ */
 void runSimulation(person* population, int amountPeople,
                    int contactsPerPerson, double beta, int steps) {
 
