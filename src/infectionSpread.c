@@ -7,7 +7,7 @@
     #define SLEEP_MS(ms) Sleep(ms)
 #else
     #include <unistd.h>
-    #define SLEEP_MS(ms) usleep(ms * 1000)
+    #define SLEEP_MS(ms) usleep((ms) * 1000)
 #endif
 #include "defines.h"
 #include "infectionSpread.h"
@@ -20,17 +20,18 @@
 
 
 /**
- * SI model on a contact network.
+ * SIS model on a contact network.
  *
- * Every person is either susceptible or infected. There is no recovery, so
- * once infected, a person stays infected.
+ * Every person is either susceptible or infected. Infected people can recover
+ * and become susceptible again, so the spread dies or settles at a steady level.
  *
  * In every time step, each infected person gets one chance to infect each of
- * their susceptible contacts, with probability beta. All new infections found
- * in a step are applied together at the end of the step (synchronous update),
+ * their susceptible contacts with probability beta, and one chance to recover
+ * with probability gamma. All infections and recoveries found in a step are
+ * applied together at the end of the step (synchronous update),
  * so the infection spreads at most one contact "hop" per step.
  *
- * Assumes the population array comes from createPopulation(), i.e. every
+ * Assumes the population array comes from makePopulation(), i.e. every
  * person has exactly contactsPerPerson entries in their contacts array.
  */
 
@@ -120,9 +121,11 @@ int countInfected(const person* population, int amountPeople) {
  *   @param beta probability that an infected person infects one susceptible contact during this step (0.0 to 1.0)
  *   @param gamma probability that an infected person recovers and becomes susceptible again (0.0 to 1.0)
  * Works in two phases:
- *   1. Scan:  every infected person tries to infect each susceptible contact.
- *             Successes are only recorded in newlyInfected, not applied.
- *   2. Apply: everyone recorded in newlyInfected becomes infected.
+ *   1. Scan:  Every infected person tries to infect each susceptible contact
+ *             and rolls once for recovery. Results are recorded in newlyInfected
+ *             and newlyRecovered, not applied.
+ *   2. Apply: newlyInfected people become infected, newlyRecovered people
+ *              become susceptible.
  *
  * Statuses are not changed during the scan. If they were, a person infected
  * early in the loop could infect others later in the same loop, and how far
@@ -170,8 +173,9 @@ int stepInfection(person* population, int amountPeople,
 
 
 /**
- * Runs the simulation for a number of steps and prints the result as CSV
- * (step,infected), which can be redirected to a file and plotted.
+ * Runs the simulation for a number of steps and prints the start settings,
+ * a table of infected and susceptible counts per step, and an overview
+ * with the peak. Stops early if there are no infected left.
  *
  * Step 0 is the state before any spreading, i.e. just the seeded people.
  * Call seedInfection() before this function, otherwise nothing will spread.
