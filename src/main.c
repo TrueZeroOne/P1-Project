@@ -11,12 +11,13 @@
 
 
 person* generatePeople(int people,int contacts);
-void getInput(int* people, int* contacts, double* beta, int* steps, int* infecded);
+void getInput(int* people, int* contacts, double* beta, double* gamma, int* steps, int* infecded);
 
 
 int main(void) {
-    system("chcp 65001 > nul");
-
+    #ifdef _WIN32
+        system("chcp 65001 > nul");
+    #endif
     // Seeding 2 random generators
     int seed = time(NULL);
     printf("Seed:%d\n",seed);
@@ -27,10 +28,11 @@ int main(void) {
     // Defining settings for the simulation
     int people = 6000000, contacts = 14;
     double beta = 0.304;
+    double gamma = 0.1;
     int steps = 30, initialInfected = 10;
 
     //Get input from User
-    getInput(&people,&contacts,&beta,&steps, &initialInfected);
+    getInput(&people,&contacts,&beta,&gamma,&steps, &initialInfected);
 
 
     printf("Generating simulation population\n");
@@ -40,7 +42,7 @@ int main(void) {
     printf("Seeding initial infection\n");
     seedInfection(peopleArray,people,initialInfected);
     printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
-    runSimulation(peopleArray, people, contacts, beta, steps);
+    runSimulation(peopleArray, people, contacts, beta, gamma, steps);
     return 0;
 }
 
@@ -55,13 +57,14 @@ person* generatePeople(int people,int contacts) {
     return makePeople(people, contacts, contactList);
 }
 
-void getInput(int* people, int* contacts, double* beta, int* steps, int* infecded) {
+void getInput(int* people, int* contacts, double* beta, double* gamma, int* steps, int* infecded) {
     printf("Standard Settings:\n"
            "People: %d\n"
            "Contacts per Person: %d\n"
            "Steps: %d\n"
            "Beta: %lf\n"
-           "Initial infected %d\n",*people,*contacts,*steps,*beta, *infecded);
+           "Gamma: %lf\n"
+           "Initial infected %d\n",*people,*contacts,*steps,*beta,*gamma, *infecded);
     printf("Get User input? (Y/n):");
 
     // ALL INPUT NEEDS TO BE IDIOT PROOF
@@ -109,6 +112,8 @@ void getInput(int* people, int* contacts, double* beta, int* steps, int* infecde
 
             printf("Input beta (transmission rate) of disease:\n");
             scanf("%lf",beta);
+            printf("Input gama (recovery rate) of disease:\n");
+            scanf("%lf",gamma);
             printf("Input Initial infectings:\n");
             scanf("%d",infecded);
             return;
