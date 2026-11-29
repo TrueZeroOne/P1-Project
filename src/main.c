@@ -11,7 +11,7 @@
 
 
 person* generatePeople(int people,int contacts);
-void getInput(int* people, int* contacts, double* beta, double* gamma, int* steps, int* infecded);
+void getInput(int* people, int* contacts, double* beta, double* gamma, int* steps, int* infected);
 
 
 int main(void) {
@@ -57,14 +57,14 @@ person* generatePeople(int people,int contacts) {
     return makePeople(people, contacts, contactList);
 }
 
-void getInput(int* people, int* contacts, double* beta, double* gamma, int* steps, int* infecded) {
+void getInput(int* people, int* contacts, double* beta, double* gamma, int* steps, int* infected) {
     printf("Standard Settings:\n"
            "People: %d\n"
            "Contacts per Person: %d\n"
            "Steps: %d\n"
            "Beta: %lf\n"
            "Gamma: %lf\n"
-           "Initial infected %d\n",*people,*contacts,*steps,*beta,*gamma, *infecded);
+           "Initial infected %d\n",*people,*contacts,*steps,*beta,*gamma, *infected);
     printf("Get User input? (Y/n):");
 
     // ALL INPUT NEEDS TO BE IDIOT PROOF
@@ -115,7 +115,7 @@ void getInput(int* people, int* contacts, double* beta, double* gamma, int* step
             printf("Input gama (recovery rate) of disease:\n");
             scanf("%lf",gamma);
             printf("Input Initial infectings:\n");
-            scanf("%d",infecded);
+            scanf("%d",infected);
             return;
         }
         else if (tolower(userInput) == 'n') {
