@@ -11,7 +11,7 @@
 
 
 person* generatePeople(int people,int contacts);
-void getInput(int* people, int* contacts, double* beta, int* steps, int* infecded);
+void getInput(int* people, int* contacts, double* beta, int* steps, int* infecded, int* usePreventativeMeasures);
 
 
 int main(void) {
@@ -29,8 +29,16 @@ int main(void) {
     double beta = 0.304;
     int steps = 30, initialInfected = 10;
 
+    // preventative measures effectiveness
+    double vaccinationRate = 0.50;
+    double vaccineEffectiveness = 0.80;
+    double handwashingEffectiveness = 0.11;
+    double maskEffectiveness = 0.47;
+
+    int usePreventativeMeasures = 1;
+
     //Get input from User
-    getInput(&people,&contacts,&beta,&steps, &initialInfected);
+    getInput(&people,&contacts,&beta,&steps, &initialInfected, &usePreventativeMeasures);
 
 
     printf("Generating simulation population\n");
@@ -40,7 +48,7 @@ int main(void) {
     printf("Seeding initial infection\n");
     seedInfection(peopleArray,people,initialInfected);
     printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
-    runSimulation(peopleArray, people, contacts, beta, steps);
+    runSimulation(peopleArray, people, contacts, beta, handwashingEffectiveness, maskEffectiveness, vaccinationRate, vaccineEffectiveness, steps, usePreventativeMeasures);
     return 0;
 }
 
@@ -55,7 +63,7 @@ person* generatePeople(int people,int contacts) {
     return makePeople(people, contacts, contactList);
 }
 
-void getInput(int* people, int* contacts, double* beta, int* steps, int* infecded) {
+void getInput(int* people, int* contacts, double* beta, int* steps, int* infecded, int* usePreventativeMeasures) {
     printf("Standard Settings:\n"
            "People: %d\n"
            "Contacts per Person: %d\n"
@@ -99,7 +107,7 @@ void getInput(int* people, int* contacts, double* beta, int* steps, int* infecde
                 *steps = 0;
                 printf("Input amount of steps (days) in simulation:\n");
                 scanf("%d",steps);
-                if (*steps >= 365){
+                if (*steps <= 365){
                     valid = 1;
                     break;
                 }
@@ -111,7 +119,24 @@ void getInput(int* people, int* contacts, double* beta, int* steps, int* infecde
             scanf("%lf",beta);
             printf("Input Initial infectings:\n");
             scanf("%d",infecded);
+
+            char preventativeInput;
+            do {
+                printf("Include preventative measures? (Y/n): ");
+                scanf(" %c", &preventativeInput);
+
+                if (tolower(preventativeInput) == 'y') {
+                    *usePreventativeMeasures = 1;
+                    break;
+                }
+                else if (tolower(preventativeInput) == 'n') {
+                    *usePreventativeMeasures = 0;
+                    break;
+                }
+                printf("Bad Input, try Again\n");
+            } while (1);
             return;
+
         }
         else if (tolower(userInput) == 'n') {
             printf("\e[1;1H\e[2J"); //Used to Clear the console
