@@ -1,5 +1,7 @@
 add_library(infectionSpread infectionSpread.c)
-add_library(contactCreation contactCreation.c)
+add_library(contactCreation contactCreation.c
+        "preventativeMeasures.c"
+        "preventativeMeasures.h")
 add_library(defines defines.c)
 
 target_include_directories(contactCreation PUBLIC .)
