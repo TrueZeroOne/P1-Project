@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "defines.h"
 #include "infectionSpread.h"
+#include "preventativeMeasures.h"
 #define BOLD "\033[1m"
 #define BLUE "\033[38;2;0;0;120m"
 #define RED "\033[31m"
@@ -103,7 +104,7 @@ int countInfected(const person* population, int amountPeople) {
  * the infection travels in one step would depend on the array order.
  */
 int stepInfection(person* population, int amountPeople,
-                  int contactsPerPerson, double beta) {
+                  int contactsPerPerson, double beta, double vaccineEffectiveness) {
 
     // One flag per person, all 0 (calloc zero-initializes)
     char* newlyInfected = calloc(amountPeople, sizeof(char));
@@ -123,7 +124,13 @@ int stepInfection(person* population, int amountPeople,
             if (population[other].status != susceptible) continue; // nothing to infect
             if (newlyInfected[other]) continue;                    // already hit this step; don't roll again
 
-            if (randomUniform() < beta) {
+            double infectionChance = beta;
+
+            if (population[other].vaccinated) {
+                infectionChance *= (1.0 - vaccineEffectiveness);
+            }
+
+            if (randomUniform() < infectionChance) {
                 newlyInfected[other] = 1;
             }
         }
@@ -147,7 +154,16 @@ int stepInfection(person* population, int amountPeople,
  * Call seedInfection() before this function, otherwise nothing will spread.
  */
 void runSimulation(person* population, int amountPeople,
-                   int contactsPerPerson, double beta, int steps) {
+                   int contactsPerPerson, double beta, double handwashingEffectiveness,
+                   double maskEffectiveness, double vaccinationRate, double vaccineEffectiveness,
+                   int steps, int usePreventativeMeasures) {
+
+    // applying preventative measures
+    if (usePreventativeMeasures) {
+        beta = applyHandwashing(beta, handwashingEffectiveness);
+        beta = applyMasks(beta, maskEffectiveness);
+        vaccinatePopulation(population, amountPeople, vaccinationRate);
+    }
 
     // print the starting stats of the epidemic
     printf("╔══════════════════════════════════════╗\n");
@@ -176,7 +192,7 @@ void runSimulation(person* population, int amountPeople,
     int t = 1;
     for (t; t <= steps; t++) {
         int infectedNow = stepInfection(population, amountPeople,
-                                        contactsPerPerson, beta);
+                                        contactsPerPerson, beta, vaccineEffectiveness);
         // Sleep(200); //optional delay
         printf(" ║ %-8d ║ %-8d ║ %-11d ║\n",t, infectedNow, countSusceptible(population, amountPeople));
         if (infectedNow == amountPeople) break; // nothing left to infect
@@ -194,7 +210,7 @@ void runSimulation(person* population, int amountPeople,
     printf("╠══════════════════════════════════════╣\n");
     printf("║                                      ║\n");
     printf("║  Days taken:               "BLUE"%-8d"RESET"  ║\n", t);
-    printf("║  Average infections /day:  "BLUE"%-8.2f"RESET" ║\n", averageNewInfections);
+    printf("║  Average infections /day:  "BLUE"%-8.2f"RESET"  ║\n", averageNewInfections);
     printf("║  Infected:                 "RED"%-8d"RESET"  ║\n", countInfected(population, amountPeople));
     printf("║  Susceptible:              "GREEN"%-8d"RESET"  ║\n", countSusceptible(population, amountPeople));
     printf("║                                      ║\n");
