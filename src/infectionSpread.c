@@ -2,8 +2,10 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <windows.h>
+
 #include "defines.h"
 #include "infectionSpread.h"
+
 #define BOLD "\033[1m"
 #define BLUE "\033[38;2;0;0;120m"
 #define RED "\033[31m"
@@ -194,7 +196,7 @@ void runSimulation(person* population, int amountPeople,
     printf("╠══════════════════════════════════════╣\n");
     printf("║                                      ║\n");
     printf("║  Days taken:               "BLUE"%-8d"RESET"  ║\n", t);
-    printf("║  Average infections /day:  "BLUE"%-8.2f"RESET" ║\n", averageNewInfections);
+    printf("║  Average infections /day:  "BLUE"%-9.2f"RESET" ║\n", averageNewInfections);
     printf("║  Infected:                 "RED"%-8d"RESET"  ║\n", countInfected(population, amountPeople));
     printf("║  Susceptible:              "GREEN"%-8d"RESET"  ║\n", countSusceptible(population, amountPeople));
     printf("║                                      ║\n");
