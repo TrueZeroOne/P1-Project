@@ -193,10 +193,10 @@ void runSimulation(person* population, int amountPeople,
     printf("║  "BLUE  "EPIDEMIC OVERVIEW" RESET "                   ║\n");
     printf("╠══════════════════════════════════════╣\n");
     printf("║                                      ║\n");
-    printf("║  Days taken:                 "BLUE"%-8d"RESET"║\n", t);
-    printf("║  Average infections per day: "BLUE"%-8.2f"RESET"║\n", averageNewInfections);
-    printf("║  Infected:                   "RED"%-8d"RESET"║\n", countInfected(population, amountPeople));
-    printf("║  Susceptible:                "GREEN"%-8d"RESET"║\n", countSusceptible(population, amountPeople));
+    printf("║  Days taken:               "BLUE"%-8d"RESET"  ║\n", t);
+    printf("║  Average infections /day:  "BLUE"%-8.2f"RESET" ║\n", averageNewInfections);
+    printf("║  Infected:                 "RED"%-8d"RESET"  ║\n", countInfected(population, amountPeople));
+    printf("║  Susceptible:              "GREEN"%-8d"RESET"  ║\n", countSusceptible(population, amountPeople));
     printf("║                                      ║\n");
     printf("╚══════════════════════════════════════╝\n");
 
