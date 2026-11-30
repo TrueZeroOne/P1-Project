@@ -158,7 +158,7 @@ void runSimulation(person* population, int amountPeople,
     printf("║                                      ║\n");
     printf("║  Population:                "BLUE"%-9d"RESET"║\n", amountPeople);
     printf("║  Upper timeframe in days:   "BLUE"%-9d"RESET"║\n", steps);
-    printf("║  Transmission rate:         "YELLOW"%-9.1f"RESET"║\n", beta * 100);
+    printf("║  Transmission rate(%):      "YELLOW"%-9.1f"RESET"║\n", beta * 100);
     printf("║  Initial infected:          "RED"%-9d"RESET"║\n", countInfected(population, amountPeople));
     printf("║                                      ║\n");
     printf("╚══════════════════════════════════════╝\n");

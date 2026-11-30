@@ -54,6 +54,6 @@ int main(void) {
  */
 person* generatePeople(int people,int contacts) {
     int* contactList = makeContacts(people, contacts);
-    int* isolationList =  makeContacts(people, contacts);
-    return makePeople(people, contacts, contactList);
+    int* isolationList =  makeContacts(people, contacts/3);
+    return makePeople(people, contacts, contactList,isolationList);
 }
