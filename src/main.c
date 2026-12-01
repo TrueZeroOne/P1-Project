@@ -16,7 +16,9 @@ person* generatePeople(int people,int contacts);
 
 
 int main(void) {
-
+    #ifdef _WIN32
+        system("chcp 65001 > nul");
+    #endif
     // Seeding 2 random generators
     int seed = time(NULL);
     printf("Seed:%d\n",seed);
@@ -32,7 +34,6 @@ int main(void) {
     //Get input from User
     getInput(&population, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected);
 
-    system("chcp 65001 > nul"); //Used to display the boxes in output. Placed here so it does not create input echo.
 
 
     printf("Generating simulation population\n");
@@ -42,7 +43,7 @@ int main(void) {
     printf("Seeding initial infection\n");
     seedInfection(peopleArray,population,initialInfected);
     printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
-    runSimulation(peopleArray, population, contactsPerPerson, beta, steps);
+    runSimulation(peopleArray, population, contactsPerPerson, beta, gamma, steps);
     return 0;
 }
 
