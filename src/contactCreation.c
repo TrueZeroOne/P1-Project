@@ -220,28 +220,23 @@ int* makeContacts(int amountPeople,int contactsPerPerson) {
  * @param contacts The list of all contacts
  * @return An array or the struct Person with their information filled out.
  */
-person* makePeople(int amountPeople, int contactsPerPerson, int* contacts, int* isolationList) {
+person* makePeople(int amountPeople, int contactsPerPerson, int* contacts) {
 
     person* peopleArray = malloc (sizeof(person) * amountPeople);
     if (peopleArray == NULL) {
         printf("Could not allocate memory for peopleArray");
         exit(EXIT_FAILURE);
     }
-    int isolationNumber = contactsPerPerson/3 >= 2 ? contactsPerPerson/3 : 2;
     for (int contactNumber = 0; contactNumber < amountPeople; ++contactNumber) {
         peopleArray[contactNumber].status = susceptible;
 
         peopleArray[contactNumber].contacts = malloc(sizeof(int) * contactsPerPerson);
-        peopleArray[contactNumber].isolations = malloc(sizeof(int) * isolationNumber);
-        if (peopleArray[contactNumber].contacts == NULL || peopleArray[contactNumber].isolations == NULL) {
+        if (peopleArray[contactNumber].contacts == NULL) {
             printf("Could not allocate memory for person %ds contacts or isolation list", contactNumber);
             exit(EXIT_FAILURE);
         }
         for (int i = 0; i < contactsPerPerson; ++i) {
             peopleArray[contactNumber].contacts[i] = contacts[contactNumber * contactsPerPerson + i];
-            if (i < isolationNumber ) {
-                peopleArray[contactNumber].isolations[i] = isolationList[contactNumber * isolationNumber + i];
-            }
         }
     }
     free(contacts);
