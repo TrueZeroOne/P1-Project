@@ -11,6 +11,7 @@
 #endif
 #include "defines.h"
 #include "infectionSpread.h"
+
 #define BOLD "\033[1m"
 #define BLUE "\033[38;2;80;160;255m"
 #define RED "\033[31m"
