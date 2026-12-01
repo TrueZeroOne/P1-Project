@@ -1,12 +1,7 @@
-//
-// Created by Louis on 30-11-2026.
-//
-
-#include "userInput.h"
-
 #include <ctype.h>
 #include <stdio.h>
 
+#include "userInput.h"
 
 /**
  * Gets input from the user
@@ -16,7 +11,7 @@
  * @param steps between 1 and 365
  * @param infected between 1 and population
  */
-void getInput(int* population, int* contacts, double* beta, int* steps, int* infected) {
+void getInput(int* population, int* contacts, double* beta, double* gamma, int* steps, int* infected) {
     printf("Standard Settings:\n"
            "Population: %d\n"
            "Contacts per Person: %d\n"
@@ -37,7 +32,7 @@ void getInput(int* population, int* contacts, double* beta, int* steps, int* inf
                 *population = 0; //if people is not changed (not valid char input)
 
                 scanf("%d",population);
-                while (getchar() != '\n'); //Clears input buffer
+                while (getchar() != '\n'){} //Clears input buffer
                 if (*population >= 100) { //Need population of at least 100 people
                     valid = 1;
                     break;
@@ -52,7 +47,7 @@ void getInput(int* population, int* contacts, double* beta, int* steps, int* inf
             do {
                 *contacts = 0;
                 scanf("%d",contacts);
-                while ((getchar()) != '\n');
+                while ((getchar()) != '\n'){}
                 // Check that contacts per person is less than half of the amount of people and that the amount of stubs is less than 500M
                 if (*contacts > 1 && *contacts <= (*population/2)-1 && (*contacts * *population) < 500000000){
                     valid = 1;
@@ -68,7 +63,7 @@ void getInput(int* population, int* contacts, double* beta, int* steps, int* inf
             do {
                 *steps = 0;
                 scanf("%d",steps);
-                while ((getchar()) != '\n');
+                while ((getchar()) != '\n'){}
                 if (*steps > 0 && *steps <= 365){ //Can run for at most a year
                     valid = 1;
                     break;
@@ -83,7 +78,7 @@ void getInput(int* population, int* contacts, double* beta, int* steps, int* inf
             do {
                 *beta = 0;
                 scanf("%lf",beta);
-                while ((getchar()) != '\n');
+                while ((getchar()) != '\n'){}
                 if (*beta > 0 && *beta <= 1){ //Between 1 and 100% chance of transmission
                     valid = 1;
                     break;
@@ -94,11 +89,26 @@ void getInput(int* population, int* contacts, double* beta, int* steps, int* inf
             }while (!valid);
 
             valid = 0;
+            printf("\nInput the recovery rate of the disease as a decimal number between 0 and 1:");
+            do {
+                *gamma = 0;
+                scanf("%lf",gamma);
+                while ((getchar()) != '\n'){}
+                if (*gamma > 0 && *gamma <= 1){ //Between 1 and 100% chance of transmission
+                    valid = 1;
+                    break;
+                }
+                else {
+                    printf("\nInput not valid. Input the recovery rate of the disease as a decimal number between 0 and 1:");
+                }
+            }while (!valid);
+
+            valid = 0;
             printf("\nInput initial number of infections:");
             do {
                 *infected = 0;
                 scanf("%d",infected);
-                while ((getchar()) != '\n');
+                while ((getchar()) != '\n'){}
                 if (*infected > 0 && *infected <= *population){ //At least one infected, at most the whole population
                     valid = 1;
                     break;
@@ -111,7 +121,7 @@ void getInput(int* population, int* contacts, double* beta, int* steps, int* inf
             return;
         }
         else if (tolower(userInput) == 'n') {
-            printf("\e[1;1H\e[2J"); //Used to Clear the console
+            //printf("\e[1;1H\e[2J"); //Used to Clear the console
             printf("Running standard Settings\n");
             return;
         }

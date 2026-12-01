@@ -26,11 +26,11 @@ int main(void) {
 
     // Defining settings for the simulation
     int population = 6000000, contactsPerPerson = 14;
-    double beta = 0.304;
+    double beta = 0.304, gamma = 0.1;
     int steps = 30, initialInfected = 10;
 
     //Get input from User
-    getInput(&population,&contactsPerPerson,&beta,&steps, &initialInfected);
+    getInput(&population, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected);
 
     system("chcp 65001 > nul"); //Used to display the boxes in output. Placed here so it does not create input echo.
 
