@@ -114,13 +114,13 @@ void getInput(int* people, int* contacts, double* beta, int* steps, int* infecde
             return;
         }
         else if (tolower(userInput) == 'n') {
-            printf("\e[1;1H\e[2J"); //Used to Clear the console
+            printf("\e[1;1H\e[2J"); // Used to Clear the console
             printf("Running standard Settings\n");
             return;
         }
         printf("Bad Input, try Again\n");
 
-        // clears input buffer by checking leftovers are not \n (new line).
+        // Clears input buffer by checking leftovers are not \n (new line).
         while ((getchar()) != '\n') { }
     }while (1);
 }

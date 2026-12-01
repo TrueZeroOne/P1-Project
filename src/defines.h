@@ -1,4 +1,3 @@
-#include <stdint.h>
 #ifndef DEFINES_H
 #define DEFINES_H
 
@@ -10,10 +9,17 @@ typedef enum {
 
 typedef struct person {
     infection_state status;
-    int* contacts; // List of contact
+    int* contacts; // Array of contact
 } person;
 
 void seed_rand32(uint32_t seed);
 uint32_t rand32(void);
+
+#define BOLD "\033[1m"
+#define BLUE "\033[38;2;0;0;120m"
+#define RED "\033[31m"
+#define GREEN "\033[32m"
+#define YELLOW "\033[33m"
+#define RESET "\033[0m"
 
 #endif
