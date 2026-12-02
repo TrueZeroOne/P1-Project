@@ -25,15 +25,18 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
            "Initial infected %d\n",*amountOfPeople,*contactsPerPerson,*steps,*beta, *initialInfected);
     printf("Get user input? (Y/n):");
 
-    // ALL INPUT NEEDS TO BE IDIOT PROOF
+    // All input is safeguarded against invalid input
 
     char input[21];
     while (1) {
-        fgets(input,20,stdin);
-        if (input[0] == '\n') {
-            break;
+        fgets(input,20,stdin); // Gets first 20 characters from standardinput (console)
+        if (input[0] == '\n') { // In case enter is pressed, it runs standard input
+            printf("Running standard Settings\n");
+            return;
         }
-        if (strspn(input,"ynYN") == 1 && strlen(input) == 2) {
+        //strspn returns the length of the string when it finds a non-accepted character
+        if (strspn(input,"ynYN") == 1 // Checks that the first character input is y or n
+            && strlen(input) == 2) { // The full length of the string is 2 (y/n and /0)
             if (tolower(input[0] == 'y')) {
                 break;
             }
@@ -51,8 +54,8 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
         if (input[0] == '\n') {
             break;
         }
-        if (strspn(input,"0123456789") == strlen(input)-1) {
-            int temp = 0;
+        if (strspn(input,"0123456789") == strlen(input)-1) { // Check that the string only contains numbers
+            int temp = 0; // Use temp to always have acces to default in case of bad input
             sscanf(input,"%d",&temp);
             if (temp >= 100) { //Need population of at least 100 people
                 *amountOfPeople = temp;
@@ -123,6 +126,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
         if (input[0] == '\n') {
             break;
         }
+        // Checks that the first and last found . (dot) have the same position (meaning there is at most 1)
         int onlyOneDot = strchr(input,'.') == strrchr(input,'.');
         if (strspn(input,"0123456789.") == strlen(input)-1 && onlyOneDot == 1 ) {
             double temp = 0;
@@ -152,5 +156,35 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
         printf("\nInput not valid. It needs to be between 1 and 365. "
                "Input amount of steps (days) in simulation:");
     }
+
+    printf("Use preventative measures? (Y/n):");
+    while (1) {
+
+        fgets(input,20,stdin); // Gets first 20 characters from standardinput (console)
+        if (input[0] == '\n') { // In case enter is pressed, it runs standard input
+            printf("Using default preventative measures\n");
+            break;
+        }
+        if (strspn(input,"ynYN") == 1
+            && strlen(input) == 2) {
+            if (tolower(input[0] == 'y')) {
+                *usePreventativeMeasures = 1;
+                break;
+
+            }
+            if (tolower(input[0]) == 'n') {
+                printf("Using no preventative measures\n");
+                *usePreventativeMeasures = 0;
+                break;
+            }
+            }
+        printf("Bad input, try again\n");
+    }
+
+    if (*usePreventativeMeasures) {
+        *contactsPerPerson /= 3;
+    }
+
 }
+
 

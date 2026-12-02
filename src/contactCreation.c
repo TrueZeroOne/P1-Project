@@ -232,7 +232,7 @@ person* makePeople(const unsigned int amountOfPeople, const unsigned int contact
 
         peopleArray[contactNumber].contacts = malloc(sizeof(int) * contactsPerPerson);
         if (peopleArray[contactNumber].contacts == NULL) {
-            printf("Could not allocate memory for person %ds contacts or isolation list", contactNumber);
+            printf("Could not allocate memory for person %ds contactslist", contactNumber);
             exit(EXIT_FAILURE);
         }
         for (int i = 0; i < contactsPerPerson; ++i) {
