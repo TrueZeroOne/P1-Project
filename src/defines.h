@@ -13,7 +13,7 @@ typedef struct person {
     int vaccinated;
 } person;
 
-void seed_rand32(uint32_t seed);
+void seedRand32(uint32_t seed);
 uint32_t rand32(void);
 
 #define BOLD "\033[1m"
