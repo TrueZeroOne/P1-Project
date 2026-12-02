@@ -11,6 +11,7 @@
 #endif
 #include "defines.h"
 #include "infectionSpread.h"
+#include "preventativeMeasures.h"
 
 
 
@@ -127,7 +128,7 @@ int countInfected(const person* population, int amountPeople) {
  * the infection travels in one step would depend on the array order.
  */
 int stepInfection(person* population, int amountPeople,
-                  int contactsPerPerson, double beta, double vaccineEffectiveness) {
+                  int contactsPerPerson, double beta, double gamma, double vaccineEffectiveness) {
 
     // One flag per person, all 0 (calloc zero-initializes)
     char* newlyInfected = calloc(amountPeople, sizeof(char));
@@ -182,18 +183,15 @@ int stepInfection(person* population, int amountPeople,
  * Call seedInfection() before this function, otherwise nothing will spread.
  */
 void runSimulation(person* population, int amountPeople,
-                   int contactsPerPerson, double beta, double handwashingEffectiveness,
+                   int contactsPerPerson, double beta, double gamma, double handwashingEffectiveness,
                    double maskEffectiveness, double vaccinationRate, double vaccineEffectiveness,
                    int steps, int usePreventativeMeasures) {
-
     // applying preventative measures
     if (usePreventativeMeasures) {
         beta = applyHandwashing(beta, handwashingEffectiveness);
         beta = applyMasks(beta, maskEffectiveness);
         vaccinatePopulation(population, amountPeople, vaccinationRate);
     }
-                   int contactsPerPerson, double beta, double gamma, int steps) {
-
     char text[32];   // reused for every single formatted number
     char infText[32], susText[32];   // for table rows, which need two at once
 
@@ -234,7 +232,7 @@ void runSimulation(person* population, int amountPeople,
 
     for (int t = 1; t <= steps; t++) {
         int infectedNow = stepInfection(population, amountPeople,
-                                        contactsPerPerson, beta, gamma);
+                                        contactsPerPerson, beta, gamma, vaccineEffectiveness);
         lastStep = t;
 
         // Sleep(200); //optional delay

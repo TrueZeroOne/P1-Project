@@ -1,7 +1,8 @@
+#include <stdlib.h>
+#include <stdint.h>
+
 #include "defines.h"
 #include "preventativeMeasures.h"
-
-#include <stdlib.h>
 
 // Reduces the transmission rate (beta) based on how effective
 // handwashing is at preventing the spread of infection.

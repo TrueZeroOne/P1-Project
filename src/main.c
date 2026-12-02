@@ -40,10 +40,10 @@ int main(void) {
     double handwashingEffectiveness = 0.11;
     double maskEffectiveness = 0.47;
 
-    int usePreventativeMeasures = 1;
+    int usePreventativeMeasures = 0;
 
     //Get input from User
-    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures););
+    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures);
 
 
 
