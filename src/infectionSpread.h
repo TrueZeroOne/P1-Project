@@ -23,7 +23,8 @@ int read_people_from_file(people_t people[], int number_of_people);
 void seedInfection(person* population, int amountPeople, int initialInfected);
 int countInfected(const person* population, int amountPeople);
 int stepInfection(person* population, int amountPeople, int contactsPerPerson, double beta, double vaccineEffectiveness);
-void runSimulation(person* population, int amountPeople, int contactsPerPerson, double beta, double handwashingEffectiveness, double maskEffectiveness, double vaccinationRate, double vaccineEffectiveness, int steps, int usePreventativeMeasures);
+void runSimulation(person* population, int amountPeople, int contactsPerPerson, double beta, double handwashingEffectiveness, 
+                   double maskEffectiveness, double vaccinationRate, double vaccineEffectiveness, int steps, int usePreventativeMeasures);
 
 
 #endif

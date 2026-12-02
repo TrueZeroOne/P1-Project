@@ -1,4 +1,3 @@
-#include <stdint.h>
 #ifndef DEFINES_H
 #define DEFINES_H
 
@@ -16,5 +15,12 @@ typedef struct person {
 
 void seed_rand32(uint32_t seed);
 uint32_t rand32(void);
+
+#define BOLD "\033[1m"
+#define BLUE "\033[38;2;80;160;255m"
+#define RED "\033[31m"
+#define GREEN "\033[32m"
+#define YELLOW "\033[33m"
+#define RESET "\033[0m"
 
 #endif
