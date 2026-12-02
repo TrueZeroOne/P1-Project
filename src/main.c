@@ -30,10 +30,16 @@ int main(void) {
     double beta = 0.304, gamma = 0.1;
     int steps = 30, initialInfected = 10;
 
+    // preventative measures effectiveness
+    double vaccinationRate = 0.50;
+    double vaccineEffectiveness = 0.80;
+    double handwashingEffectiveness = 0.11;
+    double maskEffectiveness = 0.47;
+
+    int usePreventativeMeasures = 1;
+
     //Get input from User
-    getInput(&population, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected);
-
-
+    getInput(&population, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures);
 
     printf("Generating simulation population\n");
     person* peopleArray = generatePeople(population, contactsPerPerson);
@@ -42,7 +48,7 @@ int main(void) {
     printf("Seeding initial infection\n");
     seedInfection(peopleArray,population,initialInfected);
     printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
-    runSimulation(peopleArray, population, contactsPerPerson, beta, gamma, steps);
+    runSimulation(peopleArray, population, contactsPerPerson, beta, gamma, handwashingEffectiveness, maskEffectiveness, vaccinationRate, vaccineEffectiveness, steps, usePreventativeMeasures);
     return 0;
 }
 
