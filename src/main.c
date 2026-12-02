@@ -31,8 +31,8 @@ int main(void) {
     int steps = 30, initialInfected = 10;
 
     // preventative measures effectiveness
-    double vaccinationRate = 0.50;
-    double vaccineEffectiveness = 0.80;
+    double vaccinationRate = 0.24;
+    double vaccineEffectiveness = 0.45;
     double handwashingEffectiveness = 0.11;
     double maskEffectiveness = 0.47;
 
