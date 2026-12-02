@@ -43,7 +43,7 @@ int main(void) {
     printf("Seeding initial infection\n");
     seedInfection(peopleArray,population,initialInfected);
     printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
-    runSimulation(peopleArray, population, contactsPerPerson, beta, gamma, steps);
+    runSimulation(peopleArray, population, contactsPerPerson, beta, gamma, steps, lowerBound, upperBound);
     return 0;
 }
 

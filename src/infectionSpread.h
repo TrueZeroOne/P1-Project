@@ -23,9 +23,9 @@ int read_people_from_file(people_t people[], int number_of_people);
 void seedInfection(person* population, int amountPeople, int initialInfected);
 int countInfected(const person* population, int amountPeople);
 int stepInfection(person* population, int amountPeople, int contactsPerPerson, double beta,
-                    double gamma);
+                    double gamma, int lowerBound, int upperBound);
 void runSimulation(person* population, int amountPeople, int contactsPerPerson, double beta,
-                    double gamma, int steps);
+                    double gamma, int steps, int lowerBound, int upperBound);
 
 
 #endif

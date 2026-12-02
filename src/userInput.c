@@ -82,7 +82,7 @@ void getInput(int* population, int* contacts, double* beta, double* gamma,
                 *lowerBound = 0;
                 scanf("%d",lowerBound);
                 while ((getchar()) != '\n'){}
-                if (*lowerBound > 0 && *upperBound <= 365){
+                if (*lowerBound > 0 && *lowerBound <= 365){
                     valid = 1;
                     break;
                 }
