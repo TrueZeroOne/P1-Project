@@ -8,10 +8,13 @@
  * @param population at least 100
  * @param contacts at least 1 and less than half the population
  * @param beta between 0 and 1
+ * @param gamma between 0 and 1
  * @param steps between 1 and 365
  * @param infected between 1 and population
  */
-void getInput(int* population, int* contacts, double* beta, double* gamma, int* steps, int* infected) {
+void getInput(unsigned int* population, unsigned int* contacts,
+            double* beta, double* gamma,
+            unsigned int* steps, unsigned int* infected) {
     printf("Standard Settings:\n"
            "Population: %d\n"
            "Contacts per Person: %d\n"
