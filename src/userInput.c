@@ -2,6 +2,11 @@
 #include <stdio.h>
 
 #include "userInput.h"
+#define BLUE "\033[38;2;0;0;120m"
+#define RED "\033[31m"
+#define GREEN "\033[32m"
+#define YELLOW "\033[33m"
+#define RESET "\033[0m"
 
 /**
  * Gets input from the user
@@ -12,13 +17,23 @@
  * @param infected between 1 and population
  */
 void getInput(int* population, int* contacts, double* beta, double* gamma, int* steps, int* infected) {
-    printf("Standard Settings:\n"
-           "Population: %d\n"
-           "Contacts per Person: %d\n"
-           "Steps (simulation span): %d\n"
-           "Transmission rate: %lf\n"
-           "Initial infected %d\n",*population,*contacts,*steps,*beta, *infected);
-    printf("Get user input? (Y/n):");
+    void getInput(int* population, int* contacts, double* beta,
+               double* gamma, int* steps, int* infected) {
+
+        printf("╔══════════════════════════════════════╗\n");
+        printf("║  "BLUE "SIMULATION SETTINGS" RESET "                  ║\n");
+        printf("╠══════════════════════════════════════╣\n");
+        printf("║                                      ║\n");
+        printf("║  Population:                "BLUE "%-12d" RESET "║\n", *population);
+        printf("║  Contacts per person:       "BLUE "%-12" RESET "║\n", *contacts);
+        printf("║  Steps (simulation span):   "BLUE "%-12d" RESET "║\n", *steps);
+        printf("║  Transmission rate:         "YELLOW "%-12.2f" RESET "║\n", *beta);
+        printf("║  Recovery rate:             "YELLOW "%-12.2f" RESET "║\n", *gamma);
+        printf("║  Initial infected:          "RED "%-12d" RESET "║\n", *infected);
+        printf("║                                      ║\n");
+        printf("╚══════════════════════════════════════╝\n");
+
+        printf("\nGet user input? (Y/n):");
 
     // ALL INPUT NEEDS TO BE IDIOT PROOF
     do{
