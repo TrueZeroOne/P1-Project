@@ -11,13 +11,16 @@
  * @param steps between 1 and 365
  * @param infected between 1 and population
  */
-void getInput(int* population, int* contacts, double* beta, double* gamma, int* steps, int* infected) {
+void getInput(int* population, int* contacts, double* beta, double* gamma,
+            int* steps, int* lowerBound, int* upperBound, int* infected) {
     printf("Standard Settings:\n"
            "Population: %d\n"
            "Contacts per Person: %d\n"
            "Steps (simulation span): %d\n"
+           "Lower and upper bound: %d-%d\n"
            "Transmission rate: %lf\n"
-           "Initial infected %d\n",*population,*contacts,*steps,*beta, *infected);
+           "Recovery rate: %lf\n"
+           "Initial infected %d\n",*population,*contacts,*steps,*lowerBound,*upperBound,*beta,*gamma,*infected);
     printf("Get user input? (Y/n):");
 
     // ALL INPUT NEEDS TO BE IDIOT PROOF
@@ -70,6 +73,36 @@ void getInput(int* population, int* contacts, double* beta, double* gamma, int* 
                 }
                 else {
                     printf("\nInput not valid. It needs to be between 1 and 365. Input amount of steps (days) in simulation:");
+                }
+            }while (!valid);
+
+            valid = 0;
+            printf("\nInput lower bound:");
+            do {
+                *lowerBound = 0;
+                scanf("%d",lowerBound);
+                while ((getchar()) != '\n'){}
+                if (*lowerBound > 0 && *upperBound <= 365){
+                    valid = 1;
+                    break;
+                }
+                else {
+                    printf("\nInput not valid. It needs to be between 1 and 365. Input amount of steps (days) in simulation:");
+                }
+            }while (!valid);
+
+            valid = 0;
+            printf("\nInput upper bound:");
+            do {
+                *upperBound = 0;
+                scanf("%d",upperBound);
+                while ((getchar()) != '\n'){}
+                if (*upperBound > *lowerBound && *upperBound <= 365){
+                    valid = 1;
+                    break;
+                }
+                else {
+                    printf("\nInput not valid. It needs to be higher than lower bound and lower than 365. Input amount of steps (days) in simulation:");
                 }
             }while (!valid);
 

@@ -28,10 +28,11 @@ int main(void) {
     // Defining settings for the simulation
     int population = 6000000, contactsPerPerson = 14;
     double beta = 0.304, gamma = 0.1;
-    int steps = 30, initialInfected = 10;
+    int steps = 30, lowerBound = 1, upperBound = 14;
+    int initialInfected = 10;
 
     //Get input from User
-    getInput(&population, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected);
+    getInput(&population, &contactsPerPerson, &beta, &gamma, &steps, &lowerBound, &upperBound, &initialInfected);
 
 
 

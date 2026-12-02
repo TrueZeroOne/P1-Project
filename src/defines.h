@@ -4,11 +4,12 @@
 uint32_t rand32(void);
 
 typedef enum {
-    susceptible, infected
+    susceptible, infected, recovered
 } infection_state;
 
 typedef struct person {
     infection_state status;
+    int immunityLeft; // steps of immunity remaining (only for recovering)
     int* contacts; // Array of contact
 } person;
 

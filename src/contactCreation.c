@@ -229,6 +229,7 @@ person* makePeople(int amountPeople, int contactsPerPerson, int* contacts) {
     }
     for (int contactNumber = 0; contactNumber < amountPeople; ++contactNumber) {
         peopleArray[contactNumber].status = susceptible;
+        peopleArray[contactNumber].immunityLeft = 0;
 
         peopleArray[contactNumber].contacts = malloc(sizeof(int) * contactsPerPerson);
         if (peopleArray[contactNumber].contacts == NULL) {
