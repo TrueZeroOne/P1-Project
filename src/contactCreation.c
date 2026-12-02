@@ -229,7 +229,7 @@ person* makePeople(const unsigned int amountOfPeople, const unsigned int contact
 
     for (int contactNumber = 0; contactNumber < amountOfPeople; ++contactNumber) {
         peopleArray[contactNumber].status = susceptible;
-        peopleArray[contactNumber].vaccinated = 0;
+
         peopleArray[contactNumber].contacts = malloc(sizeof(int) * contactsPerPerson);
         if (peopleArray[contactNumber].contacts == NULL) {
             printf("Could not allocate memory for person %ds contacts or isolation list", contactNumber);
