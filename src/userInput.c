@@ -118,7 +118,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
                 break;
             }
         }
-        printf("\nInput not valid. It needs to be between 1 and 365. "
+        printf("\nInput not valid. It needs to be between 1 and 365.\n"
                "Input amount of steps (days) in simulation:");
     }
 
@@ -136,7 +136,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
                 break;
             }
         }
-        printf("\nInput not valid. It needs to be between 1 and total steps. "
+        printf("\nInput not valid. It needs to be between 1 and total steps.\n"
                 "Minimum days after recovery before susceptible again:");
     }
 
@@ -154,7 +154,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
                 break;
             }
         }
-        printf("\nInput not valid. It needs to be between minimum and total steps. "
+        printf("\nInput not valid. It needs to be between minimum and total steps.\n"
                 "\n Maximum days after recovery before susceptible again:");
     }
 
