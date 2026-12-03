@@ -1,11 +1,14 @@
 #ifndef INFECTION_SPREAD_H
 #define INFECTION_SPREAD_H
 
-void seedInfection(person* population, int amountOfPeople, int initialInfected);
-int countInfected(const person* population, int amountOfPeople);
-int stepInfection(person* population, int amountOfPeople, int contactsPerPerson, double beta, double gamma, double vaccineEffectiveness);
-void runSimulation(person* population, int amountOfPeople, int contactsPerPerson, double beta, double gamma, double handwashingEffectiveness,
-                   double maskEffectiveness, double vaccinationRate, double vaccineEffectiveness, int steps, int usePreventativeMeasures);
 
+void seedInfection(person* population, int amountPeople, int initialInfected);
+int countInfected(const person* population, int amountPeople);
+int stepInfection(person* population, int amountPeople,
+                  int contactsPerPerson, double beta, double gamma, int lowerBound, int upperBound, double vaccineEffectiveness);
+void runSimulation(person* population, int amountPeople,
+                   int contactsPerPerson, double beta, double handwashingEffectiveness,
+                   double maskEffectiveness, double vaccinationRate, double vaccineEffectiveness,
+                   int steps, int usePreventativeMeasures, int lowerBound, int upperBound);
 
 #endif

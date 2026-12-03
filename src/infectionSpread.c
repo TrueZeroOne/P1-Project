@@ -63,6 +63,7 @@ static double randomUniform(void) {
     return rand() / ((double)RAND_MAX + 1.0);
 }
 
+
 /**
  * Infects initialInfected randomly chosen people.
  *
@@ -114,6 +115,17 @@ int countInfected(const person* population, int amountOfPeople) {
 }
 
 /**
+ * Returns the number of infected people in the population.
+ */
+int countRecovered(const person* population, int amountPeople) {
+    int count = 0;
+    for (int i = 0; i < amountPeople; i++) {
+        if (population[i].status == recovered) count++;
+    }
+    return count;
+}
+
+/**
  * Simulates one time step and returns the total number of infected people
  * afterwards.
  *
@@ -135,9 +147,8 @@ int countInfected(const person* population, int amountOfPeople) {
  * early in the loop could infect others later in the same loop, and how far
  * the infection travels in one step would depend on the array order.
  */
-int stepInfection(person* population, int amountOfPeople,
-                  int contactsPerPerson, double beta, double gamma, double vaccineEffectiveness) {
-
+int stepInfection(person* population, int amountPeople,
+                  int contactsPerPerson, double beta, double gamma, int lowerBound, int upperBound, double vaccineEffectiveness) {
     // One flag per person, all 0 (calloc zero-initializes)
     char* newlyInfected = calloc(amountOfPeople, sizeof(char));
     char* newlyRecovered = calloc(amountOfPeople, sizeof(char));
@@ -171,9 +182,23 @@ int stepInfection(person* population, int amountOfPeople,
     }
 
     // Phase 2: apply
-    for (int i = 0; i < amountOfPeople; i++) {
-        if (newlyInfected[i]) population[i].status = infected;
-        else if (newlyRecovered[i]) population[i].status = susceptible;
+    for (int i = 0; i < amountPeople; i++) {
+        // count down until person becomes susceptible again
+        if (population[i].status == recovered) {
+            population[i].immunityLeft = population[i].immunityLeft -1;
+            if (population[i].immunityLeft <= 0) population[i].status = susceptible;
+        } else if (newlyInfected[i]) {
+            population[i].status = infected;
+        } else if (newlyRecovered[i]) {
+            int immunitySteps = rand32() % (upperBound - lowerBound + 1) + lowerBound;
+            if (immunitySteps > 0) {
+                population[i].status = recovered;
+                population[i].immunityLeft = immunitySteps;
+            } else {
+                population[i].status = susceptible;
+            }
+        }
+
     }
 
     free(newlyInfected);
@@ -204,7 +229,8 @@ int stepInfection(person* population, int amountOfPeople,
 void runSimulation(person* population, int amountOfPeople,
                    int contactsPerPerson, double beta, double gamma, double handwashingEffectiveness,
                    double maskEffectiveness, double vaccinationRate, double vaccineEffectiveness,
-                   int steps, int usePreventativeMeasures) {
+                   int steps, int usePreventativeMeasures, int lowerBound, int upperBound) {
+
     // applying preventative measures
     if (usePreventativeMeasures) {
         beta = applyHandwashing(beta, handwashingEffectiveness);
@@ -212,37 +238,40 @@ void runSimulation(person* population, int amountOfPeople,
         vaccinatePopulation(population, amountOfPeople, vaccinationRate);
     }
     char text[32];   // reused for every single formatted number
-    char infText[32], susText[32];   // for table rows, which need two at once
+    char infText[32], susText[32], recText[32];   // for table rows, which need three at once
 
     // print the starting stats of the epidemic
     printf("╔══════════════════════════════════════╗\n");
     printf("║  "BLUE  "EPIDEMIC START" RESET "                      ║\n");
     printf("╠══════════════════════════════════════╣\n");
-    printf("║                                      ║\n");
-    formatNumber(amountOfPeople, text);
+    formatNumber(amountPeople, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Population:", text);
     formatNumber(steps, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Upper timeframe in days:", text);
+    formatNumber(lowerBound, text);
+    printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Lower bound:", text);
+    formatNumber(upperBound, text);
+    printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Upper bound:", text);
     printf("║  %-24s"YELLOW"%11.1f"RESET" ║\n", "Transmission rate:", beta * 100);
     printf("║  %-24s"YELLOW"%11.1f"RESET" ║\n", "Recovery rate:", gamma * 100);
     formatNumber(countInfected(population, amountOfPeople), text);
     printf("║  %-24s"RED"%11s"RESET" ║\n", "Initial infected:", text);
-    printf("║                                      ║\n");
     printf("╚══════════════════════════════════════╝\n");
     printf("\n");
     // Sleep(1000); //optional delay
 
     // print the progression of the epidemic
-    printf("╔══════════════════════════════════════╗\n");
-    printf("║  "BLUE  "EPIDEMIC PROGRESSION" RESET "                ║\n");
-    printf("╠══════════╦═════════════╦═════════════╣\n");
-    printf("║ "BLUE"%-8s"RESET" ║ "RED"%11s"RESET" ║ "GREEN"%11s"RESET" ║\n",
-           "Step", "Infected", "Susceptible");
-    printf("╠══════════╬═════════════╬═════════════╣\n");
+    printf("╔════════════════════════════════════════════════════╗\n");
+    printf("║  "BLUE"EPIDEMIC PROGRESSION"RESET"                              ║\n");
+    printf("╠══════════╦═════════════╦═════════════╦═════════════╣\n");
+    printf("║ "BLUE"%-8s"RESET" ║ "RED"%11s"RESET" ║ "GREEN"%11s"RESET" ║ "YELLOW"%11s"RESET" ║\n",
+           "Step", "Infected", "Susceptible", "Recovered");
+    printf("╠══════════╬═════════════╬═════════════╣═════════════╣\n");
 
-    formatNumber(countInfected(population, amountOfPeople), infText);
-    formatNumber(countSusceptible(population, amountOfPeople), susText);
-    printf("║ %-8d ║ %11s ║ %11s ║\n", 0, infText, susText);
+    formatNumber(countInfected(population, amountPeople), infText);
+    formatNumber(countSusceptible(population, amountPeople), susText);
+    formatNumber(countRecovered(population, amountPeople), recText);
+    printf("║ %-8d ║ %11s ║ %11s ║ %11s ║\n", 0, infText, susText, recText);
 
     // used in calculating epidemic overview statistics
     int peakInfected = countInfected(population, amountOfPeople);
@@ -250,14 +279,15 @@ void runSimulation(person* population, int amountOfPeople,
     int lastStep = 0;
 
     for (int t = 1; t <= steps; t++) {
-        int infectedNow = stepInfection(population, amountOfPeople,
-                                        contactsPerPerson, beta, gamma, vaccineEffectiveness);
+        int infectedNow = stepInfection(population, amountPeople,
+                                        contactsPerPerson, beta, gamma, lowerBound, upperBound, vaccineEffectiveness);
         lastStep = t;
 
         // Sleep(200); //optional delay
         formatNumber(infectedNow, infText);
-        formatNumber(countSusceptible(population, amountOfPeople), susText);
-        printf("║ %-8d ║ %11s ║ %11s ║\n", t, infText, susText);
+        formatNumber(countSusceptible(population, amountPeople), susText);
+        formatNumber(countRecovered(population, amountPeople), recText);
+        printf("║ %-8d ║ %11s ║ %11s ║ %11s ║\n", t, infText, susText, recText);
 
         if (infectedNow > peakInfected) {  // new peak infected in step t
             peakInfected = infectedNow;
@@ -265,14 +295,13 @@ void runSimulation(person* population, int amountOfPeople,
         }
         if (infectedNow == 0) break; // nothing left to infect, disease died out
     }
-    printf("╚══════════╩═════════════╩═════════════╝\n");
+    printf("╚══════════╩═════════════╩═════════════╩═════════════╝\n");
 
     // print final overview
     printf("\n");
     printf("╔══════════════════════════════════════╗\n");
     printf("║  "BLUE  "EPIDEMIC OVERVIEW" RESET "                   ║\n");
     printf("╠══════════════════════════════════════╣\n");
-    printf("║                                      ║\n");
     formatNumber(lastStep, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Days taken:", text);
     formatNumber(peakInfected, text);
@@ -283,6 +312,7 @@ void runSimulation(person* population, int amountOfPeople,
     printf("║  %-24s"RED"%11s"RESET" ║\n", "Infected:", text);
     formatNumber(countSusceptible(population, amountOfPeople), text);
     printf("║  %-24s"GREEN"%11s"RESET" ║\n", "Susceptible:", text);
-    printf("║                                      ║\n");
+    formatNumber(countRecovered(population, amountPeople), text);
+    printf("║  %-24s"YELLOW"%11s"RESET" ║\n", "Recovered", text);
     printf("╚══════════════════════════════════════╝\n");
 }

@@ -33,7 +33,8 @@ int main(void) {
     double gamma = 0.1; // Recovery rate (Expand if necessary)
     unsigned int steps = 30; // Days that the simulation runs
     unsigned int initialInfected = 10;
-
+    unsigned int lowerBound = 1
+    unsigned int upperBound = 14;
     // Preventative measures effectiveness
     double vaccinationRate = 0.50;
     double vaccineEffectiveness = 0.80;
@@ -43,9 +44,7 @@ int main(void) {
     unsigned int usePreventativeMeasures = 0;
 
     //Get input from User
-    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures);
-
-
+    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures, &lowerBound, &upperBound);
 
     printf("Generating simulation population\n");
     int* contactList = makeContacts(amountOfPeople, contactsPerPerson);
@@ -54,6 +53,7 @@ int main(void) {
 
     printf("Seeding initial infection\n");
     seedInfection(peopleArray,amountOfPeople,initialInfected);
-    runSimulation(peopleArray, amountOfPeople, contactsPerPerson, beta, gamma, handwashingEffectiveness, maskEffectiveness, vaccinationRate, vaccineEffectiveness, steps, usePreventativeMeasures);
+    printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
+    runSimulation(peopleArray, amountOfPeople, contactsPerPerson, beta, gamma, handwashingEffectiveness, maskEffectiveness, vaccinationRate, vaccineEffectiveness, steps, usePreventativeMeasures, lowerBound, upperBound);
     return 0;
 }

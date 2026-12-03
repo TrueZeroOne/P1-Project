@@ -17,11 +17,12 @@
  */
 void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
             double* beta, double* gamma,
-            unsigned int* steps, unsigned int* initialInfected, unsigned int* usePreventativeMeasures) {
+            unsigned int* steps, unsigned int* initialInfected, unsigned int* usePreventativeMeasures, int* lowerBound, int* upperBound) {
     printf("Standard Settings:\n"
            "Population: %d\n"
            "Contacts per Person: %d\n"
            "Steps (simulation span): %d\n"
+           "Lower and upper bound: %d-%d\n"
            "Transmission rate: %lf\n"
            "Initial infected %d\n",*amountOfPeople,*contactsPerPerson,*steps,*beta, *initialInfected);
     printf("Get user input? (Y/n):");
