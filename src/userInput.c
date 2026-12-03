@@ -1,32 +1,48 @@
 #include <ctype.h>
 #include <stdio.h>
+#include <stdint.h>
 
+#include "defines.h"
 #include "userInput.h"
+
 
 #include <string.h>
 #include <windows.h>
 
 /**
  * Gets input from the user
- * @param amountOfPeople at least 100
- * @param contactsPerPerson at least 1 and less than half the population
- * @param beta between 0 and 1
- * @param gamma between 0 and 1
- * @param steps between 1 and 365
- * @param initialInfected between 1 and population
- * MANGLER RESTEN!!!!!
+ * @param amountOfPeople At least 100
+ * @param contactsPerPerson At least 1 and less than half the population
+ * @param beta Between 0 and 1
+ * @param gamma Between 0 and 1
+ * @param steps Between 1 and 365
+ * @param initialInfected Between 1 and population
+ * @param usePreventativeMeasures If preventative measures should be used
  */
 void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
-            double* beta, double* gamma, unsigned int* steps, unsigned int* initialInfected,
-            unsigned int* usePreventativeMeasures, double* vaccinationRate, double* vaccineEffectiveness,
-            double* handwashingEffectiveness, double* maskEffectiveness) {
-    printf("Standard Settings:\n"
-           "Population: %d\n"
-           "Contacts per Person: %d\n"
-           "Steps (simulation span): %d\n"
-           "Transmission rate: %lf\n"
-           "Initial infected %d\n",*amountOfPeople,*contactsPerPerson,*steps,*beta, *initialInfected);
-    printf("You can always press enter to keep default setting.\nDo you want to change these settings? (Y/n)");
+            double* beta, double* gamma,
+            unsigned int* steps, unsigned int* initialInfected, unsigned int* usePreventativeMeasures, int* lowerBound, int* upperBound, double* vaccinationRate, double* vaccineEffectiveness,
+            double* handwashingEffectiveness, double* maskEffectiveness){
+
+    char buffer[10];
+    snprintf(buffer,10,"%d-%d",*lowerBound,*upperBound);
+
+    printf("╔══════════════════════════════════════╗\n");
+    printf("║  "BLUE "SIMULATION SETTINGS" RESET "                 ║\n");
+    printf("╠══════════════════════════════════════╣\n");
+    printf("║                                      ║\n");
+    printf("║  Population:                "BLUE "%-9d" RESET "║\n", *amountOfPeople);
+    printf("║  Contacts per person:       "BLUE "%-9d" RESET "║\n", *contactsPerPerson);
+    printf("║  Steps (simulation span):   "BLUE "%-9d" RESET "║\n", *steps);
+    printf("║  Use preventative measures: "BLUE "%-9d" RESET "║\n", *usePreventativeMeasures);
+    printf("║  Lower and upper bound:     "BLUE "%-9s" RESET "║\n", buffer);
+    printf("║  Transmission rate:         "YELLOW "%-9.2f" RESET "║\n", *beta);
+    printf("║  Recovery rate:             "YELLOW "%-9.2f" RESET "║\n", *gamma);
+    printf("║  Initial infected:          "RED "%-9d" RESET "║\n", *initialInfected);
+    printf("║                                      ║\n");
+    printf("╚══════════════════════════════════════╝\n");
+
+    printf("\nGet user input? (Y/n):");
 
     // All input is safeguarded against invalid input
 
@@ -37,7 +53,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
             printf("Running standard Settings\n");
             return;
         }
-        //strspn returns the length of the string when it finds a non-accepted character
+        // strspn returns the length of the string when it finds a non-accepted character
         if (strspn(input,"ynYN") == 1 // Checks that the first character input is y or n
             && strlen(input) == 2) { // The full length of the string is 2 (y/n and /0)
             if (tolower(input[0] == 'y')) {
@@ -60,7 +76,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
         if (strspn(input,"0123456789") == strlen(input)-1) { // Check that the string only contains numbers
             int temp = 0; // Use temp to always have acces to default in case of bad input
             sscanf(input,"%d",&temp);
-            if (temp >= 100) { //Need population of at least 100 people
+            if (temp >= 100) { // Need population of at least 100 people
                 *amountOfPeople = temp;
                 break;
             }
@@ -96,7 +112,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
         if (strspn(input,"0123456789") == strlen(input)-1) {
             int temp = 0;
             sscanf(input,"%d",&temp);
-            if (temp > 0 && temp <= 365){ //Can run for at most a year
+            if (temp > 0 && temp <= 365){ // Can run for at most a year
                 *steps = temp;
                 break;
             }
@@ -115,7 +131,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
         if (strspn(input,"0123456789.") == strlen(input)-1 && onlyOneDot == 1 ) {
             double temp = 0;
             sscanf(input,"%lf", &temp);
-            if (temp > 0 && temp <= 1){ //Between 1 and 100% chance of transmission
+            if (temp > 0 && temp <= 1){ // Between 1 and 100% chance of transmission
                 *beta = temp;
                 break;
             }
@@ -134,7 +150,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
         if (strspn(input,"0123456789.") == strlen(input)-1 && onlyOneDot == 1 ) {
             double temp = 0;
             sscanf(input,"%lf", &temp);
-            if (temp > 0 && temp <= 1){ //Between 1 and 100% chance of recovery
+            if (temp > 0 && temp <= 1){ // Between 1 and 100% chance of recovery
                 *gamma = temp;
                 break;
             }
@@ -151,7 +167,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
         if (strspn(input,"0123456789") == strlen(input)-1) {
             int temp = 0;
             sscanf(input,"%d",&temp);
-            if (temp > 0 && temp <= *amountOfPeople){ //Can run for at most a year
+            if (temp > 0 && temp <= *amountOfPeople){
                 *initialInfected = temp;
                 break;
             }
@@ -163,8 +179,8 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
     printf("\nUse preventative measures? (Y/n):");
     while (1) {
 
-        fgets(input,20,stdin); // Gets first 20 characters from standardinput (console)
-        if (input[0] == '\n') { // In case enter is pressed, it runs standard input
+        fgets(input,20,stdin);
+        if (input[0] == '\n') { // In case enter is pressed, use standard setting for preventative measures
             printf("Using default preventative measures\n");
             break;
         }

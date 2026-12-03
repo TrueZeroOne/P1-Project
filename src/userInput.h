@@ -6,8 +6,8 @@
 #define P1_PROJECT_USERINPUT_H
 
 void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
-            double* beta, double* gamma, unsigned int* steps, unsigned int* initialInfected,
-            unsigned int* usePreventativeMeasures, double* vaccinationRate, double* vaccineEffectiveness,
-            double* handwashingEffectiveness, double* maskEffectiveness);
-
+            double* beta, double* gamma,
+            unsigned int* steps, unsigned int* initialInfected, unsigned int* usePreventativeMeasures, int* lowerBound, 
+            int* upperBound, double* vaccinationRate, double* vaccineEffectiveness,
+            double* handwashingEffectiveness, double* maskEffectiveness)
 #endif //P1_PROJECT_USERINPUT_H
