@@ -8,13 +8,17 @@
 #define YELLOW "\033[33m"
 #define RESET "\033[0m"
 
+#include <string.h>
+
 /**
  * Gets input from the user
- * @param population at least 100
- * @param contacts at least 1 and less than half the population
- * @param beta between 0 and 1
- * @param steps between 1 and 365
- * @param infected between 1 and population
+ * @param amountOfPeople At least 100
+ * @param contactsPerPerson At least 1 and less than half the population
+ * @param beta Between 0 and 1
+ * @param gamma Between 0 and 1
+ * @param steps Between 1 and 365
+ * @param initialInfected Between 1 and population
+ * @param usePreventativeMeasures If preventative measures should be used
  */
 void getInput(int* population, int* contacts, double* beta, double* gamma, int* steps, int* infected) {
     void getInput(int* population, int* contacts, double* beta,
@@ -27,6 +31,7 @@ void getInput(int* population, int* contacts, double* beta, double* gamma, int* 
         printf("║  Population:                "BLUE "%-12d" RESET "║\n", *population);
         printf("║  Contacts per person:       "BLUE "%-12" RESET "║\n", *contacts);
         printf("║  Steps (simulation span):   "BLUE "%-12d" RESET "║\n", *steps);
+        printf("║  Lower and upper bound:     "BLUE "%6d-%6d" RESET "║\n", *steps);
         printf("║  Transmission rate:         "YELLOW "%-12.2f" RESET "║\n", *beta);
         printf("║  Recovery rate:             "YELLOW "%-12.2f" RESET "║\n", *gamma);
         printf("║  Initial infected:          "RED "%-12d" RESET "║\n", *infected);
@@ -35,114 +40,166 @@ void getInput(int* population, int* contacts, double* beta, double* gamma, int* 
 
         printf("\nGet user input? (Y/n):");
 
-    // ALL INPUT NEEDS TO BE IDIOT PROOF
-    do{
-        char userInput;
-        scanf(" %c",&userInput);
-        if (tolower(userInput) == 'y') {
+    // All input is safeguarded against invalid input
 
-            int valid = 0;
-            printf("\nInput amount of People:");
-            do {
-                *population = 0; //if people is not changed (not valid char input)
-
-                scanf("%d",population);
-                while (getchar() != '\n'){} //Clears input buffer
-                if (*population >= 100) { //Need population of at least 100 people
-                    valid = 1;
-                    break;
-                }
-                else {
-                    printf("\nInput not valid. The population needs to be at least 100. Input amount of People:");
-                }
-            }while (!valid);
-
-            valid = 0;
-            printf("\nInput amount of contacts per person:");
-            do {
-                *contacts = 0;
-                scanf("%d",contacts);
-                while ((getchar()) != '\n'){}
-                // Check that contacts per person is less than half of the amount of people and that the amount of stubs is less than 500M
-                if (*contacts > 1 && *contacts <= (*population/2)-1 && (*contacts * *population) < 500000000){
-                    valid = 1;
-                    break;
-                }
-                else {
-                    printf("\nInput not valid. Contacts per person needs to be more than 1 and less than half of the population.\nInput amount of contacts per person:");
-                }
-            }while (!valid);
-
-            valid = 0;
-            printf("\nInput amount of steps (days) in simulation:");
-            do {
-                *steps = 0;
-                scanf("%d",steps);
-                while ((getchar()) != '\n'){}
-                if (*steps > 0 && *steps <= 365){ //Can run for at most a year
-                    valid = 1;
-                    break;
-                }
-                else {
-                    printf("\nInput not valid. It needs to be between 1 and 365. Input amount of steps (days) in simulation:");
-                }
-            }while (!valid);
-
-            valid = 0;
-            printf("\nInput the transmission rate of the disease as a decimal number between 0 and 1:");
-            do {
-                *beta = 0;
-                scanf("%lf",beta);
-                while ((getchar()) != '\n'){}
-                if (*beta > 0 && *beta <= 1){ //Between 1 and 100% chance of transmission
-                    valid = 1;
-                    break;
-                }
-                else {
-                    printf("\nInput not valid. Input the transmission rate of the disease as a decimal number between 0 and 1:");
-                }
-            }while (!valid);
-
-            valid = 0;
-            printf("\nInput the recovery rate of the disease as a decimal number between 0 and 1:");
-            do {
-                *gamma = 0;
-                scanf("%lf",gamma);
-                while ((getchar()) != '\n'){}
-                if (*gamma > 0 && *gamma <= 1){ //Between 1 and 100% chance of transmission
-                    valid = 1;
-                    break;
-                }
-                else {
-                    printf("\nInput not valid. Input the recovery rate of the disease as a decimal number between 0 and 1:");
-                }
-            }while (!valid);
-
-            valid = 0;
-            printf("\nInput initial number of infections:");
-            do {
-                *infected = 0;
-                scanf("%d",infected);
-                while ((getchar()) != '\n'){}
-                if (*infected > 0 && *infected <= *population){ //At least one infected, at most the whole population
-                    valid = 1;
-                    break;
-                }
-                else {
-                    printf("\nInput not valid. Initial infected has to be at least 1, and not more than the population.\nInput initial number of infections:");
-                }
-            }while (!valid);
-
-            return;
-        }
-        else if (tolower(userInput) == 'n') {
-            //printf("\e[1;1H\e[2J"); //Used to Clear the console
+    char input[21];
+    while (1) {
+        fgets(input,20,stdin); // Gets first 20 characters from standardinput (console)
+        if (input[0] == '\n') { // In case enter is pressed, it runs standard input
             printf("Running standard Settings\n");
             return;
         }
+        // strspn returns the length of the string when it finds a non-accepted character
+        if (strspn(input,"ynYN") == 1 // Checks that the first character input is y or n
+            && strlen(input) == 2) { // The full length of the string is 2 (y/n and /0)
+            if (tolower(input[0] == 'y')) {
+                break;
+            }
+            if (tolower(input[0]) == 'n') {
+                printf("Running standard Settings\n");
+                return;
+            }
+        }
         printf("Bad input, try again\n");
+    }
 
-        // clears input buffer by checking leftovers are not \n (new line).
-        while ((getchar()) != '\n') { }
-    }while (1);
+    printf("\nInput amount of People:");
+    while (1) {
+        fgets(input,20,stdin);
+        if (input[0] == '\n') {
+            break;
+        }
+        if (strspn(input,"0123456789") == strlen(input)-1) { // Check that the string only contains numbers
+            int temp = 0; // Use temp to always have acces to default in case of bad input
+            sscanf(input,"%d",&temp);
+            if (temp >= 100) { // Need population of at least 100 people
+                *amountOfPeople = temp;
+                break;
+            }
+        }
+        printf("\nInput not valid. The population needs to be at least 100. Input amount of People:");
+    }
+
+    printf("\nInput amount of contacts per person:");
+    while (1) {
+        fgets(input,20,stdin);
+        if (input[0] == '\n') {
+            break;
+        }
+        if (strspn(input,"0123456789") == strlen(input)-1) {
+            int temp = 0;
+            sscanf(input,"%d",&temp);
+            if (temp > 1 && temp <= (*amountOfPeople/2)-1 && (temp * *amountOfPeople) < 500000000){
+                *contactsPerPerson = temp;
+                break;
+            }
+        }
+        printf("\nInput not valid. "
+               "Contacts per person needs to be more than 1 and less than half of the population."
+               "\nInput amount of contacts per person:");
+    }
+
+    printf("\nInput amount of steps (days) in simulation:");
+    while (1) {
+        fgets(input,20,stdin);
+        if (input[0] == '\n') {
+            break;
+        }
+        if (strspn(input,"0123456789") == strlen(input)-1) {
+            int temp = 0;
+            sscanf(input,"%d",&temp);
+            if (temp > 0 && temp <= 365){ // Can run for at most a year
+                *steps = temp;
+                break;
+            }
+        }
+        printf("\nInput not valid. It needs to be between 1 and 365. "
+               "Input amount of steps (days) in simulation:");
+    }
+
+    printf("\nInput the transmission rate of the disease as a decimal number between 0 and 1:");
+    while (1) {
+        fgets(input,20,stdin);
+        if (input[0] == '\n') {
+            break;
+        }
+        int onlyOneDot = strchr(input,'.') == strrchr(input,'.');
+        if (strspn(input,"0123456789.") == strlen(input)-1 && onlyOneDot == 1 ) {
+            double temp = 0;
+            sscanf(input,"%lf", &temp);
+            if (temp > 0 && temp <= 1){ // Between 1 and 100% chance of transmission
+                *beta = temp;
+                break;
+            }
+        }
+        printf("\nInput not valid. Input the transmission rate of the disease as a decimal number between 0 and 1:");
+    }
+
+    printf("\nInput the recovery rate of the disease as a decimal number between 0 and 1:");
+    while (1) {
+        fgets(input,20,stdin);
+        if (input[0] == '\n') {
+            break;
+        }
+        // Checks that the first and last found . (dot) have the same position (meaning there is at most 1)
+        int onlyOneDot = strchr(input,'.') == strrchr(input,'.');
+        if (strspn(input,"0123456789.") == strlen(input)-1 && onlyOneDot == 1 ) {
+            double temp = 0;
+            sscanf(input,"%lf", &temp);
+            if (temp > 0 && temp <= 1){ // Between 1 and 100% chance of recovery
+                *gamma = temp;
+                break;
+            }
+        }
+        printf("\nInput not valid. Input the recovery rate of the disease as a decimal number between 0 and 1:");
+    }
+
+    printf("\nInput initial number of infections:");
+    while (1) {
+        fgets(input,20,stdin);
+        if (input[0] == '\n') {
+            break;
+        }
+        if (strspn(input,"0123456789") == strlen(input)-1) {
+            int temp = 0;
+            sscanf(input,"%d",&temp);
+            if (temp > 0 && temp <= *amountOfPeople){
+                *initialInfected = temp;
+                break;
+            }
+        }
+        printf("\nInput not valid. It needs to be between 1 and 365. "
+               "Input amount of steps (days) in simulation:");
+    }
+
+    printf("Use preventative measures? (Y/n):");
+    while (1) {
+
+        fgets(input,20,stdin);
+        if (input[0] == '\n') { // In case enter is pressed, use standard setting for preventative measures
+            printf("Using default preventative measures\n");
+            break;
+        }
+        if (strspn(input,"ynYN") == 1
+            && strlen(input) == 2) {
+            if (tolower(input[0] == 'y')) {
+                *usePreventativeMeasures = 1;
+                break;
+
+            }
+            if (tolower(input[0]) == 'n') {
+                printf("Using no preventative measures\n");
+                *usePreventativeMeasures = 0;
+                break;
+            }
+            }
+        printf("Bad input, try again\n");
+    }
+
+    if (*usePreventativeMeasures) {
+        *contactsPerPerson /= 3; // When using isolation number of contacts is divided by 3
+    }
+
 }
+
+

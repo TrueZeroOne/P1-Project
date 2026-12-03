@@ -5,6 +5,8 @@
 #ifndef P1_PROJECT_USERINPUT_H
 #define P1_PROJECT_USERINPUT_H
 
-void getInput(int* population, int* contacts, double* beta, double* gamma, int* steps, int* infected);
+void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
+            double* beta, double* gamma,
+            unsigned int* steps, unsigned int* initialInfected, unsigned int* usePreventativeMeasures, int* lowerBound, int* upperBound);
 
 #endif //P1_PROJECT_USERINPUT_H

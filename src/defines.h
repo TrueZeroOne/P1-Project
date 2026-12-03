@@ -4,16 +4,17 @@
 uint32_t rand32(void);
 
 typedef enum {
-    susceptible, infected
+    susceptible, infected, recovered
 } infection_state;
 
 typedef struct person {
     infection_state status;
-    int* contacts; // List of contact
+    int immunityLeft; // steps of immunity remaining (only for recovering)
+    int* contacts; // Array of contact
     int vaccinated;
 } person;
 
-void seed_rand32(uint32_t seed);
+void seedRand32(uint32_t seed);
 uint32_t rand32(void);
 
 #define BOLD "\033[1m"
