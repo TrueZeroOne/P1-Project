@@ -44,7 +44,9 @@ int main(void) {
     unsigned int usePreventativeMeasures = 0;
 
     //Get input from User
-    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures, &lowerBound, &upperBound);
+    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures, &lowerBound, &upperBound, &vaccinationRate, &vaccineEffectiveness, &handwashingEffectiveness, &maskEffectiveness);
+
+
 
     printf("Generating simulation population\n");
     int* contactList = makeContacts(amountOfPeople, contactsPerPerson);
