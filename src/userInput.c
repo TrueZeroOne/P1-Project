@@ -36,14 +36,14 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
     printf("║  Steps (simulation span):   "BLUE "%-9d" RESET "║\n", *steps);
     printf("║  Use preventative measures: "BLUE "%-9d" RESET "║\n", *usePreventativeMeasures);
     printf("║  Lower and upper bound:     "BLUE "%-9s" RESET "║\n", buffer);
-    printf("║  Transmission rate:         "YELLOW "%-9.2f" RESET "║\n", *beta);
-    printf("║  Recovery rate:             "YELLOW "%-9.2f" RESET "║\n", *gamma);
+    printf("║  Transmission rate:         "YELLOW "%-9g" RESET "║\n", *beta);
+    printf("║  Recovery rate:             "YELLOW "%-9g" RESET "║\n", *gamma);
     printf("║  Initial infected:          "RED "%-9d" RESET "║\n", *initialInfected);
     printf("║                                      ║\n");
     printf("╚══════════════════════════════════════╝\n");
 
-    printf("You can always press enter to keep default setting.\n
-                Do you want to change these settings? (Y/n)");
+    printf("You can always press enter to keep default setting.\n"
+                "Do you want to change these settings? (Y/n)");
 
     // All input is safeguarded against invalid input
 
