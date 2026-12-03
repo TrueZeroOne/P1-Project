@@ -43,7 +43,7 @@ int main(void) {
     unsigned int usePreventativeMeasures = 0;
 
     //Get input from User
-    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures);
+    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures, &vaccinationRate, &vaccineEffectiveness, &handwashingEffectiveness, &maskEffectiveness);
 
 
 

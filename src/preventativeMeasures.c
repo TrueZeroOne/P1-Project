@@ -31,8 +31,7 @@ void vaccinatePopulation(person* population, int amountPeople,
     for (int i = 0; i < amountPeople; i++) {
 
         // Generate a random number between 0.0 and 1.0.
-        // This determines whether the individual is selected
-        // for vaccination.
+        // This determines whether the individual is selected for vaccination.
         double randomNumber = (double)rand() / ((double)RAND_MAX + 1.0);
 
         // Only vaccinate individuals who have not already been vaccinated.
