@@ -3,6 +3,8 @@
 
 uint32_t rand32(void);
 
+#define RAND32_MAX 0xFFFFFFFF
+
 typedef enum {
     susceptible, infected, recovered
 } infection_state;
