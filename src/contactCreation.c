@@ -17,7 +17,7 @@
 int* makeContacts(const unsigned int amountOfPeople, const unsigned int contactsPerPerson) {
 
     // Create a massive list (1D) consisting of:
-    // every person (their ID) written out x (contactsPerPerson) amount of times.
+    // Every person (their ID) written out x (contactsPerPerson) amount of times.
 
      int stubTotal = amountOfPeople * contactsPerPerson; // Stubs being each person ballots for drawing pairs
     if (stubTotal % 2 == 1) stubTotal--; // In case of odd amount of stubs the last is removed
@@ -185,8 +185,6 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
                 continue;
             }
 
-
-            // Execute the swap:
             // Replace (contact1, contact2) with (id1, contact2) and (id2, contact1)
             contactBook[contact2Pos] = id2;
             contactBook[contact1Pos] = id1;

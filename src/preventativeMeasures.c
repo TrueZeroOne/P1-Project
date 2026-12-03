@@ -1,5 +1,4 @@
 #include <stdlib.h>
-#include <stdint.h>
 
 #include "defines.h"
 #include "preventativeMeasures.h"
@@ -19,7 +18,7 @@ double applyMasks(double beta, double effectiveness) {
 // Vaccinates individuals in the population based on the given
 // vaccination rate. Each unvaccinated individual has an independent
 // probability of being vaccinated.
-void vaccinatePopulation(person* population, int amountPeople,
+void vaccinatePopulation(person* population, int amountOfPeople,
                          double vaccinationRate) {
 
     // Check that the vaccination rate is within the valid range.
@@ -28,11 +27,10 @@ void vaccinatePopulation(person* population, int amountPeople,
     }
 
     // Loop through every individual in the population.
-    for (int i = 0; i < amountPeople; i++) {
+    for (int i = 0; i < amountOfPeople; i++) {
 
         // Generate a random number between 0.0 and 1.0.
-        // This determines whether the individual is selected
-        // for vaccination.
+        // This determines whether the individual is selected for vaccination.
         double randomNumber = (double)rand() / ((double)RAND_MAX + 1.0);
 
         // Only vaccinate individuals who have not already been vaccinated.
