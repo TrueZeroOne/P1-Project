@@ -42,7 +42,8 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
     printf("║                                      ║\n");
     printf("╚══════════════════════════════════════╝\n");
 
-    printf("\nGet user input? (Y/n):");
+    printf("You can always press enter to keep default setting.\n
+                Do you want to change these settings? (Y/n)");
 
     // All input is safeguarded against invalid input
 
