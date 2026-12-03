@@ -7,6 +7,12 @@ typedef enum {
     susceptible, infected, recovered
 } infection_state;
 
+typedef struct {
+    int infected;
+    int susceptible;
+    int recovered;
+} InfectionCounts;
+
 typedef struct person {
     infection_state status;
     int immunityLeft; // steps of immunity remaining (only for recovering)

@@ -20,21 +20,20 @@
  * @param initialInfected Between 1 and population
  * @param usePreventativeMeasures If preventative measures should be used
  */
-void getInput(int* population, int* contacts, double* beta, double* gamma, int* steps, int* infected) {
-    void getInput(int* population, int* contacts, double* beta,
-               double* gamma, int* steps, int* infected) {
-
+void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
+            double* beta, double* gamma,
+            unsigned int* steps, unsigned int* initialInfected, unsigned int* usePreventativeMeasures, int* lowerBound, int* upperBound) {
         printf("╔══════════════════════════════════════╗\n");
         printf("║  "BLUE "SIMULATION SETTINGS" RESET "                  ║\n");
         printf("╠══════════════════════════════════════╣\n");
         printf("║                                      ║\n");
-        printf("║  Population:                "BLUE "%-12d" RESET "║\n", *population);
-        printf("║  Contacts per person:       "BLUE "%-12" RESET "║\n", *contacts);
+        printf("║  Population:                "BLUE "%-12d" RESET "║\n", *amountOfPeople);
+        printf("║  Contacts per person:       "BLUE "%-12" RESET "║\n", *contactsPerPerson);
         printf("║  Steps (simulation span):   "BLUE "%-12d" RESET "║\n", *steps);
         printf("║  Lower and upper bound:     "BLUE "%6d-%6d" RESET "║\n", *steps);
         printf("║  Transmission rate:         "YELLOW "%-12.2f" RESET "║\n", *beta);
         printf("║  Recovery rate:             "YELLOW "%-12.2f" RESET "║\n", *gamma);
-        printf("║  Initial infected:          "RED "%-12d" RESET "║\n", *infected);
+        printf("║  Initial infected:          "RED "%-12d" RESET "║\n", *initialInfected);
         printf("║                                      ║\n");
         printf("╚══════════════════════════════════════╝\n");
 
