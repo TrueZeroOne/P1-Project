@@ -22,7 +22,8 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
             double* beta, double* gamma,
             unsigned int* steps, unsigned int* initialInfected, unsigned int* usePreventativeMeasures, int* lowerBound, int* upperBound){
 
-
+    char buffer[10];
+    snprintf(buffer,10,"%d-%d",*lowerBound,*upperBound);
 
     printf("╔══════════════════════════════════════╗\n");
     printf("║  "BLUE "SIMULATION SETTINGS" RESET "                 ║\n");
@@ -32,7 +33,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
     printf("║  Contacts per person:       "BLUE "%-9d" RESET "║\n", *contactsPerPerson);
     printf("║  Steps (simulation span):   "BLUE "%-9d" RESET "║\n", *steps);
     printf("║  Use preventative measures: "BLUE "%-9d" RESET "║\n", *usePreventativeMeasures);
-    printf("║  Lower and upper bound:     "BLUE "%d-%d" RESET "║\n", *lowerBound, *upperBound);
+    printf("║  Lower and upper bound:     "BLUE "%-9s" RESET "║\n", buffer);
     printf("║  Transmission rate:         "YELLOW "%-9.2f" RESET "║\n", *beta);
     printf("║  Recovery rate:             "YELLOW "%-9.2f" RESET "║\n", *gamma);
     printf("║  Initial infected:          "RED "%-9d" RESET "║\n", *initialInfected);
