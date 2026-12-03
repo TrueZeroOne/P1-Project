@@ -24,7 +24,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
            "Steps (simulation span): %d\n"
            "Lower and upper bound: %d-%d\n"
            "Transmission rate: %lf\n"
-           "Initial infected %d\n",*amountOfPeople,*contactsPerPerson,*steps,*beta, *initialInfected);
+           "Initial infected %d\n",*amountOfPeople,*contactsPerPerson,*steps, *lowerBound, *upperBound, *beta, *initialInfected);
     printf("Get user input? (Y/n):");
 
     // All input is safeguarded against invalid input

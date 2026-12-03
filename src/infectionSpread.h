@@ -7,7 +7,7 @@ int countInfected(const person* population, int amountPeople);
 int stepInfection(person* population, int amountPeople,
                   int contactsPerPerson, double beta, double gamma, int lowerBound, int upperBound, double vaccineEffectiveness);
 void runSimulation(person* population, int amountPeople,
-                   int contactsPerPerson, double beta, double handwashingEffectiveness,
+                   int contactsPerPerson, double beta, double gamma, double handwashingEffectiveness,
                    double maskEffectiveness, double vaccinationRate, double vaccineEffectiveness,
                    int steps, int usePreventativeMeasures, int lowerBound, int upperBound);
 

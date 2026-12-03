@@ -33,7 +33,7 @@ int main(void) {
     double gamma = 0.1; // Recovery rate (Expand if necessary)
     unsigned int steps = 30; // Days that the simulation runs
     unsigned int initialInfected = 10;
-    unsigned int lowerBound = 1
+    unsigned int lowerBound = 1;
     unsigned int upperBound = 14;
     // Preventative measures effectiveness
     double vaccinationRate = 0.50;
