@@ -1,12 +1,10 @@
 #include <ctype.h>
 #include <stdio.h>
+#include <stdint.h>
 
+#include "defines.h"
 #include "userInput.h"
-#define BLUE "\033[38;2;0;0;120m"
-#define RED "\033[31m"
-#define GREEN "\033[32m"
-#define YELLOW "\033[33m"
-#define RESET "\033[0m"
+
 
 #include <string.h>
 
@@ -20,25 +18,28 @@
  * @param initialInfected Between 1 and population
  * @param usePreventativeMeasures If preventative measures should be used
  */
-void getInput(int* population, int* contacts, double* beta, double* gamma, int* steps, int* infected) {
-    void getInput(int* population, int* contacts, double* beta,
-               double* gamma, int* steps, int* infected) {
+void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
+            double* beta, double* gamma,
+            unsigned int* steps, unsigned int* initialInfected, unsigned int* usePreventativeMeasures, int* lowerBound, int* upperBound){
 
-        printf("╔══════════════════════════════════════╗\n");
-        printf("║  "BLUE "SIMULATION SETTINGS" RESET "                  ║\n");
-        printf("╠══════════════════════════════════════╣\n");
-        printf("║                                      ║\n");
-        printf("║  Population:                "BLUE "%-12d" RESET "║\n", *population);
-        printf("║  Contacts per person:       "BLUE "%-12" RESET "║\n", *contacts);
-        printf("║  Steps (simulation span):   "BLUE "%-12d" RESET "║\n", *steps);
-        printf("║  Lower and upper bound:     "BLUE "%6d-%6d" RESET "║\n", *steps);
-        printf("║  Transmission rate:         "YELLOW "%-12.2f" RESET "║\n", *beta);
-        printf("║  Recovery rate:             "YELLOW "%-12.2f" RESET "║\n", *gamma);
-        printf("║  Initial infected:          "RED "%-12d" RESET "║\n", *infected);
-        printf("║                                      ║\n");
-        printf("╚══════════════════════════════════════╝\n");
 
-        printf("\nGet user input? (Y/n):");
+
+    printf("╔══════════════════════════════════════╗\n");
+    printf("║  "BLUE "SIMULATION SETTINGS" RESET "                 ║\n");
+    printf("╠══════════════════════════════════════╣\n");
+    printf("║                                      ║\n");
+    printf("║  Population:                "BLUE "%-9d" RESET "║\n", *amountOfPeople);
+    printf("║  Contacts per person:       "BLUE "%-9d" RESET "║\n", *contactsPerPerson);
+    printf("║  Steps (simulation span):   "BLUE "%-9d" RESET "║\n", *steps);
+    printf("║  Use preventative measures: "BLUE "%-9d" RESET "║\n", *usePreventativeMeasures);
+    printf("║  Lower and upper bound:     "BLUE "%d-%d" RESET "║\n", *lowerBound, *upperBound);
+    printf("║  Transmission rate:         "YELLOW "%-9.2f" RESET "║\n", *beta);
+    printf("║  Recovery rate:             "YELLOW "%-9.2f" RESET "║\n", *gamma);
+    printf("║  Initial infected:          "RED "%-9d" RESET "║\n", *initialInfected);
+    printf("║                                      ║\n");
+    printf("╚══════════════════════════════════════╝\n");
+
+    printf("\nGet user input? (Y/n):");
 
     // All input is safeguarded against invalid input
 
