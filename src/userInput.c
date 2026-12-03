@@ -34,11 +34,11 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
     printf("║  Population:                "BLUE "%-9d" RESET "║\n", *amountOfPeople);
     printf("║  Contacts per person:       "BLUE "%-9d" RESET "║\n", *contactsPerPerson);
     printf("║  Steps (simulation span):   "BLUE "%-9d" RESET "║\n", *steps);
-    printf("║  Use preventative measures: "BLUE "%-9d" RESET "║\n", *usePreventativeMeasures);
     printf("║  Lower and upper bound:     "BLUE "%-9s" RESET "║\n", buffer);
     printf("║  Transmission rate:         "YELLOW "%-9g" RESET "║\n", *beta);
     printf("║  Recovery rate:             "YELLOW "%-9g" RESET "║\n", *gamma);
     printf("║  Initial infected:          "RED "%-9d" RESET "║\n", *initialInfected);
+    printf("║  Use preventative measures: "BLUE "%-9d" RESET "║\n", *usePreventativeMeasures);
     printf("║                                      ║\n");
     printf("╚══════════════════════════════════════╝\n");
 
@@ -120,6 +120,42 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
         }
         printf("\nInput not valid. It needs to be between 1 and 365. "
                "Input amount of steps (days) in simulation:");
+    }
+
+    printf("\nMinimum days after recovery before susceptible again:");
+    while (1) {
+        fgets(input,20,stdin);
+        if (input[0] == '\n') {
+            break;
+        }
+        if (strspn(input,"0123456789") == strlen(input)-1) {
+            int temp = 0;
+            sscanf(input,"%d",&temp);
+            if (temp > 0 && temp <= *steps-1){ // more than 0 and less than all steps
+                *lowerBound = temp;
+                break;
+            }
+        }
+        printf("\nInput not valid. It needs to be between 1 and total steps. "
+                "Minimum days after recovery before susceptible again:");
+    }
+
+    printf("\nMaximum days after recovery before susceptible again:");
+    while (1) {
+        fgets(input,20,stdin);
+        if (input[0] == '\n') {
+            break;
+        }
+        if (strspn(input,"0123456789") == strlen(input)-1) {
+            int temp = 0;
+            sscanf(input,"%d",&temp);
+            if (temp > *lowerBound && temp <= *steps){ // more than lower bound and less than all steps
+                *upperBound = temp;
+                break;
+            }
+        }
+        printf("\nInput not valid. It needs to be between minimum and total steps. "
+                "\n Maximum days after recovery before susceptible again:");
     }
 
     printf("\nInput the transmission rate of the disease as a decimal number between 0 and 1:");
