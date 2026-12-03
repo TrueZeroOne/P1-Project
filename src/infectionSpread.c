@@ -60,7 +60,7 @@ static void formatNumber(long n, char* out) {
  * Adding 1.0 to RAND_MAX makes sure 1.0 itself can never be returned.
  */
 static double randomUniform(void) {
-    return rand() / ((double)RAND_MAX + 1.0);
+    return rand32() / ((double)RAND32_MAX + 1.0);
 }
 
 
