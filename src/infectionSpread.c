@@ -139,7 +139,7 @@ int countRecovered(const person* population, int amountPeople) {
  * the infection travels in one step would depend on the array order.
  */
 int stepInfection(person* population, int amountPeople,
-                  int contactsPerPerson, double beta, double gamma, int lowerBound, int upperBound) {
+                  int contactsPerPerson, double beta, double gamma, int lowerBound, int upperBound, double vaccineEffectiveness) {
     // One flag per person, all 0 (calloc zero-initializes)
     char* newlyInfected = calloc(amountPeople, sizeof(char));
     char* newlyRecovered = calloc(amountPeople, sizeof(char));
@@ -159,7 +159,13 @@ int stepInfection(person* population, int amountPeople,
             if (population[other].status != susceptible) continue; // nothing to infect
             if (newlyInfected[other]) continue;                    // already hit this step; don't roll again
 
-            if (randomUniform() < beta) {
+            double infectionChance = beta;
+
+            if (population[other].vaccinated) {
+                infectionChance *= (1.0 - vaccineEffectiveness);
+            }
+
+            if (randomUniform() < infectionChance) {
                 newlyInfected[other] = 1;
             }
         }
@@ -201,7 +207,17 @@ int stepInfection(person* population, int amountPeople,
  * Call seedInfection() before this function, otherwise nothing will spread.
  */
 void runSimulation(person* population, int amountPeople,
-                   int contactsPerPerson, double beta, double gamma, int steps, int lowerBound, int upperBound) {
+                   int contactsPerPerson, double beta, double handwashingEffectiveness,
+                   double maskEffectiveness, double vaccinationRate, double vaccineEffectiveness,
+                   int steps, int usePreventativeMeasures, int lowerBound, int upperBound) {
+
+    // applying preventative measures
+    if (usePreventativeMeasures) {
+        beta = applyHandwashing(beta, handwashingEffectiveness);
+        beta = applyMasks(beta, maskEffectiveness);
+        vaccinatePopulation(population, amountPeople, vaccinationRate);
+    }
+                   int contactsPerPerson, double beta, double gamma, int steps) {
 
     char text[32];   // reused for every single formatted number
     char infText[32], susText[32], recText[32];   // for table rows, which need three at once

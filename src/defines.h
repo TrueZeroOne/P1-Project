@@ -11,6 +11,7 @@ typedef struct person {
     infection_state status;
     int immunityLeft; // steps of immunity remaining (only for recovering)
     int* contacts; // Array of contact
+    int vaccinated;
 } person;
 
 void seed_rand32(uint32_t seed);
