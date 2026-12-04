@@ -17,8 +17,6 @@ int main(void) {
     #endif
     // Seeding random generator
     unsigned int seed = time(NULL);
-    //Seed for debugging (Arbitrary number)
-    seed = 0xBB4E3330U;
     printf("Seed:%lu\n",seed);
     seedRand32(seed);
 
