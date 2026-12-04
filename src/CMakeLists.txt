@@ -10,11 +10,5 @@ target_include_directories(infectionSpread PUBLIC .)
 target_include_directories(userInput PUBLIC .)
 target_include_directories(preventativeMeasures PUBLIC .)
 
-#####  math doesn't get used yet  #####
-
-#target_link_libraries(contactCreation m)
-#target_link_libraries(infectionSpread m)
-#target_link_libraries(defines m)
-
-add_executable(P1_Project main.c)
-target_link_libraries(P1_Project infectionSpread contactCreation defines userInput preventativeMeasures)
+add_executable(P1-Project-01 main.c)
+target_link_libraries(P1-Project-01 infectionSpread contactCreation defines userInput preventativeMeasures)
