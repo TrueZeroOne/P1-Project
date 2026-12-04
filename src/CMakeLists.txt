@@ -18,7 +18,3 @@ target_include_directories(preventativeMeasures PUBLIC .)
 
 add_executable(P1_Project main.c)
 target_link_libraries(P1_Project infectionSpread contactCreation defines userInput preventativeMeasures)
-
-##Are the two lines below used? And for what? ##
-add_executable(yf main.c infectionSpread.c)
-target_link_libraries(yf PRIVATE contactCreation)
