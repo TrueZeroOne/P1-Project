@@ -17,9 +17,7 @@ int main(void) {
     #endif
     // Seeding random generator
     unsigned int seed = time(NULL);
-    printf("Seed:%lu\n",seed);
     seedRand32(seed);
-
 
     // Standard settings for the simulation
     unsigned int amountOfPeople = 6000000; // Current estimated population of Denmark
