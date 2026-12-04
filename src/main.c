@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 #include "defines.h"
@@ -37,7 +38,7 @@ int main(void) {
     double handwashingEffectiveness = 0.11; // How much handwashing lowers transmission rate (in percent)
     double maskEffectiveness = 0.47; // How much masks lowers transmission rate (in percent)
 
-    unsigned int usePreventativeMeasures = 0;
+    unsigned int usePreventativeMeasures = 1;
 
     //Get input from User
     getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures,
@@ -57,5 +58,11 @@ int main(void) {
                   maskEffectiveness, vaccinationRate, vaccineEffectiveness, steps, usePreventativeMeasures,
                   lowerBound, upperBound);
 
+    // Makes sure terminal stays open, until the user wishes to close it
+    printf("Type 'EXIT' to exit\n");
+    char buffer[100];
+    do{
+        scanf("%s", buffer);
+    } while (strcmp(buffer, "EXIT") != 0); // Keeps scanning user input until it find EXIT
     return 0;
 }

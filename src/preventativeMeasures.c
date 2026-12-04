@@ -4,21 +4,34 @@
 #include "defines.h"
 #include "preventativeMeasures.h"
 
-// Reduces the transmission rate (beta) based on how effective
-// handwashing is at preventing the spread of infection.
+/**
+ * Reduces the transmission rate (beta) based on how effective handwashing is at preventing the spread of infection.
+ * @param beta Transmission rate, between 0 and 1
+ * @param effectiveness Effectiveness of heightened handwasing, between 0 and 1
+ * @return
+ */
 double applyHandwashing(double beta, double effectiveness) {
     return beta * (1.0 - effectiveness);
 }
 
-// Reduces the transmission rate (beta) based on the effectiveness
-// of masks in preventing the transmission of infection.
+/**
+ * Reduces the transmission rate (beta) based on the effectiveness of masks in preventing the transmission of infection.
+ * @param beta Transmission rate, between 0 and 1
+ * @param effectiveness Effectiveness of using masks, between 0 and 1
+ * @return
+ */
 double applyMasks(double beta, double effectiveness) {
     return beta * (1.0 - effectiveness);
 }
 
-// Vaccinates individuals in the population based on the given
-// vaccination rate. Each unvaccinated individual has an independent
-// probability of being vaccinated.
+
+/**
+ * Vaccinates individuals in the population based on the given vaccination rate.
+ * Each unvaccinated individual has an independent probability of being vaccinated.
+ * @param population Array of all people
+ * @param amountOfPeople Number of people in the array
+ * @param vaccinationRate Change of people being vaccinated, between 0 and 1
+ */
 void vaccinatePopulation(person* population, int amountOfPeople,
                          double vaccinationRate) {
 
