@@ -10,9 +10,6 @@
 #include "userInput.h"
 
 
-person* generatePeople(int people,int contacts);
-
-
 int main(void) {
     #ifdef _WIN32
         system("chcp 65001 > nul");
