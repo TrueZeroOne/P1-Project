@@ -19,16 +19,18 @@
  * Gets input from the user
  * @param amountOfPeople At least 100
  * @param contactsPerPerson At least 1 and less than half the population
- * @param beta Between 0 and 1
- * @param gamma Between 0 and 1
+ * @param beta Transmission rate: between 0 and 1
+ * @param gamma Recovery rate: between 0 and 1
  * @param steps Between 1 and 365
  * @param initialInfected Between 1 and population
  * @param usePreventativeMeasures If preventative measures should be used
+ * @param lowerBound Fastst possible recovery: has to be smaller than upperbound
+ * @param upperBound Slowest possible recovery: has to be higher than lowerbound
  */
 void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
-            double* beta, double* gamma,
-            unsigned int* steps, unsigned int* initialInfected, unsigned int* usePreventativeMeasures, int* lowerBound, int* upperBound, double* vaccinationRate, double* vaccineEffectiveness,
-            double* handwashingEffectiveness, double* maskEffectiveness){
+              double* beta, double* gamma, unsigned int* steps, unsigned int* initialInfected,
+              unsigned int* usePreventativeMeasures, int* lowerBound, int* upperBound, double* vaccinationRate,
+              double* vaccineEffectiveness, double* handwashingEffectiveness, double* maskEffectiveness){
 
     char buffer[10];
     snprintf(buffer,10,"%d-%d",*lowerBound,*upperBound);
@@ -44,7 +46,14 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
     printf("║  Transmission rate:         "YELLOW "%-9g" RESET "║\n", *beta);
     printf("║  Recovery rate:             "YELLOW "%-9g" RESET "║\n", *gamma);
     printf("║  Initial infected:          "RED "%-9d" RESET "║\n", *initialInfected);
-    printf("║  Use preventative measures: "BLUE "%-9d" RESET "║\n", *usePreventativeMeasures);
+
+    if (*usePreventativeMeasures) { //Used to print yes/no instead of 1/0
+        printf("║  Use preventative measures: "BLUE "Yes      " RESET"║\n");
+    }
+    else {
+        printf("║  Use preventative measures: "BLUE "No       " RESET "║\n");
+    }
+
     printf("║                                      ║\n");
     printf("╚══════════════════════════════════════╝\n");
 
@@ -353,14 +362,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
 
         }
 
-
-
-
         }
-
-
-
-
 
     }
 

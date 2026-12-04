@@ -4,7 +4,6 @@
 
 double applyHandwashing(double beta, double effectiveness);
 double applyMasks(double beta, double effectiveness);
-void vaccinatePopulation(person* population, int amountPeople,
-                       double vaccinationRate);
+void vaccinatePopulation(person* population, int amountPeople, double vaccinationRate);
 
 #endif //P1_PROJECT_PREVENTATIVE_MEASURES_H

@@ -19,9 +19,9 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
     // Create a massive list (1D) consisting of:
     // Every person (their ID) written out x (contactsPerPerson) amount of times.
 
-     int stubTotal = amountOfPeople * contactsPerPerson; // Stubs being each person ballots for drawing pairs
-    if (stubTotal % 2 == 1) stubTotal--; // In case of odd amount of stubs the last is removed
-     int* stubs = malloc(sizeof( int) * stubTotal);
+    int stubTotal = amountOfPeople * contactsPerPerson; // Stubs being each person ballots for drawing pairs
+    if (stubTotal % 2 == 1) stubTotal--; // In case of odd amount of stubs, the last is removed
+    int* stubs = malloc(sizeof(int) * stubTotal);
     if (stubs == NULL) {
         printf("Could not allocate memory for stubs");
         exit(EXIT_FAILURE);
@@ -35,13 +35,13 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
             if (personID*contactsPerPerson + stubCount > stubTotal - 1) {
                 continue;
             }
-            stubs[personID * contactsPerPerson + stubCount] = personID;
 
+            stubs[personID * contactsPerPerson + stubCount] = personID;
         }
     }
 
     // Shuffle the stub-array using Fisher-Yates:
-    // Goes from the back (to the front) and each stub is randomly* switched with another
+    // Goes from the back (to the front) and each stub is randomly switched with another
     for (int i = stubTotal - 1; i > 0 ; --i) {
 
         const unsigned int j = rand32()% (i + 1);
@@ -54,8 +54,8 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
 
     // Pairs up the stubs (1 with 2, 3 with 4 etc...).
     // Creates two lists: member1 and member2 (meaning member1[0] is paired with member2[0])
-    int* member1 = malloc(sizeof(int)*stubTotal/2);
-    int* member2 = malloc(sizeof(int)*stubTotal/2);
+    int* member1 = malloc(sizeof(int) * stubTotal/2);
+    int* member2 = malloc(sizeof(int) * stubTotal/2);
     if (member1 == NULL || member2 == NULL) {
         printf("Could not allocate memory for list1 or list2");
         exit(EXIT_FAILURE);
@@ -69,8 +69,8 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
     free(stubs);
 
     // Array with each persons contacts. The contacts of a given person is found:
-    // PersonID * contactsPerPerson + the number of the contact (0 - contactsPerPerson)
-    int* contactBook = malloc(sizeof(int)*stubTotal);
+    // PersonID * contactsPerPerson + the number of the contact (0 to contactsPerPerson)
+    int* contactBook = malloc(sizeof(int) * stubTotal);
     if (contactBook == NULL) {
         printf("Could not allocate memory for contactBook");
         exit(EXIT_FAILURE);
@@ -78,7 +78,7 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
 
     // Keeps track of the current amount of contacts each person has.
     // Calloc is used to ensure everyone starts at 0
-    int* currentContacts = calloc(amountOfPeople,sizeof(int));
+    int* currentContacts = calloc(amountOfPeople, sizeof(int));
     if (currentContacts == NULL) {
         printf("Could not allocate memory for currentContacts");
         exit(EXIT_FAILURE);
@@ -106,7 +106,7 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
         if (!isBad) {
             for (int j = 0; j < currentContacts[id1]; ++j) {
 
-                if (contactBook[id1*contactsPerPerson+j] == id2) {
+                if (contactBook[id1 * contactsPerPerson + j] == id2) {
                     isBad = 1;
                     break; // Stops looking if duplicate is found
                 }
@@ -154,9 +154,9 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
             const int id2 = member2[j];
 
             // Pick a random existing good pair (contact1, contact2) to swap with
-            const int contact1 = rand32() % amountOfPeople; //Pick a random person (contact1)
-            const int contact2Pos = contact1 * contactsPerPerson; //Gets the position of their first contact
-            const int contact2 = contactBook[contact2Pos];// Saves the contacts ID
+            const int contact1 = rand32() % amountOfPeople; // Pick a random person (contact1)
+            const int contact2Pos = contact1 * contactsPerPerson; // Gets the position of their first contact
+            const int contact2 = contactBook[contact2Pos]; // Saves the contacts ID
 
             // Checks whether a swap would even do anything (the two swapped are the same)
             // Checks whether a swap would result in a self-loop
@@ -231,7 +231,7 @@ person* makePeople(const unsigned int amountOfPeople, const unsigned int contact
         peopleArray[contactNumber].vaccinated = 0;
         peopleArray[contactNumber].contacts = malloc(sizeof(int) * contactsPerPerson);
         if (peopleArray[contactNumber].contacts == NULL) {
-            printf("Could not allocate memory for person %ds contactslist", contactNumber);
+            printf("Could not allocate memory for person %ds contactlist", contactNumber);
             exit(EXIT_FAILURE);
         }
         for (int i = 0; i < contactsPerPerson; ++i) {
