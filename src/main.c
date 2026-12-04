@@ -22,26 +22,27 @@ int main(void) {
     seedRand32(seed);
 
 
-    // Defining settings for the simulation
+    // Standard settings for the simulation
     unsigned int amountOfPeople = 6000000; // Current estimated population of Denmark
     unsigned int contactsPerPerson = 14; // Average daily contacts a person has, where infection spread is possible
     double beta = 0.304; // The transmission rate of the disease, 0.304 being for influenza
-    double gamma = 0.1; // Recovery rate (Expand if necessary)
+    double gamma = 0.1; // Recovery rate, i.e percent change of recovering each day
     unsigned int steps = 30; // Days that the simulation runs
     unsigned int initialInfected = 10;
-    unsigned int lowerBound = 1;
-    unsigned int upperBound = 14;
+    unsigned int lowerBound = 1; // Lowest amount of days person can be recovered
+    unsigned int upperBound = 14; // Highest amount of days person can be recovered
     // Preventative measures effectiveness
-    double vaccinationRate = 0.50;
-    double vaccineEffectiveness = 0.80;
-    double handwashingEffectiveness = 0.11;
-    double maskEffectiveness = 0.47;
+    double vaccinationRate = 0.50; // Procent chance that a person is vaccinated
+    double vaccineEffectiveness = 0.80; // How much a vaccine lowers the transmission rate (in percent)
+    double handwashingEffectiveness = 0.11; // How much handwashing lowers transmission rate (in percent)
+    double maskEffectiveness = 0.47; // How much masks lowers transmission rate (in percent)
 
     unsigned int usePreventativeMeasures = 0;
 
     //Get input from User
-    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures, &lowerBound, &upperBound, &vaccinationRate, &vaccineEffectiveness, &handwashingEffectiveness, &maskEffectiveness);
-
+    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures,
+             &lowerBound, &upperBound, &vaccinationRate, &vaccineEffectiveness, &handwashingEffectiveness,
+             &maskEffectiveness);
 
 
     printf("Generating simulation population\n");
@@ -52,6 +53,9 @@ int main(void) {
     printf("Seeding initial infection\n");
     seedInfection(peopleArray,amountOfPeople,initialInfected);
     printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
-    runSimulation(peopleArray, amountOfPeople, contactsPerPerson, beta, gamma, handwashingEffectiveness, maskEffectiveness, vaccinationRate, vaccineEffectiveness, steps, usePreventativeMeasures, lowerBound, upperBound);
+    runSimulation(peopleArray, amountOfPeople, contactsPerPerson, beta, gamma, handwashingEffectiveness,
+                  maskEffectiveness, vaccinationRate, vaccineEffectiveness, steps, usePreventativeMeasures,
+                  lowerBound, upperBound);
+
     return 0;
 }
