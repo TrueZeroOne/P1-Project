@@ -4,3 +4,4 @@ set(CMAKE_C_STANDARD 11)
 
 add_subdirectory(src)
 
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
