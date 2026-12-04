@@ -78,18 +78,7 @@ brew install cmake
 
 ### 3. Windows
 
-#### Option A: Using Visual Studio (MSVC)
-1. Install [Visual Studio](https://visualstudio.microsoft.com/) with the **"Desktop development with C++"** workload (this includes CMake and the MSVC C compiler).
-2. Open **Developer Command Prompt for VS** and navigate to the `P1-Project-01/` directory.
-3. Run the following commands:
-   ```cmd
-   mkdir build
-   cd build
-   cmake ..
-   cmake --build . --config Release
-   ```
-
-#### Option B: Using MinGW-w64
+#### Option A: Using MinGW-w64
 1. Install [MinGW-w64](https://www.mingw-w64.org/) and [CMake](https://cmake.org/download/), ensuring both are added to your system `PATH`.
 2. Open Command Prompt or PowerShell and navigate to the `P1-Project-01/` directory.
 3. Run the following commands:
@@ -100,7 +89,7 @@ brew install cmake
    mingw32-make
    ```
 
-#### Option C: Using CLion (Build and run)
+#### Option B: Using CLion (Build and run)
 
 1. **Open Project:** Launch CLion, select **File > Open**, and choose the root directory containing `CMakeLists.txt`.
 2. **Check Toolchain:** Go to **File > Settings > Build, Execution, Deployment > Toolchains** and confirm **Bundled MinGW** (or **Visual Studio**) is active.

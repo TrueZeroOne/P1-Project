@@ -51,7 +51,7 @@ void getInput(unsigned int* amountOfPeople, unsigned int* contactsPerPerson,
         printf("║  Use preventative measures: "BLUE "Yes      " RESET"║\n");
     }
     else {
-        printf("║  Use preventative measures: "BLUE "No       " RESET "║\n");
+        printf("║  Use preventative measures: "RED "No       " RESET "║\n");
     }
 
     printf("║                                      ║\n");

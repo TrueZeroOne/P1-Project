@@ -285,7 +285,7 @@ void runSimulation(person* population, int amountOfPeople,
     printf("╠══════════╦═════════════╦═════════════╦═════════════╣\n");
     printf("║ "BLUE"%-8s"RESET" ║ "RED"%11s"RESET" ║ "GREEN"%11s"RESET" ║ "YELLOW"%11s"RESET" ║\n",
            "Step", "Infected", "Susceptible", "Recovered");
-    printf("╠══════════╬═════════════╬═════════════╣═════════════╣\n");
+    printf("╠══════════╬═════════════╬═════════════╬═════════════╣\n");
 
     formatNumber(counts.infected, infText);
     formatNumber(counts.susceptible, susText);
