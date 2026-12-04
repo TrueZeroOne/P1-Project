@@ -104,7 +104,7 @@ brew install cmake
 
 1. **Open Project:** Launch CLion, select **File > Open**, and choose the root directory containing `CMakeLists.txt`.
 2. **Check Toolchain:** Go to **File > Settings > Build, Execution, Deployment > Toolchains** and confirm **Bundled MinGW** (or **Visual Studio**) is active.
-3. **Select Target:** Wait for CMake to finish loading, then select **`P1_Project`** from the Run/Debug configuration dropdown in the top-right toolbar.
+3. **Select Target:** Wait for CMake to finish loading, then select **`P1-Project-01`** from the Run/Debug configuration dropdown in the top-right toolbar.
 4. **Configure Console (Recommended):** Open **Edit Configurations...** from the target dropdown and enable **Emulate terminal in the output console** (or **Run in external console**) so the UTF-8 box-drawing tables and ANSI colors render properly.
 5. **Build & Run:** Press `Ctrl+F9` to build the project, then press `Shift+F10` (or click the green **Run** button) to launch the simulation.
 
@@ -118,7 +118,7 @@ Once compiled, the executable will be located inside the `build/` directory
 
 From inside the `build/` directory:
 ```bash
-./P1_Project
+./P1-Project-01
 ```
 
 ### Windows
@@ -127,11 +127,11 @@ From inside the `build/` directory:
 
 * **If built with MSVC (Release mode):**
   ```cmd
-  Release\P1_Project.exe
+  Release\P1-Project-01.exe
   ```
 * **If built with MinGW:**
   ```cmd
-  P1_Project.exe
+  P1-Project-01.exe
   ```
 ## Usage
 
