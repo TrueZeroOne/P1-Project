@@ -114,14 +114,13 @@ From inside the `build/` directory:
 
 From inside the `build/` directory:
 
-* **If built with MSVC (Release mode):**
-  ```cmd
-  Release\P1-Project-01.exe
-  ```
 * **If built with MinGW:**
   ```cmd
   P1-Project-01.exe
   ```
+* **If using CLion**
+
+  See above in Build as CLion does both.
 ## Usage
 
 1. Launch the executable via your terminal or command prompt.
