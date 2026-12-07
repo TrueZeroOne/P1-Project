@@ -56,8 +56,8 @@ static void formatNumber(long n, char* out) {
 /**
  * Returns a random double in [0, 1).
  *
- * The cast to double matters: rand() / RAND_MAX would be integer division.
- * Adding 1.0 to RAND_MAX makes sure 1.0 itself can never be returned.
+ * The cast to double matters: rand32() / RAND32_MAX would be integer division.
+ * Adding 1.0 to RAND32_MAX makes sure 1.0 itself can never be returned.
  */
 static double randomUniform(void) {
     return rand32() / ((double)RAND32_MAX + 1.0);
@@ -68,17 +68,16 @@ static double randomUniform(void) {
  * Infects initialInfected randomly chosen people.
  *
  * @param population Array of all people
- * @param amountOfPeople Number of people in the array
- * @param initialInfected How many people to infect at time 0
+ * @param settings The settings defined for the simulation
  *
  * Picks are repeated until the chosen person is susceptible, so exactly
  * initialInfected people end up infected. initialInfected must therefore not
  * exceed the number of susceptible people, or the loop never ends.
  */
-void seedInfection(person* population, int amountOfPeople, int initialInfected) {
+void seedInfection(person* population, settings settings) {
     int placed = 0;
-    while (placed < initialInfected) {
-        int id = rand32() % amountOfPeople;
+    while (placed < settings.initialInfected) {
+        int id = rand32() % settings.amountOfPeople;
         if (population[id].status == susceptible) {  // Skip already infected
             population[id].status = infected;
             placed++;
@@ -90,12 +89,12 @@ void seedInfection(person* population, int amountOfPeople, int initialInfected) 
 /**
  * Returns the number of infected people, susceptible people and recovered people in the population in one function.
  * @param population Array of all people
- * @param amountOfPeople Number of people in the array
+ * @param settings The settings defined for the simulation
  */
-InfectionCounts countPopulation(const person* population, int amountOfPeople) {
-    InfectionCounts counts = {0, 0, 0};
+infectionCounts countPopulation(const person* population, settings settings) {
+    infectionCounts counts = {0, 0, 0};
 
-    for (int i = 0; i < amountOfPeople; i++) {
+    for (int i = 0; i < settings.amountOfPeople; i++) {
         if (population[i].status == infected) {
             counts.infected++;
         }
@@ -116,11 +115,7 @@ InfectionCounts countPopulation(const person* population, int amountOfPeople) {
  * afterwards.
  *
  *   @param population Array of all people
- *   @param amountOfPeople Number of people in the array
- *   @param contactsPerPerson Length of each person's contacts array
- *   @param beta Probability that an infected person infects one susceptible contact during this step (0.0 to 1.0)
- *   @param gamma Probability that an infected person recovers and becomes susceptible again (0.0 to 1.0)
- *   @param vaccineEffectiveness Modifier for how big the chance is to get infected
+ *   @param settings The settings defined for the simulation
  *
  * Works in two phases:
  *   1. Scan:  Every infected person tries to infect each susceptible contact
@@ -133,42 +128,41 @@ InfectionCounts countPopulation(const person* population, int amountOfPeople) {
  * early in the loop could infect others later in the same loop, and how far
  * the infection travels in one step would depend on the array order.
  */
-InfectionCounts stepInfection(person* population, int amountOfPeople, int contactsPerPerson, double beta, double gamma,
-                              int lowerBound, int upperBound, double vaccineEffectiveness) {
+infectionCounts stepInfection(person* population, settings settings) {
     // One flag per person, all 0 (calloc zero-initializes)
-    char* newlyInfected = calloc(amountOfPeople, sizeof(char));
-    char* newlyRecovered = calloc(amountOfPeople, sizeof(char));
+    char* newlyInfected = calloc(settings.amountOfPeople, sizeof(char));
+    char* newlyRecovered = calloc(settings.amountOfPeople, sizeof(char));
     if (newlyInfected == NULL || newlyRecovered == NULL) {
         fprintf(stderr, "Out of memory\n");
         exit(EXIT_FAILURE);
     }
 
     // Phase 1: scan
-    for (int i = 0; i < amountOfPeople; i++) {
+    for (int i = 0; i < settings.amountOfPeople; i++) {
         if (population[i].status != infected) continue;   // only infected spread
 
-        for (int c = 0; c < contactsPerPerson; c++) {
+        for (int c = 0; c < settings.contactsPerPerson; c++) {
             int other = population[i].contacts[c];
 
             if (other < 0) continue;                               // Unused contact slot (-1)
             if (population[other].status != susceptible) continue; // Nothing to infect
             if (newlyInfected[other]) continue;                    // Already hit this step; don't roll again
 
-            double infectionChance = beta;
+            double infectionChance = settings.beta;
 
             if (population[other].vaccinated) {
-                infectionChance *= (1.0 - vaccineEffectiveness);
+                infectionChance *= (1.0 - settings.vaccineEffectiveness);
             }
 
             if (randomUniform() < infectionChance) {
                 newlyInfected[other] = 1;
             }
         }
-        if (randomUniform() < gamma) newlyRecovered[i] = 1;
+        if (randomUniform() < settings.gamma) newlyRecovered[i] = 1;
     }
 
     // Phase 2: apply
-    for (int i = 0; i < amountOfPeople; i++) {
+    for (int i = 0; i < settings.amountOfPeople; i++) {
         // Count down until person becomes susceptible again
         if (population[i].status == recovered) {
             population[i].immunityLeft = population[i].immunityLeft -1;
@@ -176,7 +170,7 @@ InfectionCounts stepInfection(person* population, int amountOfPeople, int contac
         } else if (newlyInfected[i]) {
             population[i].status = infected;
         } else if (newlyRecovered[i]) {
-            int immunitySteps = rand32() % (upperBound - lowerBound + 1) + lowerBound;
+            int immunitySteps = rand32() % (settings.upperBound - settings.lowerBound + 1) + settings.lowerBound;
             if (immunitySteps > 0) {
                 population[i].status = recovered;
                 population[i].immunityLeft = immunitySteps;
@@ -188,7 +182,7 @@ InfectionCounts stepInfection(person* population, int amountOfPeople, int contac
 
     free(newlyInfected);
     free(newlyRecovered);
-    return countPopulation(population, amountOfPeople);
+    return countPopulation(population, settings);
 }
 
 
@@ -199,29 +193,17 @@ InfectionCounts stepInfection(person* population, int amountOfPeople, int contac
  * Step 0 is the state before any spreading, i.e. just the seeded people.
  * Call seedInfection() before this function, otherwise nothing will spread.
  * @param population Array of all people
- * @param amountOfPeople Number of people in the array
- * @param contactsPerPerson Length of each person's contacts array
- * @param beta Probability that an infected person infects one susceptible contact during this step (0.0 to 1.0)
- * @param gamma Probability that an infected person recovers and becomes susceptible again (0.0 to 1.0)
- * @param vaccineEffectiveness Modifier for how big the chance is to get infected
- * @param handwashingEffectiveness How effective handwashing is for the population
- * @param maskEffectiveness How effective masks are for the population
- * @param vaccinationRate How big the chance is for a person to get vaccinated
- * @param steps Amount of days in the simulation
- * @param usePreventativeMeasures Should preventative measures be used?
+ * @param settings The settings defined for the simulation
  */
-void runSimulation(person* population, int amountOfPeople,
-                   int contactsPerPerson, double beta, double gamma, double handwashingEffectiveness,
-                   double maskEffectiveness, double vaccinationRate, double vaccineEffectiveness,
-                   int steps, int usePreventativeMeasures, int lowerBound, int upperBound) {
+void runSimulation(person* population, settings settings) {
 
     // Getting the simulated number
-    InfectionCounts counts = countPopulation(population, amountOfPeople);
+    infectionCounts counts = countPopulation(population, settings);
     // Applying preventative measures
-    if (usePreventativeMeasures) {
-        beta = applyHandwashing(beta, handwashingEffectiveness);
-        beta = applyMasks(beta, maskEffectiveness);
-        vaccinatePopulation(population, amountOfPeople, vaccinationRate);
+    if (settings.usePreventativeMeasures) {
+        settings.beta = applyHandwashing(settings);
+        settings.beta = applyMasks(settings);
+        vaccinatePopulation(population, settings);
     }
     char text[32];   // Reused for every single formatted number
     char infText[32], susText[32], recText[32];   // For table rows, which need three at once
@@ -230,40 +212,40 @@ void runSimulation(person* population, int amountOfPeople,
     printf("╔══════════════════════════════════════╗\n");
     printf("║  "BLUE  "EPIDEMIC START" RESET "                      ║\n");
     printf("╠══════════════════════════════════════╣\n");
-    formatNumber(amountOfPeople, text);
+    formatNumber(settings.amountOfPeople, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Population:", text);
-    formatNumber(contactsPerPerson, text);
+    formatNumber(settings.contactsPerPerson, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Contacts per person:", text);
-    formatNumber(steps, text);
+    formatNumber(settings.steps, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Upper timeframe in days:", text);
-    formatNumber(lowerBound, text);
+    formatNumber(settings.lowerBound, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Lower bound:", text);
-    formatNumber(upperBound, text);
+    formatNumber(settings.upperBound, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Upper bound:", text);
-    printf("║  %-24s"YELLOW"%11.1f"RESET" ║\n", "Transmission rate:", beta * 100);
-    printf("║  %-24s"YELLOW"%11.1f"RESET" ║\n", "Recovery rate:", gamma * 100);
+    printf("║  %-24s"YELLOW"%11.1f"RESET" ║\n", "Transmission rate:", settings.beta * 100);
+    printf("║  %-24s"YELLOW"%11.1f"RESET" ║\n", "Recovery rate:", settings.gamma * 100);
     formatNumber(counts.infected, text);
     printf("║  %-24s"RED"%11s"RESET" ║\n", "Initial infected:", text);
 
     // Only print whether each preventative measure is enables if usePreventative measures is true
-    if (usePreventativeMeasures) {
+    if (settings.usePreventativeMeasures) {
         printf("║  %-24s"BLUE"%9s"RESET" ║\n", "Use preventative measures:", "Yes");
 
-        if (!vaccinationRate) {
+        if (!settings.vaccinationRate) {
             printf("║  %-24s"RED"%11s"RESET" ║\n", "Enabled vaccination:", "No");
         }
         else {
             printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Enabled vaccination:", "Yes");
         }
 
-        if (!handwashingEffectiveness) {
+        if (!settings.handwashingEffectiveness) {
             printf("║  %-24s"RED"%4s"RESET" ║\n", "Enabled heightened handwashing:", "No");
         }
         else {
             printf("║  %-24s"BLUE"%4s"RESET" ║\n", "Enabled heightened handwashing:", "Yes");
         }
 
-        if (!maskEffectiveness) {
+        if (!settings.maskEffectiveness) {
             printf("║  %-24s"RED"%11s"RESET" ║\n", "Enabled mask usage:", "No");
         }
         else {
@@ -297,9 +279,8 @@ void runSimulation(person* population, int amountOfPeople,
     int peakStep = 0;
     int lastStep = 0;
 
-    for (int t = 1; t <= steps; t++) {
-        counts = stepInfection(population, amountOfPeople, contactsPerPerson, beta, gamma, lowerBound, upperBound,
-                               vaccineEffectiveness);
+    for (int t = 1; t <= settings.steps; t++) {
+        counts = stepInfection(population, settings);
         lastStep = t;
 
         SLEEP_MS(200); // Short delay

@@ -25,6 +25,7 @@ void seedRand32(uint32_t seed) {
  * Pseudo random 32-bit unsigned integer generator using xorshift, which uses bitwise operations.
  * The math behind the algorithm is taken from George Marsaglia. (https://doi.org/10.18637/jss.v008.i14)
  * The algorithm is not truly random, and some more random exist, but it was chosen for its speed.
+ * This is used instead of rand() due to constraints on windows making rand() only give a 15 bit random number.
  * @return a random* value in format uint32_t (standard type unsigned 32-bit integer)
  */
 uint32_t rand32(void) {
