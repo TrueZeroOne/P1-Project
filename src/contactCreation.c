@@ -207,11 +207,9 @@ person* makeContacts(settings settings) {
                "Unable to continue.\n", badPairs);
         exit(EXIT_FAILURE);
     }
-
     free(member1);
     free(member2);
     free(currentContacts);
-
     return makePeople(settings, contactBook);
 }
 

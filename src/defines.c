@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include "defines.h"
 
-
 /**
  * Default seed in case of seed = 0, or no given seed. Seed can not be 0 as there is no way to do bitshifting on 0.
  * The seed was chosen at random using https://numbergenerator.org/ and their 8 digit hexadecimal codes generator.

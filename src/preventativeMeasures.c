@@ -24,7 +24,6 @@ double applyMasks(settings settings) {
     return settings.beta * (1.0 - settings.maskEffectiveness);
 }
 
-
 /**
  * Vaccinates individuals in the population based on the given vaccination rate.
  * Each unvaccinated individual has an independent probability of being vaccinated.

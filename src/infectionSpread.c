@@ -13,8 +13,6 @@
 #include "infectionSpread.h"
 #include "preventativeMeasures.h"
 
-
-
 /**
  * SIS model on a contact network.
  *
@@ -30,8 +28,6 @@
  * Assumes the population array comes from makePopulation(), i.e. every
  * person has exactly contactsPerPerson entries in their contacts array.
  */
-
-
 
 /**
  * Writes n into out with thousands separators, e.g. 6000000 -> "6,000,000".
@@ -85,7 +81,6 @@ void seedInfection(person* population, settings settings) {
     }
 }
 
-
 /**
  * Returns the number of infected people, susceptible people and recovered people in the population in one function.
  * @param population Array of all people
@@ -105,10 +100,8 @@ infectionCounts countPopulation(const person* population, settings settings) {
             counts.recovered++;
         }
     }
-
     return counts;
 }
-
 
 /**
  * Simulates one time step and returns the total number of infected people
@@ -179,12 +172,10 @@ infectionCounts stepInfection(person* population, settings settings) {
             }
         }
     }
-
     free(newlyInfected);
     free(newlyRecovered);
     return countPopulation(population, settings);
 }
-
 
 /**
  * Runs the simulation for a number of steps and prints the start settings,
@@ -251,7 +242,6 @@ void runSimulation(person* population, settings settings) {
         else {
             printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Enabled mask usage:", "Yes");
         }
-
     }
     else {
         printf("║  %-24s"RED"%9s"RESET" ║\n", "Use preventative measures:", "No");

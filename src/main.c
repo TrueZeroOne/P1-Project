@@ -10,7 +10,6 @@
 #include "infectionSpread.h"
 #include "userInput.h"
 
-
 int main(void) {
     #ifdef _WIN32
     // Switching shell code page to UTF-8 due to the fact that windows shell does not functon with colors otherwise.
@@ -52,7 +51,7 @@ int main(void) {
     printf("Type 'EXIT' to exit\n");
     char buffer[100];
     do{
-        scanf("%s", buffer);
-    } while (strcmp(buffer, "EXIT") != 0); // Keeps scanning user input until it find EXIT
+        fgets(buffer, 100, stdin);
+    } while (strcmp(buffer, "EXIT\n") != 0); // Keeps scanning user input until it find EXIT
     return 0;
 }
