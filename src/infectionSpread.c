@@ -191,6 +191,7 @@ void runSimulation(person* population, settings settings) {
     // Getting the simulated number
     infectionCounts counts = countPopulation(population, settings);
     // Applying preventative measures
+    double tempBeta = settings.beta;
     if (settings.usePreventativeMeasures) {
         settings.beta = applyHandwashing(settings);
         settings.beta = applyMasks(settings);
@@ -213,8 +214,8 @@ void runSimulation(person* population, settings settings) {
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Lower bound:", text);
     formatNumber(settings.upperBound, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Upper bound:", text);
-    printf("║  %-24s"YELLOW"%11.1f"RESET" ║\n", "Transmission rate:", settings.beta * 100);
-    printf("║  %-24s"YELLOW"%11.1f"RESET" ║\n", "Recovery rate:", settings.gamma * 100);
+    printf("║  %-24s"YELLOW"%10.1f%%"RESET" ║\n", "Transmission rate:", tempBeta * 100);
+    printf("║  %-24s"YELLOW"%10.1f%%"RESET" ║\n", "Recovery rate:", settings.gamma * 100);
     formatNumber(counts.infected, text);
     printf("║  %-24s"RED"%11s"RESET" ║\n", "Initial infected:", text);
 

@@ -57,7 +57,7 @@ void getInput(settings* settings){
     printf("╚══════════════════════════════════════╝\n");
 
     printf("You can always press enter to keep default setting.\n"
-                "Do you run the simulation on these settings?? (Y/n)");
+                "Do you want run the simulation on these settings?? (Y/n)");
 
     // All input is safeguarded against invalid input
     char input[21];
@@ -71,10 +71,10 @@ void getInput(settings* settings){
         // strspn returns the length of the string when it finds a non-accepted character
         if (strspn(input,"ynYN") == 1 // Checks that the first character input is y or n
             && strlen(input) == 2) { // The full length of the string is 2 (y/n and /0)
-            if (tolower(input[0]) == 'y') {
+            if (tolower(input[0]) == 'n') {
                 break;
             }
-            if (tolower(input[0]) == 'n') {
+            if (tolower(input[0]) == 'y') {
                 printf("Running standard Settings\n");
                 return;
             }
