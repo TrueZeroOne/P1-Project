@@ -5,6 +5,10 @@
 #include "preventativeMeasures.h"
 
 /**
+ *
+ */
+
+/**
  * Reduces the transmission rate (beta) based on how effective handwashing is at preventing the spread of infection.
  * @param beta Transmission rate, between 0 and 1
  * @param effectiveness Effectiveness of heightened handwasing, between 0 and 1

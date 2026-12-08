@@ -10,7 +10,14 @@ person* makePeople(settings, int* contacts);
 /**
  * Creation of contacts.
  *
- * Every person has a specified amount of contacts, each of these
+ * Every person has a specified amount of contacts, the contact goes both ways.
+ * 1 <-> 2 3 <-> 4 and so on.
+ *
+ * First all possible contact points (stubs) are made. the amount of contacts per person times the amount of people.
+ * Then they are shuffled. And each stub are paired up with the one next to them.
+ * Then they get checked. if they exist or if they are a contact with themselves then they get saved and dealt with.
+ * The bad pairs from before are then swaped with another pair from the ones already accepted and checked again.
+ * The contacts are assigned to the array of the person struct and every person gets made with their other information.
  *
  */
 

@@ -14,6 +14,10 @@
 #include "defines.h"
 #include "userInput.h"
 
+int intInput(int* setting, int low, int high);
+int doubleInput(double* setting, int low, int high);
+int binaryInput(double* setting);
+
 /**
  * Gets input from the user
  * @param settings The standard setting of the simulation
@@ -46,7 +50,7 @@ void getInput(settings* settings){
     printf("╚══════════════════════════════════════╝\n");
 
     printf("You can always press enter to keep default setting.\n"
-                "Do you want to change these settings? (y/N)");
+                "Do you run the simulation on these settings?? (Y/n)");
 
     // All input is safeguarded against invalid input
     char input[21];
@@ -73,35 +77,14 @@ void getInput(settings* settings){
 
     printf("\nInput amount of People:");
     while (1) {
-        fgets(input,20,stdin);
-        if (input[0] == '\n') {
-            break;
-        }
-        if (strspn(input,"0123456789") == strlen(input)-1) { // Check that the string only contains numbers
-            int temp = 0; // Use temp to always have acces to default in case of bad input
-            sscanf(input,"%d",&temp);
-            if (temp >= 100) { // Need population of at least 100 people
-                settings->amountOfPeople = temp;
-                break;
-            }
-        }
+        if (intInput(&settings->amountOfPeople, 99, 50000000 )) break;
         printf("\nInput not valid. The population needs to be at least 100. Input amount of People:");
     }
 
     printf("\nInput amount of contacts per person:");
     while (1) {
-        fgets(input,20,stdin);
-        if (input[0] == '\n') {
-            break;
-        }
-        if (strspn(input,"0123456789") == strlen(input)-1) {
-            int temp = 0;
-            sscanf(input,"%d",&temp);
-            if (temp > 1 && temp <= (settings->amountOfPeople/2)-1 && (temp * settings->amountOfPeople) < 500000000){
-                settings->contactsPerPerson = temp;
-                break;
-            }
-        }
+        if (intInput(&settings->contactsPerPerson, 1, settings->amountOfPeople/2)
+            && settings->contactsPerPerson * settings->amountOfPeople <= 500000000) break;
         printf("\nInput not valid. "
                "Contacts per person needs to be more than 1 and less than half of the population."
                "\nInput amount of contacts per person:");
@@ -109,114 +92,46 @@ void getInput(settings* settings){
 
     printf("\nInput amount of steps (days) in simulation:");
     while (1) {
-        fgets(input,20,stdin);
-        if (input[0] == '\n') {
-            break;
-        }
-        if (strspn(input,"0123456789") == strlen(input)-1) {
-            int temp = 0;
-            sscanf(input,"%d",&temp);
-            if (temp > 0 && temp <= 365){ // Can run for at most a year
-                settings->steps = temp;
-                break;
-            }
-        }
+        if (intInput(&settings->steps, 0, 365)) break;
         printf("\nInput not valid. It needs to be between 1 and 365.\n"
                "Input amount of steps (days) in simulation:");
     }
 
     printf("\nMinimum days after recovery before susceptible again:");
     while (1) {
-        fgets(input,20,stdin);
-        if (input[0] == '\n') {
-            break;
-        }
-        if (strspn(input,"0123456789") == strlen(input)-1) {
-            int temp = 0;
-            sscanf(input,"%d",&temp);
-            if (temp > 0 && temp <= settings->steps-1){ // more than 0 and less than all steps
-                settings->lowerBound = temp;
-                break;
-            }
-        }
+        if (intInput(&settings->lowerBound, 0, settings->steps-1)) break;
         printf("\nInput not valid. It needs to be between 1 and total steps.\n"
                 "Minimum days after recovery before susceptible again:");
     }
 
     printf("\nMaximum days after recovery before susceptible again:");
     while (1) {
-        fgets(input,20,stdin);
-        if (input[0] == '\n') {
-            break;
-        }
-        if (strspn(input,"0123456789") == strlen(input)-1) {
-            int temp = 0;
-            sscanf(input,"%d",&temp);
-            if (temp > settings->lowerBound && temp <= settings->steps){ // more than lower bound and less than all steps
-                settings->upperBound = temp;
-                break;
-            }
-        }
+        if (intInput(&settings->upperBound, settings->lowerBound, settings->steps)) break;
         printf("\nInput not valid. It needs to be between minimum and total steps.\n"
                 "\n Maximum days after recovery before susceptible again:");
     }
 
     printf("\nInput the transmission rate of the disease as a decimal number between 0 and 1:");
     while (1) {
-        fgets(input,20,stdin);
-        if (input[0] == '\n') {
-            break;
-        }
-        int onlyOneDot = strchr(input,'.') == strrchr(input,'.');
-        if (strspn(input,"0123456789.") == strlen(input)-1 && onlyOneDot == 1 ) {
-            double temp = 0;
-            sscanf(input,"%lf", &temp);
-            if (temp > 0 && temp <= 1){ // Between 1 and 100% chance of transmission
-                settings->beta = temp;
-                break;
-            }
-        }
+        if (doubleInput(&settings->beta, 0, 1)) break;
         printf("\nInput not valid. Input the transmission rate of the disease as a decimal number between 0 and 1:");
     }
 
     printf("\nInput the recovery rate of the disease as a decimal number between 0 and 1:");
     while (1) {
-        fgets(input,20,stdin);
-        if (input[0] == '\n') {
-            break;
-        }
-        // Checks that the first and last found . (dot) have the same position (meaning there is at most 1)
-        int onlyOneDot = strchr(input,'.') == strrchr(input,'.');
-        if (strspn(input,"0123456789.") == strlen(input)-1 && onlyOneDot == 1 ) {
-            double temp = 0;
-            sscanf(input,"%lf", &temp);
-            if (temp > 0 && temp <= 1){ // Between 1 and 100% chance of recovery
-                settings->gamma = temp;
-                break;
-            }
-        }
+        if (doubleInput(&settings->gamma, 0, 1)) break;
         printf("\nInput not valid. Input the recovery rate of the disease as a decimal number between 0 and 1:");
     }
 
     printf("\nInput initial number of infections:");
     while (1) {
-        fgets(input,20,stdin);
-        if (input[0] == '\n') {
-            break;
-        }
-        if (strspn(input,"0123456789") == strlen(input)-1) {
-            int temp = 0;
-            sscanf(input,"%d",&temp);
-            if (temp > 0 && temp <= settings->amountOfPeople){
-                settings->initialInfected = temp;
-                break;
-            }
-        }
+        if (intInput(&settings->initialInfected, 0, settings->amountOfPeople)) break;
+
         printf("\nInput not valid. It needs to be between 1 and 365. "
                "Input amount of steps (days) in simulation:");
     }
 
-    printf("\nUse preventative measures? (Y/n):");
+    printf("\nUse preventative measures? (y/n):");
     while (1) {
 
         fgets(input,20,stdin);
@@ -245,109 +160,95 @@ void getInput(settings* settings){
 
         printf("Enable vaccinations? (Y/n):");
         while (1) {
-            fgets(input,20,stdin);
-            if (input[0] == '\n') {
-                break;
-            }
-            if (strspn(input,"ynYN") == 1
-                && strlen(input) == 2) {
-                if (tolower(input[0]) == 'y') {
-                    break;
-
-                }
-                if (tolower(input[0]) == 'n') {
-                    settings->vaccinationRate = 0;
-                    settings->vaccineEffectiveness = 0;
-                    break;
-                }
-            }
+            if (binaryInput(&settings->vaccinationRate)) break;
             printf("Bad input, try again\n");
         }
 
         printf("Enable heightened handwashing (Y/n):");
         while (1) {
-            fgets(input,20,stdin);
-            if (input[0] == '\n') {
-                break;
-            }
-            if (strspn(input,"ynYN") == 1
-                && strlen(input) == 2) {
-                if (tolower(input[0]) == 'y') {
-                    break;
-
-                }
-                if (tolower(input[0]) == 'n') {
-                    settings->handwashingEffectiveness = 0;
-                    break;
-                }
-            }
+            if (binaryInput(&settings->handwashingEffectiveness)) break;
             printf("Bad input, try again\n");
         }
 
         printf("Enable mask usage (Y/n):");
         while (1) {
-            fgets(input,20,stdin);
-            if (input[0] == '\n') {
-                break;
-            }
-            if (strspn(input,"ynYN") == 1
-                && strlen(input) == 2) {
-                if (tolower(input[0]) == 'y') {
-                    break;
-
-                }
-                if (tolower(input[0]) == 'n') {
-                    settings->maskEffectiveness = 0;
-                    break;
-                }
-            }
+            if (binaryInput(&settings->maskEffectiveness)) break;
             printf("Bad input, try again\n");
         }
 
-        int enableIsolation = 0;
+        double enableIsolation = 1;
         printf("Enable isolation when infected (Y/n):");
         while (1) {
-            fgets(input,20,stdin);
-            if (input[0] == '\n') {
-                enableIsolation = 1;
-                break;
-            }
-            if (strspn(input,"ynYN") == 1
-                && strlen(input) == 2) {
-                if (tolower(input[0]) == 'y') {
-                    enableIsolation = 1;
-                    break;
-                }
-
-                if (tolower(input[0]) == 'n') {
-                    break;
-                }
-            }
+            if (binaryInput(&enableIsolation)) break;
             printf("Bad input, try again\n");
         }
 
         if (enableIsolation) {
             printf("\nInput amount of contacts per person when in isolation (default is 4):");
             while (1) {
-                fgets(input,20,stdin);
-                if (input[0] == '\n') {
-                    settings->contactsPerPerson = 4;
-                    break;
-                }
-                if (strspn(input,"0123456789") == strlen(input)-1) {
-                    int temp = 0;
-                    sscanf(input,"%d",&temp);
-                    if (temp > 1 && temp < settings->contactsPerPerson){
-                        settings->contactsPerPerson = temp;
-                        break;
-                    }
-                }
+                int temp = settings->contactsPerPerson;
+                settings->contactsPerPerson = 4;
+                if (intInput(&settings->contactsPerPerson, 1, temp)) break;
                 printf("\nInput not valid. Contacts per person when in isolation needs to be:\n"
                        "less than standard contacts per person (default of 14) and more than 1."
                        "\nInput amount of contacts per person:");
             }
         }
     }
+}
+
+int intInput(int* setting, int low, int high) {
+    char input[20];
+    fgets(input,20,stdin);
+    if (input[0] == '\n') {
+        return 1;
+    }
+    if (strspn(input,"0123456789") == strlen(input)-1) {
+        int temp = 0;
+        sscanf(input,"%d",&temp);
+        if (temp > low && temp <= high){
+            *setting = temp;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+int doubleInput(double* setting, int low, int high) {
+    char input[20];
+    fgets(input,20,stdin);
+    if (input[0] == '\n') {
+        return 1;
+    }
+    int onlyOneDot = strchr(input,'.') == strrchr(input,'.');
+    if (strspn(input,"0123456789.") == strlen(input)-1 && onlyOneDot == 1 ) {
+        double temp = 0;
+        sscanf(input,"%lf", &temp);
+        if (temp > low && temp <= high){
+            *setting = temp;
+            return 1;
+        }
+    }
+}
+
+int binaryInput (double* setting) {
+    char input[20];
+    fgets(input,20,stdin);
+    if (input[0] == '\n') {
+        return 1;
+    }
+    if (strspn(input,"ynYN") == 1
+        && strlen(input) == 2) {
+        if (tolower(input[0]) == 'y') {
+            return 1;
+        }
+
+        if (tolower(input[0]) == 'n') {
+            *setting = 0;
+            return 1;
+        }
+    }
+    return 0;
 }
 
 
