@@ -35,7 +35,7 @@
  * @param n The number to be formatted
  * @param out The char array where the output should go.
  */
-static void formatNumber(long n, char* out) {
+void formatNumber(long n, char* out) {
     char digits[32];
     snprintf(digits, sizeof digits, "%ld", n);
     int len = (int)strlen(digits);

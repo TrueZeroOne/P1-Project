@@ -13,6 +13,7 @@
 
 #include "defines.h"
 #include "userInput.h"
+#include "infectionSpread.h"
 
 int intInput(int* setting, int low, int high);
 int doubleInput(double* setting, int low, int high);
@@ -27,17 +28,23 @@ void getInput(settings* settings){
     char buffer[10];
     snprintf(buffer,10,"%d-%d", settings->lowerBound, settings->upperBound);
 
+    char text[32];   // Reused for every single formatted number
+
     printf("╔══════════════════════════════════════╗\n");
     printf("║  "BLUE "SIMULATION SETTINGS" RESET "                 ║\n");
     printf("╠══════════════════════════════════════╣\n");
     printf("║                                      ║\n");
-    printf("║  Population:                "BLUE "%-9d" RESET "║\n", settings->amountOfPeople);
-    printf("║  Contacts per person:       "BLUE "%-9d" RESET "║\n", settings->contactsPerPerson);
-    printf("║  Steps (simulation span):   "BLUE "%-9d" RESET "║\n", settings->steps);
+    formatNumber(settings->amountOfPeople, text);
+    printf("║  Population:                "BLUE "%-9s" RESET "║\n", text);
+    formatNumber(settings->contactsPerPerson, text);
+    printf("║  Contacts per person:       "BLUE "%-9s" RESET "║\n", text);
+    formatNumber(settings->steps, text);
+    printf("║  Steps (simulation span):   "BLUE "%-9s" RESET "║\n", text);
     printf("║  Lower and upper bound:     "BLUE "%-9s" RESET "║\n", buffer);
     printf("║  Transmission rate:         "YELLOW "%-9g" RESET "║\n", settings->beta);
     printf("║  Recovery rate:             "YELLOW "%-9g" RESET "║\n", settings->gamma);
-    printf("║  Initial infected:          "RED "%-9d" RESET "║\n", settings->initialInfected);
+    formatNumber(settings->initialInfected, text);
+    printf("║  Initial infected:          "RED "%-9s" RESET "║\n", text);
 
     if (settings->usePreventativeMeasures) { //Used to print yes/no instead of 1/0
         printf("║  Use preventative measures: "BLUE "Yes      " RESET"║\n");
