@@ -24,13 +24,13 @@ person* makePeople(settings, int* contacts);
 /**
  * Generate contacts for every person.
  * The contacts are randomly* generated and each contact goes both ways, and no double pairings or self-pairings exist.
- * The function currently doesn't account for families or friends etc..
- * The function can possible create disconnected groups (though the chance is minimal, but something to keep in mind).
+ * The function currently doesn't account for families or friends etc.
+ * The function can possibly create disconnected groups (though the chance is minimal, but something to keep in mind).
  * @param settings Settings for the simulation.
  */
 person* makeContacts(settings settings) {
 
-    // Create a massive list (1D) consisting of:
+    // Create a massive array (1D) consisting of:
     // Every person (their ID) written out x (contactsPerPerson) amount of times.
 
     int stubTotal = settings.amountOfPeople * settings.contactsPerPerson; // Stubs being each person ballots for drawing pairs
@@ -45,7 +45,7 @@ person* makeContacts(settings settings) {
     // Keeping track of how many have already been added for each person
     for (int personID = 0; personID < settings.amountOfPeople; ++personID) {
         for (int stubCount = 0; stubCount < settings.contactsPerPerson; ++stubCount) {
-            // For if it is the last stub in the list when the stub total is odd. We omit the last stub to keep it even
+            // For if it is the last stub in the array when the stub total is odd. We omit the last stub to keep it even
             if (personID*settings.contactsPerPerson + stubCount > stubTotal - 1) {
                 continue;
             }
@@ -66,11 +66,11 @@ person* makeContacts(settings settings) {
     }
 
     // Pairs up the stubs (1 with 2, 3 with 4 etc...).
-    // Creates two lists: member1 and member2 (meaning member1[0] is paired with member2[0])
+    // Creates two arrays: member1 and member2 (meaning member1[0] is paired with member2[0])
     int* member1 = malloc(sizeof(int) * stubTotal/2);
     int* member2 = malloc(sizeof(int) * stubTotal/2);
     if (member1 == NULL || member2 == NULL) {
-        printf("Could not allocate memory for list1 or list2");
+        printf("Could not allocate memory for member1 or member2");
         exit(EXIT_FAILURE);
     }
 
@@ -80,7 +80,7 @@ person* makeContacts(settings settings) {
     }
     free(stubs);
 
-    // Array with each persons contacts. The contacts of a given person is found:
+    // Array with each person's contacts. The contacts of a given person is found:
     // PersonID * contactsPerPerson + the number of the contact (0 to contactsPerPerson)
     int* contactBook = malloc(sizeof(int) * stubTotal);
     if (contactBook == NULL) {
@@ -179,7 +179,7 @@ person* makeContacts(settings settings) {
                 continue; // Goes to the next bad pair
             }
 
-            // Find where contact1 is located in contact2's contact list
+            // Find where contact1 is located in contact2's contact array
             int contact1Pos = -1;
             for (int i = 0; i < settings.contactsPerPerson; ++i) {
                 // Goes through contact2's contact until it finds contact1
@@ -223,7 +223,7 @@ person* makeContacts(settings settings) {
 /**
  * Loops through all people setting their infection status and copying their contacts over from the contact array.
  * @param settings Settings for the simulation
- * @param contacts The list of all contacts
+ * @param contacts The array of all contacts
  * @return An array or the struct Person with their information filled out.
  */
 person* makePeople(settings settings, int* contacts) {
@@ -240,7 +240,7 @@ person* makePeople(settings settings, int* contacts) {
         peopleArray[contactNumber].vaccinated = 0;
         peopleArray[contactNumber].contacts = malloc(sizeof(int) * settings.contactsPerPerson);
         if (peopleArray[contactNumber].contacts == NULL) {
-            printf("Could not allocate memory for person %ds contactlist", contactNumber);
+            printf("Could not allocate memory for person %ds contactarray", contactNumber);
             exit(EXIT_FAILURE);
         }
         for (int i = 0; i < settings.contactsPerPerson; ++i) {
