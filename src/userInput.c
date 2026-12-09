@@ -29,7 +29,7 @@ void getInput(settings* settings){
     printf("\x1b[31m"" 31 red     "  RESET "\x1b[91m" " 91 light red" RESET "\n");
     printf("\x1b[32m"" 32 green   "  RESET "\x1b[92m" " 92 light green" RESET "\n");
     printf("\x1b[33m"" 33 yellow  "  RESET "\x1b[93m" " 93 light yellow" RESET "\n");
-    printf("\x1b[34m"" 34 blue    "  RESET "\x1b[94m" " 94 light yellow" RESET "\n");
+    printf("\x1b[34m"" 34 blue    "  RESET "\x1b[94m" " 94 light blue" RESET "\n");
     printf("\x1b[35m"" 35 magenta "  RESET "\x1b[95m" " 95 light magenta" RESET "\n");
     printf("\x1b[36m"" 36 cyan    "  RESET "\x1b[96m" " 96 light cyan" RESET "\n");
     printf("\x1b[37m"" 37 white   "  RESET "\x1b[97m" " 97 light white" RESET "\n\n\n");
