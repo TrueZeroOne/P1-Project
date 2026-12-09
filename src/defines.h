@@ -22,7 +22,7 @@ typedef struct {
     unsigned int contactsPerPerson; // Average daily contacts a person has, where infection spread is possible
     double beta; // The transmission rate of the disease
     double gamma; // Recovery rate, i.e percent change of recovering each day
-    unsigned int steps;; // Days that the simulation runs
+    unsigned int steps; // Days that the simulation runs
     unsigned int initialInfected;
     unsigned int lowerBound; // Lowest amount of days person can be recovered
     unsigned int upperBound; // Highest amount of days person can be recovered
@@ -34,12 +34,6 @@ typedef struct {
     
     unsigned int usePreventativeMeasures;
 } settings;
-
-typedef struct {
-    int infected;
-    int susceptible;
-    int recovered;
-} infectionCounts;
 
 typedef struct {
     infectionState status;
