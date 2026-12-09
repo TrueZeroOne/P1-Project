@@ -1,11 +1,11 @@
 # P1-Project
 Simulation of the spread of an SIS disease written in C.
-The simulation takes into account the amount of contacts for each person, 
-as well as the general properties of the disease (transmission and recovery rate).
+The simulation takes into account the amount of contacts for each person,
+as well as the transmission and recovery rate of the disease.
 It likewise enables configuration of some preventative measure, by changing the transmission rate or contacts per person.
 
 The simulation allows for user input to change all the parameters, with some limitations and safeguards to make sure the simulation runs smoothly.
-Changing the parameters of specifically the amount of people greatly affects how quickly the simulations runs. 
+Changing the parameters of specifically the amount of people greatly affects how quickly the simulations runs.
 Running the simulation with 6 000 000 people each with 14 contacts takes about a minute.
 
 ## Project Structure
@@ -25,10 +25,9 @@ P1-Project-01/
 ## Prerequisites
 
 To compile and run this project, ensure you have the following installed on your system:
-* **CMake** (version 3.14 or higher recommended)
-* **A C Compiler** (`GCC`, `Clang`, or `MSVC`)
-* **Build Tool** (`Make`, `Ninja`, or `Visual Studio`)
-
+* **CMake** (version 3.14 or higher)
+* **A C Compiler** (`GCC`, `Clang`)
+* **Build Tool** (`Make`, `Ninja`)
 ---
 
 ## Building the Project

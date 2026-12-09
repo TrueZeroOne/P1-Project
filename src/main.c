@@ -10,55 +10,48 @@
 #include "infectionSpread.h"
 #include "userInput.h"
 
-
 int main(void) {
     #ifdef _WIN32
+    // Switching shell code page to UTF-8 due to the fact that windows shell does not functon with colors otherwise.
         system("chcp 65001 > nul");
     #endif
     // Seeding random generator
-    unsigned int seed = time(NULL);
-    seedRand32(seed);
+    seedRand32(time(NULL));
 
+    settings settings;
     // Standard settings for the simulation
-    unsigned int amountOfPeople = 6000000; // Current estimated population of Denmark
-    unsigned int contactsPerPerson = 14; // Average daily contacts a person has, where infection spread is possible
-    double beta = 0.304; // The transmission rate of the disease, 0.304 being for influenza
-    double gamma = 0.1; // Recovery rate, i.e percent change of recovering each day
-    unsigned int steps = 30; // Days that the simulation runs
-    unsigned int initialInfected = 10;
-    unsigned int lowerBound = 1; // Lowest amount of days person can be recovered
-    unsigned int upperBound = 14; // Highest amount of days person can be recovered
+    settings.amountOfPeople = 6044000; // Current estimated population of Denmark
+    settings.contactsPerPerson = 14; // Average daily contacts a person has, where infection spread is possible
+    settings.beta = 0.304; // The transmission rate of the disease, 0.304 being for influenza
+    settings.gamma = 0.1; // Recovery rate, i.e percent change of recovering each day
+    settings.steps = 30; // Days that the simulation runs
+    settings.initialInfected = 10;
+    settings.lowerBound = 1; // Lowest amount of days person can be recovered
+    settings.upperBound = 14; // Highest amount of days person can be recovered
     // Preventative measures effectiveness
-    double vaccinationRate = 0.50; // Procent chance that a person is vaccinated
-    double vaccineEffectiveness = 0.80; // How much a vaccine lowers the transmission rate (in percent)
-    double handwashingEffectiveness = 0.11; // How much handwashing lowers transmission rate (in percent)
-    double maskEffectiveness = 0.47; // How much masks lowers transmission rate (in percent)
-
-    unsigned int usePreventativeMeasures = 1;
+    settings.usePreventativeMeasures = 1;
+    settings.vaccinationRate = 0.50; // Percent chance that a person is vaccinated
+    settings.vaccineEffectiveness = 0.80; // How much a vaccine lowers the transmission rate (in percent)
+    settings.handwashingEffectiveness = 0.11; // How much handwashing lowers transmission rate (in percent)
+    settings.maskEffectiveness = 0.47; // How much masks lowers transmission rate (in percent)
 
     //Get input from User
-    getInput(&amountOfPeople, &contactsPerPerson, &beta, &gamma, &steps, &initialInfected, &usePreventativeMeasures,
-             &lowerBound, &upperBound, &vaccinationRate, &vaccineEffectiveness, &handwashingEffectiveness,
-             &maskEffectiveness);
-
+    getInput(&settings);
 
     printf("Generating simulation population\n");
-    int* contactList = makeContacts(amountOfPeople, contactsPerPerson);
-    person* peopleArray = makePeople(amountOfPeople, contactsPerPerson, contactList);
-    printf("Population of %d with %d contacts generated\n",amountOfPeople,contactsPerPerson);
+    person* peopleArray = makeContacts(settings);
+    printf("Population of %d with %d contacts generated\n",settings.amountOfPeople,settings.contactsPerPerson);
 
     printf("Seeding initial infection\n");
-    seedInfection(peopleArray,amountOfPeople,initialInfected);
+    seedInfection(peopleArray,settings);
     printf("\n\e[1;1H\e[2J"); // Used for Clearing the console
-    runSimulation(peopleArray, amountOfPeople, contactsPerPerson, beta, gamma, handwashingEffectiveness,
-                  maskEffectiveness, vaccinationRate, vaccineEffectiveness, steps, usePreventativeMeasures,
-                  lowerBound, upperBound);
+    runSimulation(peopleArray, settings);
 
     // Makes sure terminal stays open, until the user wishes to close it
     printf("Type 'EXIT' to exit\n");
     char buffer[100];
     do{
-        scanf("%s", buffer);
-    } while (strcmp(buffer, "EXIT") != 0); // Keeps scanning user input until it find EXIT
+        fgets(buffer, 100, stdin);
+    } while (strcmp(buffer, "EXIT\n") != 0); // Keeps scanning user input until it find EXIT
     return 0;
 }

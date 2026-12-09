@@ -1,25 +1,39 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include <time.h>
+
 #include "defines.h"
 #include "contactCreation.h"
 
+person* makePeople(settings, int* contacts);
+
+/**
+ * Creation of contacts.
+ *
+ * Every person has a specified amount of contacts, the contact goes both ways.
+ * 1 <-> 2 3 <-> 4 and so on.
+ *
+ * First all possible contact points (stubs) are made. the amount of contacts per person times the amount of people.
+ * Then they are shuffled. And each stub are paired up with the one next to them.
+ * Then they get checked. if they exist or if they are a contact with themselves then they get saved and dealt with.
+ * The bad pairs from before are then swaped with another pair from the ones already accepted and checked again.
+ * The contacts are assigned to the array of the person struct and every person gets made with their other information.
+ *
+ */
 
 /**
  * Generate contacts for every person.
  * The contacts are randomly* generated and each contact goes both ways, and no double pairings or self-pairings exist.
  * The function currently doesn't account for families or friends etc..
  * The function can possible create disconnected groups (though the chance is minimal, but something to keep in mind).
- * @param amountOfPeople The amount of people in the simulation.
- * @param contactsPerPerson The amount of contacts per person.
+ * @param settings Settings for the simulation.
  */
-int* makeContacts(const unsigned int amountOfPeople, const unsigned int contactsPerPerson) {
+person* makeContacts(settings settings) {
 
     // Create a massive list (1D) consisting of:
     // Every person (their ID) written out x (contactsPerPerson) amount of times.
 
-    int stubTotal = amountOfPeople * contactsPerPerson; // Stubs being each person ballots for drawing pairs
+    int stubTotal = settings.amountOfPeople * settings.contactsPerPerson; // Stubs being each person ballots for drawing pairs
     if (stubTotal % 2 == 1) stubTotal--; // In case of odd amount of stubs, the last is removed
     int* stubs = malloc(sizeof(int) * stubTotal);
     if (stubs == NULL) {
@@ -29,14 +43,14 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
 
     // Goes through each person and adds their stubs based on contacts per person,
     // Keeping track of how many have already been added for each person
-    for (int personID = 0; personID < amountOfPeople; ++personID) {
-        for (int stubCount = 0; stubCount < contactsPerPerson; ++stubCount) {
+    for (int personID = 0; personID < settings.amountOfPeople; ++personID) {
+        for (int stubCount = 0; stubCount < settings.contactsPerPerson; ++stubCount) {
             // For if it is the last stub in the list when the stub total is odd. We omit the last stub to keep it even
-            if (personID*contactsPerPerson + stubCount > stubTotal - 1) {
+            if (personID*settings.contactsPerPerson + stubCount > stubTotal - 1) {
                 continue;
             }
 
-            stubs[personID * contactsPerPerson + stubCount] = personID;
+            stubs[personID * settings.contactsPerPerson + stubCount] = personID;
         }
     }
 
@@ -51,7 +65,6 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
         stubs[j] = temp;
     }
 
-
     // Pairs up the stubs (1 with 2, 3 with 4 etc...).
     // Creates two lists: member1 and member2 (meaning member1[0] is paired with member2[0])
     int* member1 = malloc(sizeof(int) * stubTotal/2);
@@ -65,7 +78,6 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
         member1[i/2] = stubs[i];
         member2[i/2] = stubs[i+1];
     }
-
     free(stubs);
 
     // Array with each persons contacts. The contacts of a given person is found:
@@ -78,7 +90,7 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
 
     // Keeps track of the current amount of contacts each person has.
     // Calloc is used to ensure everyone starts at 0
-    int* currentContacts = calloc(amountOfPeople, sizeof(int));
+    int* currentContacts = calloc(settings.amountOfPeople, sizeof(int));
     if (currentContacts == NULL) {
         printf("Could not allocate memory for currentContacts");
         exit(EXIT_FAILURE);
@@ -106,7 +118,7 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
         if (!isBad) {
             for (int j = 0; j < currentContacts[id1]; ++j) {
 
-                if (contactBook[id1 * contactsPerPerson + j] == id2) {
+                if (contactBook[id1 * settings.contactsPerPerson + j] == id2) {
                     isBad = 1;
                     break; // Stops looking if duplicate is found
                 }
@@ -117,9 +129,8 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
         // The pair is valid:
         // The pairing is registered in both contacts ID
         if (!isBad) {
-            contactBook[id1 * contactsPerPerson + currentContacts[id1]++] = id2;
-            contactBook[id2 * contactsPerPerson + currentContacts[id2]++] = id1;
-
+            contactBook[id1 * settings.contactsPerPerson + currentContacts[id1]++] = id2;
+            contactBook[id2 * settings.contactsPerPerson + currentContacts[id2]++] = id1;
 
         // The pair is NOT valid (bad):
         // The bad pairs are saved in the beginning of member1 and member2 (Won't be used again, and to save space)
@@ -154,8 +165,8 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
             const int id2 = member2[j];
 
             // Pick a random existing good pair (contact1, contact2) to swap with
-            const int contact1 = rand32() % amountOfPeople; // Pick a random person (contact1)
-            const int contact2Pos = contact1 * contactsPerPerson; // Gets the position of their first contact
+            const int contact1 = rand32() % settings.amountOfPeople; // Pick a random person (contact1)
+            const int contact2Pos = contact1 * settings.contactsPerPerson; // Gets the position of their first contact
             const int contact2 = contactBook[contact2Pos]; // Saves the contacts ID
 
             // Checks whether a swap would even do anything (the two swapped are the same)
@@ -170,13 +181,14 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
 
             // Find where contact1 is located in contact2's contact list
             int contact1Pos = -1;
-            for (int i = 0; i < contactsPerPerson; ++i) {
+            for (int i = 0; i < settings.contactsPerPerson; ++i) {
                 // Goes through contact2's contact until it finds contact1
-                if (contactBook[contact2 * contactsPerPerson + i] == contact1) {
-                    contact1Pos = contact2 * contactsPerPerson + i;
+                if (contactBook[contact2 * settings.contactsPerPerson + i] == contact1) {
+                    contact1Pos = contact2 * settings.contactsPerPerson + i;
                     break;
                 }
             }
+
             // Failsafe: didn't find the reverse link, retry
             if (contact1Pos == -1) {
                 member1[badPairs] = id1;
@@ -191,8 +203,8 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
 
             // Add the remaining parts of the bad pair into their respective contact books
             // (Using currentContacts to find their next available empty slot)
-            contactBook[id1 * contactsPerPerson + currentContacts[id1]++] = contact2;
-            contactBook[id2 * contactsPerPerson + currentContacts[id2]++] = contact1;
+            contactBook[id1 * settings.contactsPerPerson + currentContacts[id1]++] = contact2;
+            contactBook[id2 * settings.contactsPerPerson + currentContacts[id2]++] = contact1;
         }
     }
 
@@ -202,40 +214,37 @@ int* makeContacts(const unsigned int amountOfPeople, const unsigned int contacts
                "Unable to continue.\n", badPairs);
         exit(EXIT_FAILURE);
     }
-
     free(member1);
     free(member2);
     free(currentContacts);
-
-    return contactBook;
+    return makePeople(settings, contactBook);
 }
 
 /**
  * Loops through all people setting their infection status and copying their contacts over from the contact array.
- * @param amountOfPeople The amount of people in the simulation
- * @param contactsPerPerson The amount of contacts per person
+ * @param settings Settings for the simulation
  * @param contacts The list of all contacts
  * @return An array or the struct Person with their information filled out.
  */
-person* makePeople(const unsigned int amountOfPeople, const unsigned int contactsPerPerson, int* contacts) {
+person* makePeople(settings settings, int* contacts) {
 
-    person* peopleArray = malloc (sizeof(person) * amountOfPeople);
+    person* peopleArray = malloc (sizeof(person) * settings.amountOfPeople);
     if (peopleArray == NULL) {
         printf("Could not allocate memory for peopleArray");
         exit(EXIT_FAILURE);
     }
 
-    for (int contactNumber = 0; contactNumber < amountOfPeople; ++contactNumber) {
+    for (int contactNumber = 0; contactNumber < settings.amountOfPeople; ++contactNumber) {
         peopleArray[contactNumber].status = susceptible;
         peopleArray[contactNumber].immunityLeft = 0;
         peopleArray[contactNumber].vaccinated = 0;
-        peopleArray[contactNumber].contacts = malloc(sizeof(int) * contactsPerPerson);
+        peopleArray[contactNumber].contacts = malloc(sizeof(int) * settings.contactsPerPerson);
         if (peopleArray[contactNumber].contacts == NULL) {
             printf("Could not allocate memory for person %ds contactlist", contactNumber);
             exit(EXIT_FAILURE);
         }
-        for (int i = 0; i < contactsPerPerson; ++i) {
-            peopleArray[contactNumber].contacts[i] = contacts[contactNumber * contactsPerPerson + i];
+        for (int i = 0; i < settings.contactsPerPerson; ++i) {
+            peopleArray[contactNumber].contacts[i] = contacts[contactNumber * settings.contactsPerPerson + i];
         }
     }
     free(contacts);
