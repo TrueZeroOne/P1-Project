@@ -12,7 +12,7 @@
 
 int main(void) {
     #ifdef _WIN32
-    // Switching shell code page to UTF-8 due to the fact that windows shell does not functon with colors otherwise.
+    // Switching shell code page to UTF-8 due to the fact that windows shell does not function with utf-8 characters otherwise.
         system("chcp 65001 > nul");
     #endif
     // Seeding random generator
