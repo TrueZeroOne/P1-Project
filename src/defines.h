@@ -3,9 +3,9 @@
 
 #define RAND32_MAX 0xFFFFFFFF
 
-#define BLUE "\x1b[38;2;80;160;255m"
+#define BLUE "\x1b[94m"
 #define RED "\x1b[31m"
-#define GREEN "\x1b[32m"
+#define GREEN "\x1b[92m"
 #define YELLOW "\x1b[33m"
 #define RESET "\x1b[0m"
 
