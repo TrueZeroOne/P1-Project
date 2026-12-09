@@ -15,7 +15,7 @@ uint32_t rand32(void);
 
 typedef enum {
     susceptible, infected, recovered
-} infection_state;
+} infectionState;
 
 typedef struct {
     unsigned int amountOfPeople; // The amount of people that the simulation is run on
@@ -42,7 +42,7 @@ typedef struct {
 } infectionCounts;
 
 typedef struct {
-    infection_state status;
+    infectionState status;
     int immunityLeft; // Time steps of immunity remaining (only for recovering)
     int* contacts; // Array of contact
     int vaccinated;
