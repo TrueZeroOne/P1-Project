@@ -3,7 +3,6 @@
 
 #define RAND32_MAX 0xFFFFFFFF
 
-#define BOLD "\033[1m"
 #define BLUE "\033[38;2;80;160;255m"
 #define RED "\033[31m"
 #define GREEN "\033[32m"
