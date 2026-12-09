@@ -3,11 +3,11 @@
 
 #define RAND32_MAX 0xFFFFFFFF
 
-#define BLUE "\033[38;2;80;160;255m"
-#define RED "\033[31m"
-#define GREEN "\033[32m"
-#define YELLOW "\033[33m"
-#define RESET "\033[0m"
+#define BLUE "\x1b[38;2;80;160;255m"
+#define RED "\x1b[31m"
+#define GREEN "\x1b[32m"
+#define YELLOW "\x1b[33m"
+#define RESET "\x1b[0m"
 
 void seedRand32(uint32_t seed);
 uint32_t rand32(void);
