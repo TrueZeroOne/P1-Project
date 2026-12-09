@@ -299,6 +299,7 @@ void runSimulation(person* population, settings settings) {
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Peak infected:", text);
     formatNumber(peakStep, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Peak on day:", text);
+    printf("║  %-24s ║\n", "Disease state at end of simulation ");
     formatNumber(counts.infected, text);
     printf("║  %-24s"RED"%11s"RESET" ║\n", "Infected:", text);
     formatNumber(counts.susceptible, text);
