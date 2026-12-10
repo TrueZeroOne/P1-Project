@@ -13,9 +13,9 @@
 #include "userInput.h"
 #include "infectionSpread.h"
 
+int binaryInput(double* setting);
 int intInput(int* setting, int low, int high);
 int doubleInput(double* setting, int low, int high);
-int binaryInput(double* setting);
 
 /**
  * Gets input from the user
@@ -56,30 +56,16 @@ void getInput(settings* settings){
     printf("You can always press enter to keep standard setting.\n"
                 "Do you want run the simulation on these settings?? (Y/n)");
 
-    // All input is safeguarded against invalid input
-    char input[20];
-
     while (1) {
-        input[19] = '0';
-
-        fgets(input,20,stdin); // Gets first 20 characters from standardinput (console)
-        if (input[0] == '\n') { // In case enter is pressed, it runs standard input
-            printf("Running standard Settings\n");
-            return;
-        }
-        // strspn returns the length of the string when it finds a non-accepted character
-        if (strspn(input,"ynYN") == 1 // Checks that the first character input is y or n
-            && strlen(input) == 2) { // The full length of the string is 2 (y/n and /0)
-            if (tolower(input[0]) == 'n') {
+        double currentSetting = 1;
+        double validInput = binaryInput(&currentSetting);
+        if (validInput) {
+            if (currentSetting == 0) {
                 break;
             }
-            if (tolower(input[0]) == 'y') {
-                printf("Running standard Settings\n");
+            else {
                 return;
             }
-        }
-        if (input[19] != '0' && input[18] != '\n') {
-            while (getchar() != '\n');
         }
         printf("Bad input, try again\n");
     }
@@ -142,27 +128,17 @@ void getInput(settings* settings){
 
     printf("\nUse preventative measures? (Y/n):");
     while (1) {
-        input[19] = '0';
-        fgets(input,20,stdin);
-        if (input[0] == '\n') { // In case enter is pressed, enable preventative measures
-            settings->usePreventativeMeasures = 1;
-            break;
-        }
-        if (strspn(input,"ynYN") == 1
-            && strlen(input) == 2) {
-            if (tolower(input[0]) == 'y') {
-                settings->usePreventativeMeasures = 1;
-                break;
-
-            }
-            if (tolower(input[0]) == 'n') {
-                printf("Using no preventative measures\n");
+        double currentSetting = 1;
+        double validInput = binaryInput(&currentSetting);
+        if (validInput) {
+            if (currentSetting == 0) {
                 settings->usePreventativeMeasures = 0;
                 break;
             }
-        }
-        if (input[19] != '0' && input[18] != '\n') {
-            while (getchar() != '\n');
+            else {
+                settings->usePreventativeMeasures = 1;
+                break;
+            }
         }
         printf("Bad input, try again\n");
     }
@@ -208,6 +184,30 @@ void getInput(settings* settings){
         }
     }
 }
+int binaryInput (double* setting) {
+    char input[20];
+    input[19] = '0';
+    fgets(input,20,stdin); // Gets first 20 characters from standardinput
+    if (input[0] == '\n') { // In case enter is pressed, it runs standard input
+        return 1;
+    }
+    // strspn returns the length of the string when it finds a non-accepted character
+    if (strspn(input,"ynYN") == 1 // Checks that the first character input is y or n
+        && strlen(input) == 2) {  // The full length of the string is 2 (y/n and /0)
+        if (tolower(input[0]) == 'y') {
+            return 1;
+        }
+
+        if (tolower(input[0]) == 'n') {
+            *setting = 0;
+            return 1;
+        }
+        }
+    if (input[19] != '0' && input[18] != '\n') {
+        while (getchar() != '\n');
+    }
+    return 0;
+}
 
 int intInput(int* setting, int low, int high) {
     char input[20];
@@ -227,7 +227,6 @@ int intInput(int* setting, int low, int high) {
     if (input[19] != '0' && input[18] != '\n') {
         while (getchar() != '\n');
     }
-
     return 0;
 }
 
@@ -250,32 +249,5 @@ int doubleInput(double* setting, int low, int high) {
     if (input[19] != '0' && input[18] != '\n') {
         while (getchar() != '\n');
     }
-
     return 0;
 }
-
-int binaryInput (double* setting) {
-    char input[20];
-    input[19] = '0';
-    fgets(input,20,stdin);
-    if (input[0] == '\n') {
-        return 1;
-    }
-    if (strspn(input,"ynYN") == 1
-        && strlen(input) == 2) {
-        if (tolower(input[0]) == 'y') {
-            return 1;
-        }
-
-        if (tolower(input[0]) == 'n') {
-            *setting = 0;
-            return 1;
-        }
-    }
-    if (input[19] != '0' && input[18] != '\n') {
-        while (getchar() != '\n');
-    }
-    return 0;
-}
-
-
