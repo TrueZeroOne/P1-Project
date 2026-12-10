@@ -53,7 +53,7 @@ void getInput(settings* settings){
     printf("╚══════════════════════════════════════╝\n");
 
 
-    printf("You can always press enter to keep default setting.\n"
+    printf("You can always press enter to keep standard setting.\n"
                 "Do you want run the simulation on these settings?? (Y/n)");
 
     // All input is safeguarded against invalid input
