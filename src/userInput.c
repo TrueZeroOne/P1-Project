@@ -49,12 +49,11 @@ void getInput(settings* settings){
     else {
         printf("║  %-24s"RED"%9s"RESET" ║\n", "Use preventative measures:", "No");
     }
-
     printf("╚══════════════════════════════════════╝\n");
 
-
+    
     printf("You can always press enter to keep standard setting.\n"
-                "Do you want run the simulation on these settings?? (Y/n)");
+           "Do you want run the simulation on these settings?? (Y/n)");
 
     while (1) {
         double currentSetting = 1;
