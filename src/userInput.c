@@ -57,8 +57,7 @@ void getInput(settings* settings){
 
     while (1) {
         double currentSetting = 1;
-        double validInput = binaryInput(&currentSetting);
-        if (validInput) {
+        if (binaryInput(&currentSetting) {
             if (currentSetting == 0) {
                 break; // If answered no, allow the user to change the settings
             }
@@ -128,8 +127,7 @@ void getInput(settings* settings){
     printf("\nUse preventative measures? (Y/n):");
     while (1) {
         double currentSetting = 1;
-        double validInput = binaryInput(&currentSetting);
-        if (validInput) {
+        if (binaryInput(&currentSetting)) {
             if (currentSetting == 0) {
                 settings->usePreventativeMeasures = 0;
                 break;
