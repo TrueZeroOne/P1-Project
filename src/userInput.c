@@ -57,8 +57,10 @@ void getInput(settings* settings){
                 "Do you want run the simulation on these settings?? (Y/n)");
 
     // All input is safeguarded against invalid input
-    char input[21];
+    char input[20];
+
     while (1) {
+        input[19]= '0';
 
         fgets(input,20,stdin); // Gets first 20 characters from standardinput (console)
         if (input[0] == '\n') { // In case enter is pressed, it runs standard input
@@ -75,6 +77,9 @@ void getInput(settings* settings){
                 printf("Running standard Settings\n");
                 return;
             }
+        }
+        if (input[19]!= '0' && input[18]!= '\n') {
+            while (getchar() != '\n');
         }
         printf("Bad input, try again\n");
     }
@@ -137,7 +142,7 @@ void getInput(settings* settings){
 
     printf("\nUse preventative measures? (Y/n):");
     while (1) {
-
+        input[19]= '0';
         fgets(input,20,stdin);
         if (input[0] == '\n') { // In case enter is pressed, enable preventative measures
             settings->usePreventativeMeasures = 1;
@@ -155,6 +160,9 @@ void getInput(settings* settings){
                 settings->usePreventativeMeasures = 0;
                 break;
             }
+        }
+        if (input[19]!= '0' && input[18]!= '\n') {
+            while (getchar() != '\n');
         }
         printf("Bad input, try again\n");
     }
@@ -203,6 +211,7 @@ void getInput(settings* settings){
 
 int intInput(int* setting, int low, int high) {
     char input[20];
+    input[19]= '0';
     fgets(input,20,stdin);
     if (input[0] == '\n') {
         return 1;
@@ -215,11 +224,16 @@ int intInput(int* setting, int low, int high) {
             return 1;
         }
     }
+    if (input[19]!= '0' && input[18]!= '\n') {
+        while (getchar() != '\n');
+    }
+
     return 0;
 }
 
 int doubleInput(double* setting, int low, int high) {
     char input[20];
+    input[19]= '0';
     fgets(input,20,stdin);
     if (input[0] == '\n') {
         return 1;
@@ -233,10 +247,16 @@ int doubleInput(double* setting, int low, int high) {
             return 1;
         }
     }
+    if (input[19]!= '0' && input[18]!= '\n') {
+        while (getchar() != '\n');
+    }
+
+    return 0;
 }
 
 int binaryInput (double* setting) {
     char input[20];
+    input[19]= '0';
     fgets(input,20,stdin);
     if (input[0] == '\n') {
         return 1;
@@ -251,6 +271,9 @@ int binaryInput (double* setting) {
             *setting = 0;
             return 1;
         }
+    }
+    if (input[19]!= '0' && input[18]!= '\n') {
+        while (getchar() != '\n');
     }
     return 0;
 }
