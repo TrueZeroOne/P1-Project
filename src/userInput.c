@@ -14,7 +14,7 @@
 #include "infectionSpread.h"
 
 int binaryInput(double* setting);
-int intInput(int* setting, int low, int high);
+int intInput(int* setting, int low, int high); // Low and high used to specify valid range
 int doubleInput(double* setting, int low, int high);
 
 /**
@@ -61,10 +61,10 @@ void getInput(settings* settings){
         double validInput = binaryInput(&currentSetting);
         if (validInput) {
             if (currentSetting == 0) {
-                break;
+                break; // If answered no, allow the user to change the settings
             }
             else {
-                return;
+                return; // If answered yes, run the simulation with standard settings
             }
         }
         printf("Bad input, try again\n");
