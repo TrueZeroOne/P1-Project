@@ -23,9 +23,6 @@ int binaryInput(double* setting);
  */
 void getInput(settings* settings){
 
-    char buffer[10];
-    snprintf(buffer,10,"%d-%d", settings->lowerBound, settings->upperBound);
-
     char text[32];   // Reused for every single formatted number
 
     printf("╔══════════════════════════════════════╗\n");
@@ -38,7 +35,10 @@ void getInput(settings* settings){
     printf("║  Contacts per person:       "BLUE "%-9s" RESET "║\n", text);
     formatNumber(settings->steps, text);
     printf("║  Steps (simulation span):   "BLUE "%-9s" RESET "║\n", text);
-    printf("║  Lower and upper bound:     "BLUE "%-9s" RESET "║\n", buffer);
+    formatNumber(settings.lowerBound, text);
+    printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Lower bound:", text);
+    formatNumber(settings.upperBound, text);
+    printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Upper bound:", text);
     printf("║  Transmission rate:         "YELLOW "%-9g" RESET "║\n", settings->beta);
     printf("║  Recovery rate:             "YELLOW "%-9g" RESET "║\n", settings->gamma);
     formatNumber(settings->initialInfected, text);
