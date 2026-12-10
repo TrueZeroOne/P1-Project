@@ -216,10 +216,10 @@ void runSimulation(person* population, settings settings) {
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Upper bound:", text);
     printf("║  %-24s"YELLOW"%10.1f%%"RESET" ║\n", "Transmission rate:", tempBeta * 100);
     printf("║  %-24s"YELLOW"%10.1f%%"RESET" ║\n", "Recovery rate:", settings.gamma * 100);
-    formatNumber(counts.infected, text);
+    formatNumber(settings.initialInfected, text);
     printf("║  %-24s"RED"%11s"RESET" ║\n", "Initial infected:", text);
 
-    // Only print whether each preventative measure is enables if usePreventative measures is true
+    // Only print whether each preventative measure is enabled if usePreventative measures is true
     if (settings.usePreventativeMeasures) {
         printf("║  %-24s"BLUE"%9s"RESET" ║\n", "Use preventative measures:", "Yes");
 

@@ -26,33 +26,32 @@ void getInput(settings* settings){
     char text[32];   // Reused for every single formatted number
 
     printf("╔══════════════════════════════════════╗\n");
-    printf("║  "BLUE "SIMULATION SETTINGS" RESET "                 ║\n");
+    printf("║  "BLUE  "SIMULATION SETTINGS" RESET "                 ║\n");
     printf("╠══════════════════════════════════════╣\n");
-    printf("║                                      ║\n");
     formatNumber(settings->amountOfPeople, text);
-    printf("║  Population:                "BLUE "%-9s" RESET "║\n", text);
+    printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Population:", text);
     formatNumber(settings->contactsPerPerson, text);
-    printf("║  Contacts per person:       "BLUE "%-9s" RESET "║\n", text);
+    printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Contacts per person:", text);
     formatNumber(settings->steps, text);
-    printf("║  Steps (simulation span):   "BLUE "%-9s" RESET "║\n", text);
-    formatNumber(settings.lowerBound, text);
+    printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Upper timeframe in days:", text);
+    formatNumber(settings->lowerBound, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Lower bound:", text);
-    formatNumber(settings.upperBound, text);
+    formatNumber(settings->upperBound, text);
     printf("║  %-24s"BLUE"%11s"RESET" ║\n", "Upper bound:", text);
-    printf("║  Transmission rate:         "YELLOW "%-9g" RESET "║\n", settings->beta);
-    printf("║  Recovery rate:             "YELLOW "%-9g" RESET "║\n", settings->gamma);
+    printf("║  %-24s"YELLOW"%10.1f%%"RESET" ║\n", "Transmission rate:", settings->beta * 100);
+    printf("║  %-24s"YELLOW"%10.1f%%"RESET" ║\n", "Recovery rate:", settings->gamma * 100);
     formatNumber(settings->initialInfected, text);
-    printf("║  Initial infected:          "RED "%-9s" RESET "║\n", text);
+    printf("║  %-24s"RED"%11s"RESET" ║\n", "Initial infected:", text);
 
-    if (settings->usePreventativeMeasures) { //Used to print yes/no instead of 1/0
-        printf("║  Use preventative measures: "BLUE "Yes      " RESET"║\n");
+    if (settings->usePreventativeMeasures) {
+        printf("║  %-24s"BLUE"%9s"RESET" ║\n", "Use preventative measures:", "Yes");
     }
     else {
-        printf("║  Use preventative measures: "RED "No       " RESET "║\n");
+        printf("║  %-24s"RED"%9s"RESET" ║\n", "Use preventative measures:", "No");
     }
 
-    printf("║                                      ║\n");
     printf("╚══════════════════════════════════════╝\n");
+
 
     printf("You can always press enter to keep default setting.\n"
                 "Do you want run the simulation on these settings?? (Y/n)");
