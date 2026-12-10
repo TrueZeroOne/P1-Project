@@ -95,29 +95,29 @@ void getInput(settings* settings){
         if (intInput(&settings->contactsPerPerson, 1, settings->amountOfPeople/2)
             && settings->contactsPerPerson * settings->amountOfPeople <= 500000000) break;
         printf("\nInput not valid. "
-               "Contacts per person needs to be more than 1 and less than half of the population."
-               "\nInput amount of contacts per person:");
+               "Contacts per person needs to be more than 1 and at most %d"
+               "\nInput amount of contacts per person:",(settings->amountOfPeople/2));
     }
 
     printf("\nInput amount of steps (days) in simulation:");
     while (1) {
-        if (intInput(&settings->steps, 0, 365)) break;
+        if (intInput(&settings->steps, 1, 365)) break;
         printf("\nInput not valid. It needs to be between 1 and 365.\n"
                "Input amount of steps (days) in simulation:");
     }
 
     printf("\nMinimum days after recovery before susceptible again:");
     while (1) {
-        if (intInput(&settings->lowerBound, 0, settings->steps-1)) break;
-        printf("\nInput not valid. It needs to be between 1 and total steps.\n"
-                "Minimum days after recovery before susceptible again:");
+        if (intInput(&settings->lowerBound, -1, settings->steps-1)) break;
+        printf("\nInput not valid. It needs to be between 0 and %d.\n"
+                "Minimum days after recovery before susceptible again:",settings->steps);
     }
 
     printf("\nMaximum days after recovery before susceptible again:");
     while (1) {
         if (intInput(&settings->upperBound, settings->lowerBound, settings->steps)) break;
-        printf("\nInput not valid. It needs to be between minimum and total steps.\n"
-                "\n Maximum days after recovery before susceptible again:");
+        printf("\nInput not valid. It needs to be between %d and %d.\n"
+                "\nMaximum days after recovery before susceptible again:",settings->lowerBound,settings->steps);
     }
 
     printf("\nInput the transmission rate of the disease as a decimal number between 0 and 1:");
@@ -136,8 +136,8 @@ void getInput(settings* settings){
     while (1) {
         if (intInput(&settings->initialInfected, 0, settings->amountOfPeople)) break;
 
-        printf("\nInput not valid. It needs to be between 0 and amount of people. "
-               "Input initial number of infections:");
+        printf("\nInput not valid. It needs to be between 0 and %d. "
+               "Input initial number of infections:",settings->amountOfPeople);
     }
 
     printf("\nUse preventative measures? (Y/n):");
@@ -202,8 +202,8 @@ void getInput(settings* settings){
                 settings->contactsPerPerson = 4;
                 if (intInput(&settings->contactsPerPerson, 1, temp)) break;
                 printf("\nInput not valid. Contacts per person when in isolation needs to be:\n"
-                       "less than standard contacts per person (default of 14) and more than 1."
-                       "\nInput amount of contacts per person:");
+                       "less than %d and more than 1."
+                       "\nInput amount of contacts per person:",settings->contactsPerPerson);
             }
         }
     }
