@@ -135,12 +135,12 @@ void getInput(settings* settings){
                "Input amount of steps (days) in simulation:");
     }
 
-    printf("\nUse preventative measures? (y/n):");
+    printf("\nUse preventative measures? (Y/n):");
     while (1) {
 
         fgets(input,20,stdin);
-        if (input[0] == '\n') { // In case enter is pressed, use standard setting for preventative measures
-            printf("Using default preventative measures\n");
+        if (input[0] == '\n') { // In case enter is pressed, enable preventative measures
+            settings->usePreventativeMeasures = 1;
             break;
         }
         if (strspn(input,"ynYN") == 1
