@@ -57,7 +57,7 @@ void getInput(settings* settings){
 
     while (1) {
         double currentSetting = 1;
-        if (binaryInput(&currentSetting) {
+        if (binaryInput(&currentSetting)) {
             if (currentSetting == 0) {
                 break; // If answered no, allow the user to change the settings
             }
