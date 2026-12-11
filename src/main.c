@@ -30,8 +30,8 @@ int main(void) {
     settings.upperBound = 14; // Highest amount of days person can be recovered
     // Preventative measures effectiveness
     settings.usePreventativeMeasures = 0;
-    settings.vaccinationRate = 0.50; // Percent chance that a person is vaccinated
-    settings.vaccineEffectiveness = 0.80; // How much a vaccine lowers the transmission rate (in percent)
+    settings.vaccinationRate = 0.235; // Percent chance that a person is vaccinated
+    settings.vaccineEffectiveness = 0.45; // How much a vaccine lowers the transmission rate (in percent)
     settings.handwashingEffectiveness = 0.11; // How much handwashing lowers transmission rate (in percent)
     settings.maskEffectiveness = 0.47; // How much masks lowers transmission rate (in percent)
 
