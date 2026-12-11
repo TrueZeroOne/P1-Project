@@ -55,9 +55,7 @@ void formatNumber(long n, char* out) {
  * The cast to double matters: rand32() / RAND32_MAX would be integer division.
  * Adding 1.0 to RAND32_MAX makes sure 1.0 itself can never be returned.
  */
-static double randomUniform(void) {
-    return rand32() / ((double)RAND32_MAX + 1.0);
-}
+
 
 
 /**
