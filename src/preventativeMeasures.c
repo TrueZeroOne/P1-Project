@@ -45,12 +45,8 @@ void vaccinatePopulation(person* population, settings settings) {
     // Loop through every individual in the population.
     for (int i = 0; i < settings.amountOfPeople; i++) {
 
-        // Generate a random number between 0.0 and 1.0.
-        // This determines whether the individual is selected for vaccination.
-        double randomNumber = (double)rand32() / ((double)RAND32_MAX + 1.0);
-
         // Only vaccinate individuals who have not already been vaccinated.
-        if (population[i].vaccinated == 0 && randomNumber < settings.vaccinationRate) {
+        if (population[i].vaccinated == 0 && randomUniform() < settings.vaccinationRate) {
             population[i].vaccinated = 1;
         }
     }
