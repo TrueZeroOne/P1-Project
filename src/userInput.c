@@ -130,7 +130,7 @@ void getInput(settings* settings){
         if (binaryInput(&currentSetting)) {
             if (currentSetting == 0) {
                 settings->usePreventativeMeasures = 0;
-                break;
+                return;
             }
             else {
                 settings->usePreventativeMeasures = 1;
