@@ -12,9 +12,7 @@
 void seedRand32(uint32_t seed);
 uint32_t rand32(void);
 
-static double randomUniform(void) {
-    return rand32() / ((double)RAND32_MAX + 1.0); //Returns a random double in [0, 1)
-}
+double randomUniform(void);
 
 typedef enum {
     susceptible, infected, recovered

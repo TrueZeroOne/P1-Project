@@ -41,3 +41,8 @@ uint32_t rand32(void) {
     x ^= x << 5;
     return rngState = x;
 }
+
+//Returns a random double in [0, 1)
+double randomUniform(void) {
+    return rand32() / ((double)RAND32_MAX + 1.0);
+}
